@@ -30,7 +30,8 @@ El menú *Funcionalidades* abre cada una de las pestañas:
 | --- | --- | --- |
 | Pacientes | CU-12 | `PacienteController` |
 | Médicos | CU-01 | `DoctorController` |
-| Citas | CU-07 | `CitaController` |
+| Citas | CU-01/CU-13 | `CitaController` |
+| Seguimientos | CU-07 | `SeguimientoController` |
 | Solicitudes de prueba | CU-06 | `SolicitudPruebaController` |
 | Informes clínicos | CU-09 | `InformeClinicoController` |
 | Parámetros maestros | CU-17 | `ParametrosMaestrosController` |
@@ -40,6 +41,11 @@ o `ADMINISTRADOR`). El rol cambia las operaciones permitidas por los contratos d
 la API. Cada pestaña tiene campos para los identificadores, botones para las
 operaciones del caso de uso y un área de resultados. Algunas operaciones incluyen
 datos de ejemplo ficticios para poder probarlas sin rellenar formularios largos.
+
+En la pestaña **Seguimientos** el médico programa con periodicidad
+(`DIARIA`, `SEMANAL`, `MENSUAL` o `TRIMESTRAL`), número de seguimientos y fecha de
+inicio; el paciente puede consultar sus citas futuras y las reglas aplicadas. Los
+contratos son una propuesta de IA pendiente de ratificación (`DECISIONS.md` §4).
 
 ## Cómo está cableado
 

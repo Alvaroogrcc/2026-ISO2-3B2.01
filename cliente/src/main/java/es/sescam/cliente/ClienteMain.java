@@ -40,6 +40,8 @@ import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.controller.ParametrosMaestrosController;
 import es.sescam.cliente.controller.ParametrosMaestrosControllerImpl;
+import es.sescam.cliente.controller.SeguimientoController;
+import es.sescam.cliente.controller.SeguimientoControllerImpl;
 import es.sescam.cliente.controller.SolicitudPruebaController;
 import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.model.CitaDTO;
@@ -49,9 +51,12 @@ import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.ParametroPrioridadDTO;
+import es.sescam.cliente.model.PeriodicidadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.ProtocoloDTO;
+import es.sescam.cliente.model.ReglaSeguimientoDTO;
+import es.sescam.cliente.model.SeguimientoDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.CitaApiClientRest;
@@ -59,6 +64,7 @@ import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.PacienteApiClientRest;
 import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
+import es.sescam.cliente.service.SeguimientoApiClientRest;
 import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
@@ -67,6 +73,7 @@ import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.PacienteView;
 import es.sescam.cliente.view.ParametrosMaestrosView;
+import es.sescam.cliente.view.SeguimientoView;
 import es.sescam.cliente.view.SolicitudPruebaView;
 
 /**
@@ -169,6 +176,7 @@ public final class ClienteMain {
         pestañas.addTab("Pacientes", crearPanelPacientes());
         pestañas.addTab("Médicos", crearPanelDoctores());
         pestañas.addTab("Citas", crearPanelCitas());
+        pestañas.addTab("Seguimientos", crearPanelSeguimientos());
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
@@ -209,7 +217,7 @@ public final class ClienteMain {
         CitaController controlador = new CitaControllerImpl(
                 new CitaApiClientRest(baseUrl), vista);
 
-        return crearPanel("Gestión de citas (CU-07)",
+        return crearPanel("Gestión de citas (CU-01/CU-13)",
                 new String[] {"ID cita", "ID paciente", "Fecha (yyyy-MM-dd)", "Hora (HH:mm)"}, vista,
                 new Accion("Mis citas",
                         (s, p) -> controlador.consultarMisCitas(s, p.numero(1))),
@@ -221,6 +229,28 @@ public final class ClienteMain {
                         (s, p) -> controlador.reprogramarCita(s, p.numero(0), p.fecha(2), p.hora(3))),
                 new Accion("Cancelar",
                         (s, p) -> controlador.cancelarCita(s, p.numero(0))));
+    }
+
+    private JPanel crearPanelSeguimientos() {
+        VistaTexto vista = new VistaTexto();
+        SeguimientoController controlador = new SeguimientoControllerImpl(
+                new SeguimientoApiClientRest(baseUrl), vista);
+
+        return crearPanel("Pruebas de seguimiento (CU-07)",
+                new String[] {"ID solicitud", "ID paciente", "ID seguimiento",
+                        "Periodicidad", "Número de seguimientos", "Fecha (yyyy-MM-dd)"},
+                vista,
+                new Accion("Mis seguimientos",
+                        (s, p) -> controlador.consultarMisSeguimientos(s, p.numero(1))),
+                new Accion("Reglas aplicadas",
+                        (s, p) -> controlador.consultarReglas(s, p.numero(1))),
+                new Accion("Programar", (s, p) -> controlador.programar(s, p.numero(0),
+                        PeriodicidadDTO.valueOf(p.texto(3).toUpperCase()),
+                        p.numero(4).intValue(), p.fecha(5))),
+                new Accion("Cancelar",
+                        (s, p) -> controlador.cancelar(s, p.numero(2))),
+                new Accion("Reprogramar",
+                        (s, p) -> controlador.reprogramar(s, p.numero(2), p.fecha(5))));
     }
 
     private JPanel crearPanelSolicitudes() {
@@ -455,7 +485,7 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            InformeClinicoView, SolicitudPruebaView, ParametrosMaestrosView {
+            InformeClinicoView, SolicitudPruebaView, ParametrosMaestrosView, SeguimientoView {
 
         private JTextArea area;
 
@@ -544,6 +574,26 @@ public final class ClienteMain {
         }
 
         @Override
+        public void mostrarRegla(ReglaSeguimientoDTO regla) {
+            escribir(regla);
+        }
+
+        @Override
+        public void mostrarReglas(List<ReglaSeguimientoDTO> reglas) {
+            mostrarLista(reglas);
+        }
+
+        @Override
+        public void mostrarSeguimiento(SeguimientoDTO seguimiento) {
+            escribir(seguimiento);
+        }
+
+        @Override
+        public void mostrarSeguimientos(List<SeguimientoDTO> seguimientos) {
+            mostrarLista(seguimientos);
+        }
+
+        @Override
         public void mostrarMensaje(String mensaje) {
             escribir(mensaje);
         }
@@ -617,6 +667,16 @@ public final class ClienteMain {
             if (valor instanceof ParametroPrioridadDTO parametro) {
                 return "Prioridad #" + parametro.getId() + ": " + parametro.getPrioridad()
                         + " (" + parametro.getDiasMaximosEspera() + " días)";
+            }
+            if (valor instanceof ReglaSeguimientoDTO regla) {
+                return "Regla #" + regla.getId() + ": " + regla.getPeriodicidad()
+                        + " x" + regla.getNumeroSeguimientos() + " desde " + regla.getFechaInicio()
+                        + " [" + regla.getEstado() + "] paciente=" + regla.getPacienteId();
+            }
+            if (valor instanceof SeguimientoDTO seguimiento) {
+                return "Seguimiento #" + seguimiento.getId() + ": " + seguimiento.getFechaPrevista()
+                        + " [" + seguimiento.getEstado() + "] regla=" + seguimiento.getReglaId()
+                        + " orden=" + seguimiento.getNumeroOrden();
             }
             return String.valueOf(valor);
         }

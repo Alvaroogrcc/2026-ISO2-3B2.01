@@ -96,3 +96,18 @@ Las **clases de datos** existentes (`Cita`, `Paciente`, `Doctor`, `Persona` y DT
 - El **cliente** no accede directamente a clases del servidor: se comunica a través de la interfaz `ApiClient` (abstracción del canal) intercambiando **DTOs** (`*DTO`).
 - La implementación prevista es una **API remota (p. ej. REST/HTTP)** expuesta por el módulo `servidor`; `ApiClientRest` encapsula el punto de acceso (p. ej. `baseUrl`) y en iteraciones posteriores incorporará las llamadas reales a la red. Las vistas se mantienen como interfaces para desacoplar la UI concreta de cada plataforma.
 - El **servidor** expone la funcionalidad mediante sus interfaces de controlador/servicio sobre el modelo de dominio; la adaptación modelo↔DTO se realizará en la frontera cuando se concrete la API. Se pospone un módulo común de contratos/DTOs hasta definir el contrato de API/serialización para evitar acoplamiento prematuro.
+
+### 4. CU-07 — Programar pruebas de seguimiento (propuesta de IA, pendiente de ratificación)
+
+> Estado: **propuesta de IA** registrada por petición explícita de la persona usuaria. **No es una decisión de Víctor Bravo**; queda pendiente de revisión y ratificación por el responsable de interfaces antes de considerarla definitiva.
+
+Contrato propuesto para la issue #26:
+
+- **Servidor**: nuevos tipos de datos `Periodicidad`, `EstadoReglaSeguimiento`, `EstadoSeguimiento`, `ReglaSeguimiento` y `Seguimiento`; repositorios `ReglaSeguimientoRepository` y `SeguimientoRepository` con implementaciones `*Memoria`; servicio `SeguimientoService` con `SeguimientoServiceImpl` y controlador `SeguimientoController` con `SeguimientoControllerImpl`.
+- **Regla**: `programar(medico, solicitudId, periodicidad, numeroSeguimientos, fechaInicio)` crea la regla `ACTIVA`, genera una `Cita` pendiente por seguimiento con fechas `fechaInicio + (orden - 1) * periodicidad.dias`, y deja constancia del evento `REGLA_SEGUIMIENTO` en auditoría.
+- **Consulta y cambios**: `listarPorPaciente` y `listarReglasPorPaciente` están permitidos para `PACIENTE`, `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR_SISTEMA`; `cancelar` y `reprogramar` para `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR_SISTEMA`. Cancelar libera la cita asociada; reprogramar cambia la fecha prevista y permite reactivar un seguimiento cancelado.
+- **Cliente**: DTOs propios (`PeriodicidadDTO`, `ReglaSeguimientoDTO`, `SeguimientoDTO`), `SeguimientoApiClient` / `SeguimientoApiClientRest`, controlador de presentación, vista `SeguimientoView` y pestaña Swing «Seguimientos». No se importan clases del servidor.
+- **Sin cambios de contratos existentes**: no se han modificado firmas, enums ni DTOs preexistentes; los tipos nuevos son aditivos. No se añaden dependencias ni persistencia.
+- **Integración con RF-14**: la «agenda médica» se modela como huecos de `Cita` ya existentes; la asignación real de fecha/hora sigue en `CitaService` (CU-01/CU-13). No se implementa configuración de agendas (CU-14) porque pertenece a otra iteración.
+
+**Riesgo conocido:** si Víctor decide un contrato distinto, habrá que adaptar esta implementación antes de la revisión de interfaces; por ello el PR debe advertir que los contratos de CU-07 no están ratificados.
