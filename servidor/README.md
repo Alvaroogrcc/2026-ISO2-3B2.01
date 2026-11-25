@@ -44,6 +44,7 @@ La demostración recorre los casos de uso implementados:
 | Prescripción de pruebas y envío a HCE | CU-06 | `SolicitudPruebaController` |
 | Programación, consulta, cancelación y reprogramación de seguimientos | CU-07 | `SeguimientoController` |
 | Creación, asignación, reprogramación y cancelación de citas | CU-01/CU-13 | `CitaController` |
+| Registro de realización e incidencias de pruebas | CU-10 | `RegistroRealizacionController` |
 | Creación, firma, consulta e imágenes de informes | CU-09 | `InformeClinicoController` |
 | Consulta y filtrado de pistas de auditoría | CU-19 | `AuditoriaController` |
 
@@ -86,7 +87,7 @@ es.sescam.servidor
   D-002/D-003 de `DECISIONS.md`. El módulo `cliente` usa hoy clientes REST
   simulados, sin red.
 - Los estados de cita se gestionan como cadenas (`PENDIENTE`, `CONFIRMADA`,
-  `CANCELADA`) para no alterar el modelo existente.
+  `CANCELADA`, `REALIZADA`) para no alterar el modelo existente.
 - La persistencia es volátil: al terminar el proceso se pierden los datos.
 
 ## Pruebas
