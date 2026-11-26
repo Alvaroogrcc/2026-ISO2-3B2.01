@@ -21,7 +21,8 @@ puertos ni espera peticiones: imprime una demostración por consola y termina.
 `ServidorMain` es el **único punto de composición** del módulo. En su constructor
 crea, en este orden:
 
-1. `AuditoriaStub`, `ControlAccesoBasico` y `ServicioAutenticacionSSOMemoria`.
+1. `AuditoriaServiceImpl` (con retención configurada), `ControlAccesoBasico` y
+   `ServicioAutenticacionSSOMemoria`.
 2. Integraciones simuladas: `CatalogoPruebasStub`, `ServicioHCEStub`,
    `ServicioAdmisionStub`, `ServicioImagenesStub` y
    `ServicioAutorizacionClinicaStub`.
@@ -43,8 +44,9 @@ La demostración recorre los casos de uso implementados:
 | Prescripción de pruebas y envío a HCE | CU-06 | `SolicitudPruebaController` |
 | Creación, asignación, reprogramación y cancelación de citas | CU-07 | `CitaController` |
 | Creación, firma, consulta e imágenes de informes | CU-09 | `InformeClinicoController` |
+| Consulta y filtrado de pistas de auditoría | CU-19 | `AuditoriaController` |
 
-Al final se imprime el número de eventos de auditoría generados. Cada etapa está
+Al final se imprime el número de pistas de auditoría registradas. Cada etapa está
 aislada: si una falla, se muestra el mensaje y continúa la siguiente.
 
 > Todos los datos son ficticios y anonimizados (DNI `0000000xA`, dominios

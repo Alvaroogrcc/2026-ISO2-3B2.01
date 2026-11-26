@@ -5,6 +5,7 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
@@ -32,6 +33,8 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
+import es.sescam.cliente.controller.AuditoriaController;
+import es.sescam.cliente.controller.AuditoriaControllerImpl;
 import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.controller.DoctorController;
@@ -46,7 +49,9 @@ import es.sescam.cliente.controller.ParametrosMaestrosController;
 import es.sescam.cliente.controller.ParametrosMaestrosControllerImpl;
 import es.sescam.cliente.controller.SolicitudPruebaController;
 import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
+import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.CitaDTO;
+import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
@@ -59,6 +64,7 @@ import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
+import es.sescam.cliente.service.AuditoriaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
@@ -68,6 +74,7 @@ import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
 import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
+import es.sescam.cliente.view.AuditoriaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.InformeClinicoView;
@@ -180,6 +187,7 @@ public final class ClienteMain {
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
+        pestañas.addTab("Auditoría", crearPanelAuditoria());
     }
 
     private JPanel crearPanelPacientes() {
@@ -304,6 +312,21 @@ public final class ClienteMain {
                               Accion... acciones) {
         return new PanelFuncionalidad(descripcion, etiquetas, vista, solicitanteActual(),
                 Arrays.asList(acciones));
+    }
+
+    private JPanel crearPanelAuditoria() {
+        VistaTexto vista = new VistaTexto();
+        AuditoriaController controlador = new AuditoriaControllerImpl(
+                new AuditoriaApiClientRest(baseUrl), vista);
+
+        return crearPanel("Auditoría de actividades y accesos (CU-19)",
+                new String[] {"Usuario", "Recurso", "Acción", "Desde (ISO)", "Hasta (ISO)"}, vista,
+                new Accion("Consultar pistas",
+                        (s, p) -> controlador.consultarPistas(s, new FiltroAuditoriaDTO(
+                                p.texto(0), p.texto(1), p.texto(2),
+                                p.instantOpcional(3), p.instantOpcional(4)))),
+                new Accion("Ver todas",
+                        (s, p) -> controlador.consultarPistas(s, FiltroAuditoriaDTO.todo())));
     }
 
     private static PacienteDTO pacienteEjemplo() {
@@ -463,6 +486,18 @@ public final class ClienteMain {
             return texto(indice).isEmpty() ? null : numero(indice);
         }
 
+        private Instant instantOpcional(int indice) {
+            if (texto(indice).isEmpty()) {
+                return null;
+            }
+            try {
+                return Instant.parse(texto(indice));
+            } catch (DateTimeParseException excepcion) {
+                throw new IllegalArgumentException(
+                        "La fecha debe tener formato ISO, por ejemplo 2026-11-20T08:00:00Z");
+            }
+        }
+
         private PrioridadSolicitud prioridad(int indice) {
             String valor = texto(indice);
             if (valor.isEmpty()) {
@@ -503,7 +538,8 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            InformeClinicoView, SolicitudPruebaView, ListaEsperaView, ParametrosMaestrosView {
+            InformeClinicoView, SolicitudPruebaView, ListaEsperaView, ParametrosMaestrosView,
+            AuditoriaView {
 
         private JTextArea area;
 
@@ -609,6 +645,11 @@ public final class ClienteMain {
         }
 
         @Override
+        public void mostrarPistas(List<AuditoriaDTO> pistas) {
+            mostrarLista(pistas);
+        }
+
+        @Override
         public void mostrarMensaje(String mensaje) {
             escribir(mensaje);
         }
@@ -687,6 +728,11 @@ public final class ClienteMain {
             if (valor instanceof ParametroPrioridadDTO parametro) {
                 return "Prioridad #" + parametro.getId() + ": " + parametro.getPrioridad()
                         + " (" + parametro.getDiasMaximosEspera() + " días)";
+            }
+            if (valor instanceof AuditoriaDTO pista) {
+                return "Pista #" + pista.getId() + ": " + pista.getTipo() + " usuario="
+                        + pista.getUsuarioId() + " " + pista.getFechaHora() + " recurso="
+                        + pista.getRecurso() + " acción=" + pista.getAccion();
             }
             return String.valueOf(valor);
         }

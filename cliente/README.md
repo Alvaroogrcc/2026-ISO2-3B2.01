@@ -34,6 +34,7 @@ El menú *Funcionalidades* abre cada una de las pestañas:
 | Solicitudes de prueba | CU-06 | `SolicitudPruebaController` |
 | Informes clínicos | CU-09 | `InformeClinicoController` |
 | Parámetros maestros | CU-17 | `ParametrosMaestrosController` |
+| Auditoría | CU-19 | `AuditoriaController` |
 
 En la parte superior se indica el **solicitante** (DNI y rol: `PACIENTE`, `DOCTOR`
 o `ADMINISTRADOR`). El rol cambia las operaciones permitidas por los contratos de
