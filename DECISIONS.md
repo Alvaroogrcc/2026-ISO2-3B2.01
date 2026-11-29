@@ -97,9 +97,8 @@ Las **clases de datos** existentes (`Cita`, `Paciente`, `Doctor`, `Persona` y DT
 - La implementación prevista es una **API remota (p. ej. REST/HTTP)** expuesta por el módulo `servidor`; `ApiClientRest` encapsula el punto de acceso (p. ej. `baseUrl`) y en iteraciones posteriores incorporará las llamadas reales a la red. Las vistas se mantienen como interfaces para desacoplar la UI concreta de cada plataforma.
 - El **servidor** expone la funcionalidad mediante sus interfaces de controlador/servicio sobre el modelo de dominio; la adaptación modelo↔DTO se realizará en la frontera cuando se concrete la API. Se pospone un módulo común de contratos/DTOs hasta definir el contrato de API/serialización para evitar acoplamiento prematuro.
 
-### 4. CU-07 — Programar pruebas de seguimiento (propuesta de IA, pendiente de ratificación)
+### 4. CU-07 — Programar pruebas de seguimiento 
 
-> Estado: **propuesta de IA** registrada por petición explícita de la persona usuaria. **No es una decisión de Víctor Bravo**; queda pendiente de revisión y ratificación por el responsable de interfaces antes de considerarla definitiva.
 
 Contrato propuesto para la issue #26:
 
