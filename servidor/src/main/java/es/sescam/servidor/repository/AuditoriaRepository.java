@@ -33,7 +33,7 @@ public interface AuditoriaRepository {
      *
      * @param usuarioId identificador de usuario, o {@code null} para cualquier usuario
      * @param recurso texto del recurso o tipo de evento, o {@code null} para cualquier valor
-     * @param acción texto de la acción, o {@code null} para cualquier valor
+     * @param accion texto de la acción, o {@code null} para cualquier valor
      * @param desde fecha inferior inclusiva, o {@code null} sin límite inferior
      * @param hasta fecha superior inclusiva, o {@code null} sin límite superior
      * @return lista inmutable de pistas ordenadas por fecha de registro
