@@ -32,6 +32,7 @@ El menú *Funcionalidades* abre cada una de las pestañas:
 | Médicos | CU-01 | `DoctorController` |
 | Citas | CU-01/CU-13 | `CitaController` |
 | Seguimientos | CU-07 | `SeguimientoController` |
+| Realización de pruebas | CU-10 | `RegistroRealizacionController` |
 | Solicitudes de prueba | CU-06 | `SolicitudPruebaController` |
 | Informes clínicos | CU-09 | `InformeClinicoController` |
 | Parámetros maestros | CU-17 | `ParametrosMaestrosController` |

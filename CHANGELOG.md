@@ -18,6 +18,18 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   seguimiento y pestaña Swing «Seguimientos».
 - Pruebas automáticas del servicio y del cliente para los criterios de aceptación
   del CU-07.
+- CU-10 (issue #29): registro de la realización efectiva de pruebas por parte
+  del médico, con documentación de incidencias vinculadas a la prueba y al
+  paciente, paso de la cita a `REALIZADA` y registro de fecha y hora.
+- Contratos `RegistroRealizacionApiClient`, `RegistroRealizacionController` y
+  `RegistroRealizacionView`, con sus implementaciones y DTOs en el cliente.
+- Servicio `RegistroRealizacionService` con control de rol `MEDICO`,
+  validaciones y auditoría de todos los accesos a datos clínicos.
+- Pestaña «Realización de pruebas» en el cliente y etapa de demostración en el
+  servidor.
+- Pruebas automáticas de criterios de aceptación, permisos, validaciones y
+  auditoría del CU-10.
+- Matriz de trazabilidad RF → CU → módulo → prueba en `README.md`.
 
 ### Changed
 
