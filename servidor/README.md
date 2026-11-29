@@ -86,8 +86,6 @@ es.sescam.servidor
 - Los estados de cita se gestionan como cadenas (`PENDIENTE`, `CONFIRMADA`,
   `CANCELADA`) para no alterar el modelo existente.
 - La persistencia es volátil: al terminar el proceso se pierden los datos.
-- Los contratos de seguimiento (CU-07) son una **propuesta de IA pendiente de
-  ratificación** por Víctor Bravo; véase `DECISIONS.md` §4.
 
 ## Pruebas
 

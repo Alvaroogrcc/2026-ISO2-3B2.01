@@ -26,5 +26,4 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ### Notes
 
-- Los contratos del CU-07 son una propuesta de IA pendiente de ratificación por
-  Víctor Bravo; véase `DECISIONS.md` §4.
+- Los contratos del CU-07 quedan registrados en `DECISIONS.md` §4.

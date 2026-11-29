@@ -45,7 +45,7 @@ datos de ejemplo ficticios para poder probarlas sin rellenar formularios largos.
 En la pestaña **Seguimientos** el médico programa con periodicidad
 (`DIARIA`, `SEMANAL`, `MENSUAL` o `TRIMESTRAL`), número de seguimientos y fecha de
 inicio; el paciente puede consultar sus citas futuras y las reglas aplicadas. Los
-contratos son una propuesta de IA pendiente de ratificación (`DECISIONS.md` §4).
+contratos quedan registrados en `DECISIONS.md` §4.
 
 ## Cómo está cableado
 
