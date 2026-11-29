@@ -21,6 +21,8 @@ import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
+import es.sescam.servidor.controller.InformacionSeguimientoController;
+import es.sescam.servidor.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
 import es.sescam.servidor.controller.ListaEsperaController;
@@ -41,7 +43,9 @@ import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
+import es.sescam.servidor.model.EstadoSeguimiento;
 import es.sescam.servidor.model.HorarioAtencion;
+import es.sescam.servidor.model.InformacionSeguimiento;
 import es.sescam.servidor.model.InformeClinico;
 import es.sescam.servidor.model.ListaEspera;
 import es.sescam.servidor.model.Modalidad;
@@ -81,6 +85,7 @@ import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
+import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
 import es.sescam.servidor.service.NotificacionServiceImpl;
@@ -139,6 +144,7 @@ public final class ServidorMain {
     private final CitaController citaController;
     private final DoctorController doctorController;
     private final GestionUsuariosController gestionUsuariosController;
+    private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
     private final ListaEsperaController listaEsperaController;
     private final NotificacionController notificacionController;
@@ -194,6 +200,10 @@ public final class ServidorMain {
         this.seguimientoController = new SeguimientoControllerImpl(
                 new SeguimientoServiceImpl(reglaSeguimientoRepository, seguimientoRepository,
                         solicitudRepository, citaRepository, auditoria));
+        this.informacionSeguimientoController = new InformacionSeguimientoControllerImpl(
+                new InformacionSeguimientoServiceImpl(seguimientoRepository,
+                        reglaSeguimientoRepository, pacienteRepository, catalogo,
+                        parametrosRepository, auditoria));
         this.solicitudController = new SolicitudPruebaControllerImpl(
                 new SolicitudPruebaServiceImpl(solicitudRepository, pacienteRepository,
                         doctorRepository, catalogo, servicioHCE, auditoria));
@@ -229,6 +239,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
+        ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
@@ -359,6 +370,39 @@ public final class ServidorMain {
             System.out.println("  Seguimiento cancelado: " + cancelado.getEstado());
             System.out.println("  Seguimiento reprogramado: " + reprogramado.getEstado());
         }
+    }
+
+    private void demoInformacionSeguimiento() {
+        List<InformacionSeguimiento> propios =
+                informacionSeguimientoController.listarMisSeguimientos(usuarioPaciente);
+        System.out.println("  Seguimientos visibles para el paciente: " + propios.size());
+        for (InformacionSeguimiento informacion : propios) {
+            System.out.println("    Seguimiento #" + informacion.getSeguimientoId() + ": "
+                    + informacion.getTipoPruebaNombre() + " ("
+                    + informacion.getFechaPrevista() + ") [" + informacion.getEstado() + "]");
+            System.out.println("      Recomendaciones: " + informacion.getRecomendaciones());
+        }
+
+        List<InformacionSeguimiento> revisiones =
+                informacionSeguimientoController.listarRevisionesProgramadas(usuarioPaciente);
+        System.out.println("  Revisiones programadas: " + revisiones.size());
+
+        InformacionSeguimiento candidato = propios.stream()
+                .filter(informacion -> informacion.getEstado() != EstadoSeguimiento.REPROGRAMADO)
+                .findFirst()
+                .orElse(null);
+        if (candidato == null) {
+            System.out.println("  No hay seguimientos pendientes de reprogramar.");
+            return;
+        }
+
+        LocalDate nuevaFecha = LocalDate.now().plusDays(120);
+        seguimientoController.reprogramar(administrativo, candidato.getSeguimientoId(),
+                nuevaFecha);
+        InformacionSeguimiento actualizado = informacionSeguimientoController.obtenerDetalle(
+                usuarioPaciente, candidato.getSeguimientoId());
+        System.out.println("  Tras reprogramar el seguimiento #" + actualizado.getSeguimientoId()
+                + ": " + actualizado.getFechaPrevista() + " [" + actualizado.getEstado() + "]");
     }
 
     private void demoCitas() {
