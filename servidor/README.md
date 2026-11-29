@@ -42,7 +42,8 @@ La demostración recorre los casos de uso implementados:
 | Alta y listado de médicos | CU-01 | `DoctorController` |
 | Catálogo, protocolos, horarios, políticas y prioridades | CU-17 | `ParametrosMaestrosController` |
 | Prescripción de pruebas y envío a HCE | CU-06 | `SolicitudPruebaController` |
-| Creación, asignación, reprogramación y cancelación de citas | CU-07 | `CitaController` |
+| Programación, consulta, cancelación y reprogramación de seguimientos | CU-07 | `SeguimientoController` |
+| Creación, asignación, reprogramación y cancelación de citas | CU-01/CU-13 | `CitaController` |
 | Creación, firma, consulta e imágenes de informes | CU-09 | `InformeClinicoController` |
 | Consulta y filtrado de pistas de auditoría | CU-19 | `AuditoriaController` |
 

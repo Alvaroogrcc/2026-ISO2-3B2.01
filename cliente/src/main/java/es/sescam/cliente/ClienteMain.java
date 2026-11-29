@@ -43,10 +43,14 @@ import es.sescam.cliente.controller.InformeClinicoController;
 import es.sescam.cliente.controller.InformeClinicoControllerImpl;
 import es.sescam.cliente.controller.ListaEsperaController;
 import es.sescam.cliente.controller.ListaEsperaControllerImpl;
+import es.sescam.cliente.controller.NotificacionController;
+import es.sescam.cliente.controller.NotificacionControllerImpl;
 import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.controller.ParametrosMaestrosController;
 import es.sescam.cliente.controller.ParametrosMaestrosControllerImpl;
+import es.sescam.cliente.controller.SeguimientoController;
+import es.sescam.cliente.controller.SeguimientoControllerImpl;
 import es.sescam.cliente.controller.SolicitudPruebaController;
 import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.model.AuditoriaDTO;
@@ -57,11 +61,15 @@ import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
 import es.sescam.cliente.model.ListaEsperaDTO;
+import es.sescam.cliente.model.NotificacionDTO;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.ParametroPrioridadDTO;
+import es.sescam.cliente.model.PeriodicidadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.ProtocoloDTO;
+import es.sescam.cliente.model.ReglaSeguimientoDTO;
+import es.sescam.cliente.model.SeguimientoDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.AuditoriaApiClientRest;
@@ -69,8 +77,10 @@ import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.ListaEsperaApiClientRest;
+import es.sescam.cliente.service.NotificacionApiClientRest;
 import es.sescam.cliente.service.PacienteApiClientRest;
 import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
+import es.sescam.cliente.service.SeguimientoApiClientRest;
 import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
@@ -79,8 +89,10 @@ import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.ListaEsperaView;
+import es.sescam.cliente.view.NotificacionView;
 import es.sescam.cliente.view.PacienteView;
 import es.sescam.cliente.view.ParametrosMaestrosView;
+import es.sescam.cliente.view.SeguimientoView;
 import es.sescam.cliente.view.SolicitudPruebaView;
 
 /**
@@ -183,9 +195,11 @@ public final class ClienteMain {
         pestañas.addTab("Pacientes", crearPanelPacientes());
         pestañas.addTab("Médicos", crearPanelDoctores());
         pestañas.addTab("Citas", crearPanelCitas());
+        pestañas.addTab("Seguimientos", crearPanelSeguimientos());
         pestañas.addTab("Listas de espera", crearPanelListasEspera());
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
+        pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
         pestañas.addTab("Auditoría", crearPanelAuditoria());
     }
@@ -225,7 +239,7 @@ public final class ClienteMain {
         CitaController controlador = new CitaControllerImpl(
                 new CitaApiClientRest(baseUrl), vista);
 
-        return crearPanel("Gestión de citas (CU-07)",
+        return crearPanel("Gestión de citas (CU-01/CU-13)",
                 new String[] {"ID cita", "ID paciente", "Fecha (yyyy-MM-dd)", "Hora (HH:mm)"}, vista,
                 new Accion("Mis citas",
                         (s, p) -> controlador.consultarMisCitas(s, p.numero(1))),
@@ -237,6 +251,28 @@ public final class ClienteMain {
                         (s, p) -> controlador.reprogramarCita(s, p.numero(0), p.fecha(2), p.hora(3))),
                 new Accion("Cancelar",
                         (s, p) -> controlador.cancelarCita(s, p.numero(0))));
+    }
+
+    private JPanel crearPanelSeguimientos() {
+        VistaTexto vista = new VistaTexto();
+        SeguimientoController controlador = new SeguimientoControllerImpl(
+                new SeguimientoApiClientRest(baseUrl), vista);
+
+        return crearPanel("Pruebas de seguimiento (CU-07)",
+                new String[] {"ID solicitud", "ID paciente", "ID seguimiento",
+                        "Periodicidad", "Número de seguimientos", "Fecha (yyyy-MM-dd)"},
+                vista,
+                new Accion("Mis seguimientos",
+                        (s, p) -> controlador.consultarMisSeguimientos(s, p.numero(1))),
+                new Accion("Reglas aplicadas",
+                        (s, p) -> controlador.consultarReglas(s, p.numero(1))),
+                new Accion("Programar", (s, p) -> controlador.programar(s, p.numero(0),
+                        PeriodicidadDTO.valueOf(p.texto(3).toUpperCase()),
+                        p.numero(4).intValue(), p.fecha(5))),
+                new Accion("Cancelar",
+                        (s, p) -> controlador.cancelar(s, p.numero(2))),
+                new Accion("Reprogramar",
+                        (s, p) -> controlador.reprogramar(s, p.numero(2), p.fecha(5))));
     }
 
     private JPanel crearPanelListasEspera() {
@@ -290,6 +326,28 @@ public final class ClienteMain {
                 new Accion("Firmar", (s, p) -> controlador.firmar(s, p.numero(0))),
                 new Accion("Cargar imágenes",
                         (s, p) -> controlador.cargarImagenes(s, p.numero(2))));
+    }
+
+    private JPanel crearPanelNotificaciones() {
+        VistaTexto vista = new VistaTexto();
+        NotificacionController controlador = new NotificacionControllerImpl(
+                new NotificacionApiClientRest(baseUrl), vista);
+
+        return crearPanel("Notificaciones y recordatorios (CU-02)",
+                new String[] {"ID paciente", "ID solicitud", "ID informe",
+                    "Fecha (yyyy-MM-dd)", "ID notificación"}, vista,
+                new Accion("Procesar recordatorios",
+                        (s, p) -> controlador.procesarRecordatorios(s, p.fecha(3))),
+                new Accion("Enviar preparación",
+                        (s, p) -> controlador.enviarPreparacion(s, p.numero(1))),
+                new Accion("Notificar informe",
+                        (s, p) -> controlador.notificarInforme(s, p.numero(2))),
+                new Accion("Listar histórico",
+                        (s, p) -> controlador.listarPorPaciente(s, p.numero(0))),
+                new Accion("Reintentar",
+                        (s, p) -> controlador.reintentar(s, p.numero(4))),
+                new Accion("Reintentar pendientes",
+                        (s, p) -> controlador.reintentarPendientes(s)));
     }
 
     private JPanel crearPanelParametros() {
@@ -538,8 +596,8 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            InformeClinicoView, SolicitudPruebaView, ListaEsperaView, ParametrosMaestrosView,
-            AuditoriaView {
+            InformeClinicoView, SolicitudPruebaView, ListaEsperaView, SeguimientoView,
+            NotificacionView, ParametrosMaestrosView, AuditoriaView {
 
         private JTextArea area;
 
@@ -650,6 +708,36 @@ public final class ClienteMain {
         }
 
         @Override
+        public void mostrarNotificaciones(List<NotificacionDTO> notificaciones) {
+            mostrarLista(notificaciones);
+        }
+
+        @Override
+        public void mostrarNotificacion(NotificacionDTO notificacion) {
+            escribir(notificacion);
+        }
+
+        @Override
+        public void mostrarRegla(ReglaSeguimientoDTO regla) {
+            escribir(regla);
+        }
+
+        @Override
+        public void mostrarReglas(List<ReglaSeguimientoDTO> reglas) {
+            mostrarLista(reglas);
+        }
+
+        @Override
+        public void mostrarSeguimiento(SeguimientoDTO seguimiento) {
+            escribir(seguimiento);
+        }
+
+        @Override
+        public void mostrarSeguimientos(List<SeguimientoDTO> seguimientos) {
+            mostrarLista(seguimientos);
+        }
+
+        @Override
         public void mostrarMensaje(String mensaje) {
             escribir(mensaje);
         }
@@ -733,6 +821,21 @@ public final class ClienteMain {
                 return "Pista #" + pista.getId() + ": " + pista.getTipo() + " usuario="
                         + pista.getUsuarioId() + " " + pista.getFechaHora() + " recurso="
                         + pista.getRecurso() + " acción=" + pista.getAccion();
+            }
+            if (valor instanceof NotificacionDTO notificacion) {
+                return "Notificación #" + notificacion.getId() + ": " + notificacion.getTipo()
+                        + " [" + notificacion.getEstado() + "] paciente="
+                        + notificacion.getPacienteId() + " intentos=" + notificacion.getIntentos();
+            }
+            if (valor instanceof ReglaSeguimientoDTO regla) {
+                return "Regla #" + regla.getId() + ": " + regla.getPeriodicidad()
+                        + " x" + regla.getNumeroSeguimientos() + " desde " + regla.getFechaInicio()
+                        + " [" + regla.getEstado() + "] paciente=" + regla.getPacienteId();
+            }
+            if (valor instanceof SeguimientoDTO seguimiento) {
+                return "Seguimiento #" + seguimiento.getId() + ": " + seguimiento.getFechaPrevista()
+                        + " [" + seguimiento.getEstado() + "] regla=" + seguimiento.getReglaId()
+                        + " orden=" + seguimiento.getNumeroOrden();
             }
             return String.valueOf(valor);
         }

@@ -25,10 +25,14 @@ import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
 import es.sescam.servidor.controller.ListaEsperaController;
 import es.sescam.servidor.controller.ListaEsperaControllerImpl;
+import es.sescam.servidor.controller.NotificacionController;
+import es.sescam.servidor.controller.NotificacionControllerImpl;
 import es.sescam.servidor.controller.PacienteController;
 import es.sescam.servidor.controller.PacienteControllerImpl;
 import es.sescam.servidor.controller.ParametrosMaestrosController;
 import es.sescam.servidor.controller.ParametrosMaestrosControllerImpl;
+import es.sescam.servidor.controller.SeguimientoController;
+import es.sescam.servidor.controller.SeguimientoControllerImpl;
 import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
 import es.sescam.servidor.hce.ServicioHCEStub;
@@ -41,20 +45,29 @@ import es.sescam.servidor.model.HorarioAtencion;
 import es.sescam.servidor.model.InformeClinico;
 import es.sescam.servidor.model.ListaEspera;
 import es.sescam.servidor.model.Modalidad;
+import es.sescam.servidor.model.Notificacion;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.ParametroPrioridad;
 import es.sescam.servidor.model.PoliticaCitacion;
+import es.sescam.servidor.model.Periodicidad;
 import es.sescam.servidor.model.Prioridad;
 import es.sescam.servidor.model.Protocolo;
+import es.sescam.servidor.model.ReglaSeguimiento;
+import es.sescam.servidor.model.Seguimiento;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
+import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
 import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
 import es.sescam.servidor.repository.ListaEsperaRepositoryMemoria;
+import es.sescam.servidor.repository.NotificacionRepositoryMemoria;
 import es.sescam.servidor.repository.PacienteRepositoryMemoria;
 import es.sescam.servidor.repository.ParametrosMaestrosRepositoryMemoria;
+import es.sescam.servidor.repository.PoliticaNotificacionStub;
+import es.sescam.servidor.repository.ReglaSeguimientoRepositoryMemoria;
+import es.sescam.servidor.repository.SeguimientoRepositoryMemoria;
 import es.sescam.servidor.repository.SolicitudPruebaRepositoryMemoria;
 import es.sescam.servidor.repository.UsuarioRepositoryMemoria;
 import es.sescam.servidor.seguridad.ControlAcceso;
@@ -70,8 +83,10 @@ import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
+import es.sescam.servidor.service.NotificacionServiceImpl;
 import es.sescam.servidor.service.PacienteServiceImpl;
 import es.sescam.servidor.service.ParametrosMaestrosServiceImpl;
+import es.sescam.servidor.service.SeguimientoServiceImpl;
 import es.sescam.servidor.service.SolicitudPruebaServiceImpl;
 
 /**
@@ -105,9 +120,17 @@ public final class ServidorMain {
     private final DoctorRepositoryMemoria doctorRepository = new DoctorRepositoryMemoria();
     private final InformeClinicoRepositoryMemoria informeRepository = new InformeClinicoRepositoryMemoria();
     private final ListaEsperaRepositoryMemoria listaEsperaRepository = new ListaEsperaRepositoryMemoria();
+    private final NotificacionRepositoryMemoria notificacionRepository = new NotificacionRepositoryMemoria();
     private final PacienteRepositoryMemoria pacienteRepository = new PacienteRepositoryMemoria();
     private final ParametrosMaestrosRepositoryMemoria parametrosRepository =
             new ParametrosMaestrosRepositoryMemoria();
+    private final PoliticaNotificacionStub politicaNotificacionRepository =
+            new PoliticaNotificacionStub();
+    private final ProveedorNotificacionesStub proveedorNotificaciones =
+            new ProveedorNotificacionesStub();
+    private final ReglaSeguimientoRepositoryMemoria reglaSeguimientoRepository =
+            new ReglaSeguimientoRepositoryMemoria();
+    private final SeguimientoRepositoryMemoria seguimientoRepository = new SeguimientoRepositoryMemoria();
     private final SolicitudPruebaRepositoryMemoria solicitudRepository =
             new SolicitudPruebaRepositoryMemoria();
     private final UsuarioRepositoryMemoria usuarioRepository = new UsuarioRepositoryMemoria();
@@ -118,13 +141,16 @@ public final class ServidorMain {
     private final GestionUsuariosController gestionUsuariosController;
     private final InformeClinicoController informeController;
     private final ListaEsperaController listaEsperaController;
+    private final NotificacionController notificacionController;
     private final PacienteController pacienteController;
     private final ParametrosMaestrosController parametrosController;
+    private final SeguimientoController seguimientoController;
     private final SolicitudPruebaController solicitudController;
 
     private final Usuario administrador;
     private final Usuario medico;
     private final Usuario administrativo;
+    private final Usuario usuarioPaciente;
 
     /**
      * Arranca el servidor de demostración.
@@ -156,10 +182,18 @@ public final class ServidorMain {
         this.listaEsperaController = new ListaEsperaControllerImpl(
                 new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
                         citaRepository, citaService, parametrosRepository, auditoria));
+        this.notificacionController = new NotificacionControllerImpl(
+                new NotificacionServiceImpl(notificacionRepository,
+                        politicaNotificacionRepository, citaRepository, solicitudRepository,
+                        informeRepository, pacienteRepository, proveedorNotificaciones,
+                        auditoria));
         this.pacienteController = new PacienteControllerImpl(
                 new PacienteServiceImpl(pacienteRepository, auditoria, servicioAdmision));
         this.parametrosController = new ParametrosMaestrosControllerImpl(
                 new ParametrosMaestrosServiceImpl(parametrosRepository, auditoria));
+        this.seguimientoController = new SeguimientoControllerImpl(
+                new SeguimientoServiceImpl(reglaSeguimientoRepository, seguimientoRepository,
+                        solicitudRepository, citaRepository, auditoria));
         this.solicitudController = new SolicitudPruebaControllerImpl(
                 new SolicitudPruebaServiceImpl(solicitudRepository, pacienteRepository,
                         doctorRepository, catalogo, servicioHCE, auditoria));
@@ -172,7 +206,10 @@ public final class ServidorMain {
         this.medico = registrarUsuario("u-medico", "medico.demo", "Médico Demo", Rol.MEDICO);
         this.administrativo = registrarUsuario("u-admision", "admision.demo", "Admisión Demo",
                 Rol.ADMINISTRATIVO);
-        registrarUsuario("u-paciente", "paciente.demo", "Paciente Demo", Rol.PACIENTE);
+        this.usuarioPaciente = new Usuario("u-paciente", "paciente.demo", "Paciente Demo",
+                "00000001A", EnumSet.of(Rol.PACIENTE));
+        usuarioRepository.save(usuarioPaciente);
+        sso.registrarSesion("token-u-paciente", usuarioPaciente);
     }
 
     /**
@@ -189,9 +226,11 @@ public final class ServidorMain {
         ejecutarEtapa("CU-01/CU-02 Gestión de médicos", this::demoDoctores);
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
-        ejecutarEtapa("CU-07 Gestión de citas", this::demoCitas);
+        ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
+        ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
+        ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
 
         System.out.println(SEPARADOR);
@@ -296,6 +335,32 @@ public final class ServidorMain {
                 + servicioHCE.getSolicitudesEnviadas().size());
     }
 
+    private void demoSeguimientos() {
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        if (solicitud == null || solicitud.getPaciente() == null) {
+            System.out.println("  No hay solicitudes de demostración para programar seguimientos.");
+            return;
+        }
+
+        LocalDate inicio = LocalDate.now().plusDays(7);
+        ReglaSeguimiento regla = seguimientoController.programar(medico, solicitud.getId(),
+                Periodicidad.SEMANAL, 2, inicio);
+        System.out.println("  Regla aplicada con id: " + regla.getId() + " ("
+                + regla.getNumeroSeguimientos() + " seguimientos)");
+
+        List<Seguimiento> seguimientos = seguimientoController.listarPorPaciente(
+                usuarioPaciente, solicitud.getPaciente().getId());
+        System.out.println("  Seguimientos visibles para el paciente: " + seguimientos.size());
+
+        if (seguimientos.size() >= 2) {
+            Seguimiento cancelado = seguimientoController.cancelar(medico, seguimientos.get(0).getId());
+            Seguimiento reprogramado = seguimientoController.reprogramar(administrativo,
+                    seguimientos.get(1).getId(), inicio.plusDays(60));
+            System.out.println("  Seguimiento cancelado: " + cancelado.getEstado());
+            System.out.println("  Seguimiento reprogramado: " + reprogramado.getEstado());
+        }
+    }
+
     private void demoCitas() {
         Paciente paciente = Objects.requireNonNull(
                 pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
@@ -376,6 +441,77 @@ public final class ServidorMain {
                 + informeController.listarImagenes(medico, solicitud.getId()).size());
         System.out.println("  Informes enviados a HCE (stub): "
                 + servicioHCE.getInformesEnviados().size());
+    }
+
+    private void demoNotificaciones() {
+        Paciente paciente = Objects.requireNonNull(
+                pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
+                "paciente de demostración");
+        Doctor doctor = Objects.requireNonNull(doctorController.listarDoctores().stream().findFirst()
+                .orElse(null), "médico de demostración");
+        LocalDate hoy = LocalDate.now();
+        LocalDate fechaCita = hoy.plusDays(1);
+
+        Cita cita = citaRepository.findAll().stream()
+                .filter(actual -> fechaCita.equals(actual.getFecha())
+                        && !"CANCELADA".equals(actual.getEstado()))
+                .findFirst()
+                .orElseGet(() -> citaController.crearCita(new Cita(null, fechaCita,
+                        LocalTime.of(9, 30), "CONFIRMADA", paciente, doctor)));
+        System.out.println("  Cita para el recordatorio: " + cita.getId()
+                + " (" + cita.getFecha() + ")");
+
+        List<Notificacion> recordatorios =
+                notificacionController.procesarRecordatorios(administrativo, hoy);
+        System.out.println("  Recordatorios procesados: " + recordatorios.size());
+        for (Notificacion notificacion : recordatorios) {
+            System.out.println("    " + notificacion.getTipo() + " -> "
+                    + notificacion.getEstado() + " (" + notificacion.getDestinatario() + ")");
+        }
+
+        System.out.println("  Histórico del paciente (consulta propia): "
+                + notificacionController.listarPorPaciente(usuarioPaciente, paciente.getId()).size());
+
+        InformeClinico informe = informeRepository.findAll().stream().findFirst().orElse(null);
+        if (informe != null) {
+            Notificacion aviso = notificacionController.notificarInformeDisponible(medico,
+                    informe.getId());
+            System.out.println("  Aviso de informe disponible: " + aviso.getEstado());
+        }
+
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream()
+                .filter(actual -> actual.getPreparacionPrevia() != null
+                        && !actual.getPreparacionPrevia().isBlank())
+                .findFirst()
+                .orElseGet(() -> prescribirSolicitudConPreparacion(paciente, doctor));
+
+        proveedorNotificaciones.marcarDestinoFallido(paciente.getEmail());
+        Notificacion preparacion = notificacionController.enviarPreparacion(medico,
+                solicitud.getId());
+        System.out.println("  Preparación con destino fallido: " + preparacion.getEstado()
+                + " (intentos " + preparacion.getIntentos() + ")");
+
+        proveedorNotificaciones.limpiarDestinosFallidos();
+        Notificacion reintentada = notificacionController.reintentar(administrativo,
+                preparacion.getId());
+        System.out.println("  Preparación tras reintento: " + reintentada.getEstado()
+                + " (intentos " + reintentada.getIntentos() + ")");
+        System.out.println("  Notificaciones fallidas reenviadas en bloque: "
+                + notificacionController.reintentarPendientes(administrativo));
+    }
+
+    private SolicitudPrueba prescribirSolicitudConPreparacion(Paciente paciente, Doctor doctor) {
+        TipoPrueba tipo = Objects.requireNonNull(catalogo.obtenerPorId(3L).orElse(null),
+                "tipo de prueba con preparación");
+        SolicitudPrueba solicitud = new SolicitudPrueba();
+        solicitud.setPaciente(paciente);
+        solicitud.setDoctor(doctor);
+        solicitud.setTipoPrueba(tipo);
+        solicitud.setPrioridad(Prioridad.ORDINARIA);
+        solicitud.setIndicacionClinica("Preparación de demostración");
+        solicitud.setJustificacion("Datos ficticios de demostración");
+        solicitud.setConsentimientoInformadoAceptado(false);
+        return solicitudController.prescribir(medico, solicitud);
     }
 
     private void demoAuditoria() {
