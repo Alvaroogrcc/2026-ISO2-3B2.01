@@ -1,6 +1,7 @@
 package es.sescam.servidor;
 
 import java.time.DayOfWeek;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -9,10 +10,11 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.servidor.admision.ServicioAdmisionStub;
-import es.sescam.servidor.auditoria.AuditoriaStub;
 import es.sescam.servidor.autorizacion.ServicioAutorizacionClinicaStub;
 import es.sescam.servidor.catalogo.CatalogoPruebas;
 import es.sescam.servidor.catalogo.CatalogoPruebasStub;
+import es.sescam.servidor.controller.AuditoriaController;
+import es.sescam.servidor.controller.AuditoriaControllerImpl;
 import es.sescam.servidor.controller.CitaController;
 import es.sescam.servidor.controller.CitaControllerImpl;
 import es.sescam.servidor.controller.DoctorController;
@@ -39,6 +41,7 @@ import es.sescam.servidor.hce.ServicioHCEStub;
 import es.sescam.servidor.imagenes.ServicioImagenesStub;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
+import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.EstadoSeguimiento;
 import es.sescam.servidor.model.HorarioAtencion;
@@ -58,6 +61,7 @@ import es.sescam.servidor.model.Seguimiento;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
@@ -75,9 +79,11 @@ import es.sescam.servidor.seguridad.ControlAccesoBasico;
 import es.sescam.servidor.seguridad.Rol;
 import es.sescam.servidor.seguridad.ServicioAutenticacionSSOMemoria;
 import es.sescam.servidor.seguridad.Usuario;
+import es.sescam.servidor.service.AuditoriaServiceImpl;
 import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
+import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
@@ -107,7 +113,8 @@ public final class ServidorMain {
     private static final String SEPARADOR = "------------------------------------------------------------";
     private static final String TOKEN_ADMIN = "token-u-admin";
 
-    private final AuditoriaStub auditoria = new AuditoriaStub();
+    private final AuditoriaServiceImpl auditoria = new AuditoriaServiceImpl(
+            new AuditoriaRepositoryMemoria(Duration.ofDays(90)));
     private final ControlAcceso controlAcceso;
     private final ServicioAutenticacionSSOMemoria sso = new ServicioAutenticacionSSOMemoria();
     private final CatalogoPruebas catalogo = new CatalogoPruebasStub();
@@ -133,6 +140,7 @@ public final class ServidorMain {
             new SolicitudPruebaRepositoryMemoria();
     private final UsuarioRepositoryMemoria usuarioRepository = new UsuarioRepositoryMemoria();
 
+    private final AuditoriaController auditoriaController;
     private final CitaController citaController;
     private final DoctorController doctorController;
     private final GestionUsuariosController gestionUsuariosController;
@@ -164,6 +172,7 @@ public final class ServidorMain {
      */
     private ServidorMain() {
         this.controlAcceso = new ControlAccesoBasico(auditoria);
+        this.auditoriaController = new AuditoriaControllerImpl(auditoria);
 
         CitaService citaService = new CitaServiceImpl(citaRepository, auditoria);
         this.citaController = new CitaControllerImpl(citaService);
@@ -233,9 +242,11 @@ public final class ServidorMain {
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
+        ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
 
         System.out.println(SEPARADOR);
-        System.out.println("Eventos de auditoría registrados: " + auditoria.getEventos().size());
+        System.out.println("Pistas de auditoría registradas: "
+                + auditoriaController.consultarPistas(administrador, FiltroAuditoria.todo()).size());
         System.out.println("Fin de la demostración.");
     }
 
@@ -545,6 +556,14 @@ public final class ServidorMain {
         solicitud.setJustificacion("Datos ficticios de demostración");
         solicitud.setConsentimientoInformadoAceptado(false);
         return solicitudController.prescribir(medico, solicitud);
+    }
+
+    private void demoAuditoria() {
+        List<RegistroAuditoria> pistas = auditoriaController.consultarPistas(administrador,
+                new FiltroAuditoria(null, "cita", null, null, null));
+        System.out.println("  Pistas relativas a citas consultadas por el administrador: "
+                + pistas.size());
+        System.out.println("  Política de retención aplicada: 90 días (configurada en el arranque)");
     }
 
     private Usuario registrarUsuario(String id, String nombreUsuario, String nombreCompleto, Rol rol) {
