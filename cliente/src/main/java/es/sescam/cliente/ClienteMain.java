@@ -40,6 +40,8 @@ import es.sescam.cliente.controller.InformeClinicoController;
 import es.sescam.cliente.controller.InformeClinicoControllerImpl;
 import es.sescam.cliente.controller.ListaEsperaController;
 import es.sescam.cliente.controller.ListaEsperaControllerImpl;
+import es.sescam.cliente.controller.NotificacionController;
+import es.sescam.cliente.controller.NotificacionControllerImpl;
 import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.controller.ParametrosMaestrosController;
@@ -54,6 +56,7 @@ import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
 import es.sescam.cliente.model.ListaEsperaDTO;
+import es.sescam.cliente.model.NotificacionDTO;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PeriodicidadDTO;
@@ -68,6 +71,7 @@ import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.ListaEsperaApiClientRest;
+import es.sescam.cliente.service.NotificacionApiClientRest;
 import es.sescam.cliente.service.PacienteApiClientRest;
 import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
 import es.sescam.cliente.service.SeguimientoApiClientRest;
@@ -78,6 +82,7 @@ import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.ListaEsperaView;
+import es.sescam.cliente.view.NotificacionView;
 import es.sescam.cliente.view.PacienteView;
 import es.sescam.cliente.view.ParametrosMaestrosView;
 import es.sescam.cliente.view.SeguimientoView;
@@ -187,6 +192,7 @@ public final class ClienteMain {
         pestañas.addTab("Listas de espera", crearPanelListasEspera());
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
+        pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
     }
 
@@ -312,6 +318,28 @@ public final class ClienteMain {
                 new Accion("Firmar", (s, p) -> controlador.firmar(s, p.numero(0))),
                 new Accion("Cargar imágenes",
                         (s, p) -> controlador.cargarImagenes(s, p.numero(2))));
+    }
+
+    private JPanel crearPanelNotificaciones() {
+        VistaTexto vista = new VistaTexto();
+        NotificacionController controlador = new NotificacionControllerImpl(
+                new NotificacionApiClientRest(baseUrl), vista);
+
+        return crearPanel("Notificaciones y recordatorios (CU-02)",
+                new String[] {"ID paciente", "ID solicitud", "ID informe",
+                    "Fecha (yyyy-MM-dd)", "ID notificación"}, vista,
+                new Accion("Procesar recordatorios",
+                        (s, p) -> controlador.procesarRecordatorios(s, p.fecha(3))),
+                new Accion("Enviar preparación",
+                        (s, p) -> controlador.enviarPreparacion(s, p.numero(1))),
+                new Accion("Notificar informe",
+                        (s, p) -> controlador.notificarInforme(s, p.numero(2))),
+                new Accion("Listar histórico",
+                        (s, p) -> controlador.listarPorPaciente(s, p.numero(0))),
+                new Accion("Reintentar",
+                        (s, p) -> controlador.reintentar(s, p.numero(4))),
+                new Accion("Reintentar pendientes",
+                        (s, p) -> controlador.reintentarPendientes(s)));
     }
 
     private JPanel crearPanelParametros() {
@@ -534,7 +562,7 @@ public final class ClienteMain {
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
             InformeClinicoView, SolicitudPruebaView, ListaEsperaView, SeguimientoView,
-            ParametrosMaestrosView {
+            NotificacionView, ParametrosMaestrosView {
 
         private JTextArea area;
 
@@ -640,6 +668,16 @@ public final class ClienteMain {
         }
 
         @Override
+        public void mostrarNotificaciones(List<NotificacionDTO> notificaciones) {
+            mostrarLista(notificaciones);
+        }
+
+        @Override
+        public void mostrarNotificacion(NotificacionDTO notificacion) {
+            escribir(notificacion);
+        }
+
+        @Override
         public void mostrarRegla(ReglaSeguimientoDTO regla) {
             escribir(regla);
         }
@@ -738,6 +776,11 @@ public final class ClienteMain {
             if (valor instanceof ParametroPrioridadDTO parametro) {
                 return "Prioridad #" + parametro.getId() + ": " + parametro.getPrioridad()
                         + " (" + parametro.getDiasMaximosEspera() + " días)";
+            }
+            if (valor instanceof NotificacionDTO notificacion) {
+                return "Notificación #" + notificacion.getId() + ": " + notificacion.getTipo()
+                        + " [" + notificacion.getEstado() + "] paciente="
+                        + notificacion.getPacienteId() + " intentos=" + notificacion.getIntentos();
             }
             if (valor instanceof ReglaSeguimientoDTO regla) {
                 return "Regla #" + regla.getId() + ": " + regla.getPeriodicidad()
