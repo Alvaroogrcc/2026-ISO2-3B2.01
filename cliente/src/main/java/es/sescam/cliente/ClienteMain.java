@@ -11,7 +11,9 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import javax.swing.BorderFactory;
@@ -36,6 +38,8 @@ import es.sescam.cliente.controller.DoctorController;
 import es.sescam.cliente.controller.DoctorControllerImpl;
 import es.sescam.cliente.controller.InformeClinicoController;
 import es.sescam.cliente.controller.InformeClinicoControllerImpl;
+import es.sescam.cliente.controller.ListaEsperaController;
+import es.sescam.cliente.controller.ListaEsperaControllerImpl;
 import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.controller.ParametrosMaestrosController;
@@ -47,6 +51,7 @@ import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
+import es.sescam.cliente.model.ListaEsperaDTO;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
@@ -57,6 +62,7 @@ import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
+import es.sescam.cliente.service.ListaEsperaApiClientRest;
 import es.sescam.cliente.service.PacienteApiClientRest;
 import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
 import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
@@ -65,6 +71,7 @@ import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.InformeClinicoView;
+import es.sescam.cliente.view.ListaEsperaView;
 import es.sescam.cliente.view.PacienteView;
 import es.sescam.cliente.view.ParametrosMaestrosView;
 import es.sescam.cliente.view.SolicitudPruebaView;
@@ -169,6 +176,7 @@ public final class ClienteMain {
         pestañas.addTab("Pacientes", crearPanelPacientes());
         pestañas.addTab("Médicos", crearPanelDoctores());
         pestañas.addTab("Citas", crearPanelCitas());
+        pestañas.addTab("Listas de espera", crearPanelListasEspera());
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
@@ -221,6 +229,28 @@ public final class ClienteMain {
                         (s, p) -> controlador.reprogramarCita(s, p.numero(0), p.fecha(2), p.hora(3))),
                 new Accion("Cancelar",
                         (s, p) -> controlador.cancelarCita(s, p.numero(0))));
+    }
+
+    private JPanel crearPanelListasEspera() {
+        VistaTexto vista = new VistaTexto();
+        ListaEsperaController controlador = new ListaEsperaControllerImpl(
+                new ListaEsperaApiClientRest(baseUrl), vista);
+
+        return crearPanel("Listas de espera (CU-15)",
+                new String[] {"ID entrada", "ID solicitud", "ID cita", "ID tipo de prueba",
+                    "ID doctor", "Fecha (yyyy-MM-dd)", "Prioridad"}, vista,
+                new Accion("Listar pendientes",
+                        (s, p) -> controlador.listarPendientes(s, p.numeroOpcional(3))),
+                new Accion("Añadir",
+                        (s, p) -> controlador.agregar(s, p.numero(1), p.numero(2), p.prioridad(6))),
+                new Accion("Reordenar",
+                        (s, p) -> controlador.reordenar(s, p.numero(0), p.prioridad(6))),
+                new Accion("Retirar", (s, p) -> controlador.retirar(s, p.numero(0))),
+                new Accion("Buscar hueco",
+                        (s, p) -> controlador.buscarHueco(s, p.numero(4), p.fecha(5))),
+                new Accion("Asignar siguiente",
+                        (s, p) -> controlador.asignarSiguiente(s, p.numero(3), p.numero(4),
+                                p.fecha(5))));
     }
 
     private JPanel crearPanelSolicitudes() {
@@ -429,6 +459,24 @@ public final class ClienteMain {
             }
         }
 
+        private Long numeroOpcional(int indice) {
+            return texto(indice).isEmpty() ? null : numero(indice);
+        }
+
+        private PrioridadSolicitud prioridad(int indice) {
+            String valor = texto(indice);
+            if (valor.isEmpty()) {
+                throw new IllegalArgumentException("Introduzca una prioridad en el campo "
+                        + (indice + 1));
+            }
+            try {
+                return PrioridadSolicitud.valueOf(valor.toUpperCase(Locale.ROOT));
+            } catch (IllegalArgumentException excepcion) {
+                throw new IllegalArgumentException(
+                        "La prioridad debe ser URGENTE, PREFERENTE u ORDINARIA");
+            }
+        }
+
         private LocalDate fecha(int indice) {
             try {
                 return LocalDate.parse(texto(indice));
@@ -455,7 +503,7 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            InformeClinicoView, SolicitudPruebaView, ParametrosMaestrosView {
+            InformeClinicoView, SolicitudPruebaView, ListaEsperaView, ParametrosMaestrosView {
 
         private JTextArea area;
 
@@ -516,6 +564,23 @@ public final class ClienteMain {
         @Override
         public void mostrarSolicitudesPendientes(List<SolicitudPruebaDTO> solicitudes) {
             mostrarLista(solicitudes);
+        }
+
+        @Override
+        public void mostrarListaEspera(List<ListaEsperaDTO> entradas) {
+            mostrarLista(entradas);
+        }
+
+        @Override
+        public void mostrarEntrada(ListaEsperaDTO entrada) {
+            escribir(entrada);
+        }
+
+        @Override
+        public void mostrarHueco(Optional<LocalTime> hueco) {
+            escribir(hueco != null && hueco.isPresent()
+                    ? "Hueco disponible: " + hueco.orElseThrow()
+                    : "No hay hueco disponible.");
         }
 
         @Override
@@ -599,6 +664,11 @@ public final class ClienteMain {
                 return "Solicitud #" + solicitud.getId() + ": " + solicitud.getEstado()
                         + " paciente=" + solicitud.getPacienteId()
                         + " prioridad=" + solicitud.getPrioridad();
+            }
+            if (valor instanceof ListaEsperaDTO entrada) {
+                return "Lista de espera #" + entrada.getId() + ": paciente="
+                        + entrada.getPacienteId() + " prueba=" + entrada.getTipoPruebaNombre()
+                        + " prioridad=" + entrada.getPrioridad() + " estado=" + entrada.getEstado();
             }
             if (valor instanceof TipoPruebaDTO tipo) {
                 return "Tipo de prueba #" + tipo.getId() + ": " + tipo.getNombre()

@@ -38,8 +38,8 @@ Clientes previstos: escritorio, móvil y web (por eso las vistas son interfaces)
 |---|---|---|
 | It. 0 (Inicio) | 9/11 – 13/11 | Base: contratos, modelo, CI, documentación |
 | It. 1 (Base) | 16/11 – 27/11 | CU-01, 06, 09, 12, 13, 17, 18 |
-| It. 2 (Altos) | 30/11 – 4/12 | CU-02, 05, 07, 10, 15, 19 |
-| It. 3 (Medios + Bajos) | 7/12 – 11/12 | CU-03, 04, 08, 11, 14, 16, 20, 21 |
+| It. 2 (Altos) | 23/11 – 27/11 | CU-02, 05, 07, 10, 15, 19 |
+| It. 3 (Medios + Bajos) | 30/11 – 4/12 | CU-03, 04, 08, 11, 14, 16, 20, 21 |
 | It. N (Transición) | 14/12 – 15/12 | Integración, empaquetado, despliegue, manual |
 
 ## 4. Arquitectura (guardarraíles)

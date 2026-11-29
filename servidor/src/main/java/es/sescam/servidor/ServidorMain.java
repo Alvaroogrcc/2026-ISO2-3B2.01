@@ -20,6 +20,8 @@ import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
 import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
+import es.sescam.servidor.controller.ListaEsperaController;
+import es.sescam.servidor.controller.ListaEsperaControllerImpl;
 import es.sescam.servidor.controller.PacienteController;
 import es.sescam.servidor.controller.PacienteControllerImpl;
 import es.sescam.servidor.controller.ParametrosMaestrosController;
@@ -33,6 +35,7 @@ import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.HorarioAtencion;
 import es.sescam.servidor.model.InformeClinico;
+import es.sescam.servidor.model.ListaEspera;
 import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.ParametroPrioridad;
@@ -44,6 +47,7 @@ import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
+import es.sescam.servidor.repository.ListaEsperaRepositoryMemoria;
 import es.sescam.servidor.repository.PacienteRepositoryMemoria;
 import es.sescam.servidor.repository.ParametrosMaestrosRepositoryMemoria;
 import es.sescam.servidor.repository.SolicitudPruebaRepositoryMemoria;
@@ -53,10 +57,12 @@ import es.sescam.servidor.seguridad.ControlAccesoBasico;
 import es.sescam.servidor.seguridad.Rol;
 import es.sescam.servidor.seguridad.ServicioAutenticacionSSOMemoria;
 import es.sescam.servidor.seguridad.Usuario;
+import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
+import es.sescam.servidor.service.ListaEsperaServiceImpl;
 import es.sescam.servidor.service.PacienteServiceImpl;
 import es.sescam.servidor.service.ParametrosMaestrosServiceImpl;
 import es.sescam.servidor.service.SolicitudPruebaServiceImpl;
@@ -90,6 +96,7 @@ public final class ServidorMain {
     private final CitaRepositoryMemoria citaRepository = new CitaRepositoryMemoria();
     private final DoctorRepositoryMemoria doctorRepository = new DoctorRepositoryMemoria();
     private final InformeClinicoRepositoryMemoria informeRepository = new InformeClinicoRepositoryMemoria();
+    private final ListaEsperaRepositoryMemoria listaEsperaRepository = new ListaEsperaRepositoryMemoria();
     private final PacienteRepositoryMemoria pacienteRepository = new PacienteRepositoryMemoria();
     private final ParametrosMaestrosRepositoryMemoria parametrosRepository =
             new ParametrosMaestrosRepositoryMemoria();
@@ -101,6 +108,7 @@ public final class ServidorMain {
     private final DoctorController doctorController;
     private final GestionUsuariosController gestionUsuariosController;
     private final InformeClinicoController informeController;
+    private final ListaEsperaController listaEsperaController;
     private final PacienteController pacienteController;
     private final ParametrosMaestrosController parametrosController;
     private final SolicitudPruebaController solicitudController;
@@ -124,8 +132,8 @@ public final class ServidorMain {
     private ServidorMain() {
         this.controlAcceso = new ControlAccesoBasico(auditoria);
 
-        this.citaController = new CitaControllerImpl(
-                new CitaServiceImpl(citaRepository, auditoria));
+        CitaService citaService = new CitaServiceImpl(citaRepository, auditoria);
+        this.citaController = new CitaControllerImpl(citaService);
         this.doctorController = new DoctorControllerImpl(
                 new DoctorServiceImpl(doctorRepository));
         this.gestionUsuariosController = new GestionUsuariosControllerImpl(
@@ -135,6 +143,9 @@ public final class ServidorMain {
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
                         new ServicioImagenesStub(), servicioHCE,
                         new ServicioAutorizacionClinicaStub(solicitudRepository), auditoria));
+        this.listaEsperaController = new ListaEsperaControllerImpl(
+                new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
+                        citaRepository, citaService, parametrosRepository, auditoria));
         this.pacienteController = new PacienteControllerImpl(
                 new PacienteServiceImpl(pacienteRepository, auditoria, servicioAdmision));
         this.parametrosController = new ParametrosMaestrosControllerImpl(
@@ -169,6 +180,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
         ejecutarEtapa("CU-07 Gestión de citas", this::demoCitas);
+        ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
 
         System.out.println(SEPARADOR);
@@ -294,6 +306,44 @@ public final class ServidorMain {
 
         Cita cancelada = citaController.cancelarCita(reprogramada.getId(), administrativo);
         System.out.println("  Cita cancelada: " + cancelada.getEstado());
+    }
+
+    private void demoListasEspera() {
+        Paciente paciente = Objects.requireNonNull(
+                pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
+                "paciente de demostración");
+        Doctor doctor = Objects.requireNonNull(doctorController.listarDoctores().stream().findFirst()
+                .orElse(null), "médico de demostración");
+        TipoPrueba tipo = Objects.requireNonNull(catalogo.obtenerPorId(1L).orElse(null),
+                "tipo de prueba de demostración");
+
+        SolicitudPrueba solicitud = new SolicitudPrueba();
+        solicitud.setPaciente(paciente);
+        solicitud.setDoctor(doctor);
+        solicitud.setTipoPrueba(tipo);
+        solicitud.setPrioridad(Prioridad.ORDINARIA);
+        solicitud.setIndicacionClinica("Seguimiento de lista de espera");
+        solicitud.setJustificacion("Datos ficticios de demostración");
+        solicitud.setConsentimientoInformadoAceptado(false);
+        SolicitudPrueba guardada = solicitudController.prescribir(medico, solicitud);
+
+        LocalDate fecha = LocalDate.of(2026, 11, 30);
+        Cita cita = citaController.crearCita(new Cita(null, null, null, "PENDIENTE",
+                paciente, doctor));
+        ListaEspera entrada = listaEsperaController.agregar(administrativo, guardada.getId(),
+                cita.getId(), Prioridad.URGENTE);
+        System.out.println("  Entrada de lista de espera con id: " + entrada.getId()
+                + " (" + entrada.getEstado() + ", prioridad " + entrada.getPrioridad() + ")");
+        System.out.println("  Entradas pendientes: "
+                + listaEsperaController.listarPendientes(administrativo, null).size());
+        System.out.println("  Primer hueco del doctor: "
+                + listaEsperaController.buscarHueco(administrativo, doctor.getId(), fecha)
+                        .map(LocalTime::toString).orElse("sin hueco"));
+        ListaEspera asignada = listaEsperaController.asignarSiguiente(administrativo,
+                tipo.getId(), doctor.getId(), fecha);
+        System.out.println("  Entrada asignada: " + asignada.getEstado());
+        System.out.println("  Cita confirmada: "
+                + citaController.obtenerCita(asignada.getCitaId()).orElseThrow().getEstado());
     }
 
     private void demoInformes() {
