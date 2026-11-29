@@ -5,6 +5,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Objects;
 
 import es.sescam.servidor.admision.ServicioAdmisionStub;
@@ -26,6 +27,8 @@ import es.sescam.servidor.controller.PacienteController;
 import es.sescam.servidor.controller.PacienteControllerImpl;
 import es.sescam.servidor.controller.ParametrosMaestrosController;
 import es.sescam.servidor.controller.ParametrosMaestrosControllerImpl;
+import es.sescam.servidor.controller.SeguimientoController;
+import es.sescam.servidor.controller.SeguimientoControllerImpl;
 import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
 import es.sescam.servidor.hce.ServicioHCEStub;
@@ -40,8 +43,11 @@ import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.ParametroPrioridad;
 import es.sescam.servidor.model.PoliticaCitacion;
+import es.sescam.servidor.model.Periodicidad;
 import es.sescam.servidor.model.Prioridad;
 import es.sescam.servidor.model.Protocolo;
+import es.sescam.servidor.model.ReglaSeguimiento;
+import es.sescam.servidor.model.Seguimiento;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
@@ -50,6 +56,8 @@ import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
 import es.sescam.servidor.repository.ListaEsperaRepositoryMemoria;
 import es.sescam.servidor.repository.PacienteRepositoryMemoria;
 import es.sescam.servidor.repository.ParametrosMaestrosRepositoryMemoria;
+import es.sescam.servidor.repository.ReglaSeguimientoRepositoryMemoria;
+import es.sescam.servidor.repository.SeguimientoRepositoryMemoria;
 import es.sescam.servidor.repository.SolicitudPruebaRepositoryMemoria;
 import es.sescam.servidor.repository.UsuarioRepositoryMemoria;
 import es.sescam.servidor.seguridad.ControlAcceso;
@@ -65,6 +73,7 @@ import es.sescam.servidor.service.InformeClinicoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
 import es.sescam.servidor.service.PacienteServiceImpl;
 import es.sescam.servidor.service.ParametrosMaestrosServiceImpl;
+import es.sescam.servidor.service.SeguimientoServiceImpl;
 import es.sescam.servidor.service.SolicitudPruebaServiceImpl;
 
 /**
@@ -100,6 +109,9 @@ public final class ServidorMain {
     private final PacienteRepositoryMemoria pacienteRepository = new PacienteRepositoryMemoria();
     private final ParametrosMaestrosRepositoryMemoria parametrosRepository =
             new ParametrosMaestrosRepositoryMemoria();
+    private final ReglaSeguimientoRepositoryMemoria reglaSeguimientoRepository =
+            new ReglaSeguimientoRepositoryMemoria();
+    private final SeguimientoRepositoryMemoria seguimientoRepository = new SeguimientoRepositoryMemoria();
     private final SolicitudPruebaRepositoryMemoria solicitudRepository =
             new SolicitudPruebaRepositoryMemoria();
     private final UsuarioRepositoryMemoria usuarioRepository = new UsuarioRepositoryMemoria();
@@ -111,11 +123,13 @@ public final class ServidorMain {
     private final ListaEsperaController listaEsperaController;
     private final PacienteController pacienteController;
     private final ParametrosMaestrosController parametrosController;
+    private final SeguimientoController seguimientoController;
     private final SolicitudPruebaController solicitudController;
 
     private final Usuario administrador;
     private final Usuario medico;
     private final Usuario administrativo;
+    private final Usuario paciente;
 
     /**
      * Arranca el servidor de demostración.
@@ -150,6 +164,9 @@ public final class ServidorMain {
                 new PacienteServiceImpl(pacienteRepository, auditoria, servicioAdmision));
         this.parametrosController = new ParametrosMaestrosControllerImpl(
                 new ParametrosMaestrosServiceImpl(parametrosRepository, auditoria));
+        this.seguimientoController = new SeguimientoControllerImpl(
+                new SeguimientoServiceImpl(reglaSeguimientoRepository, seguimientoRepository,
+                        solicitudRepository, citaRepository, auditoria));
         this.solicitudController = new SolicitudPruebaControllerImpl(
                 new SolicitudPruebaServiceImpl(solicitudRepository, pacienteRepository,
                         doctorRepository, catalogo, servicioHCE, auditoria));
@@ -162,7 +179,7 @@ public final class ServidorMain {
         this.medico = registrarUsuario("u-medico", "medico.demo", "Médico Demo", Rol.MEDICO);
         this.administrativo = registrarUsuario("u-admision", "admision.demo", "Admisión Demo",
                 Rol.ADMINISTRATIVO);
-        registrarUsuario("u-paciente", "paciente.demo", "Paciente Demo", Rol.PACIENTE);
+        this.paciente = registrarUsuario("u-paciente", "paciente.demo", "Paciente Demo", Rol.PACIENTE);
     }
 
     /**
@@ -179,8 +196,9 @@ public final class ServidorMain {
         ejecutarEtapa("CU-01/CU-02 Gestión de médicos", this::demoDoctores);
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
-        ejecutarEtapa("CU-07 Gestión de citas", this::demoCitas);
+        ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
+        ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
 
         System.out.println(SEPARADOR);
@@ -282,6 +300,32 @@ public final class ServidorMain {
                 + solicitudController.listarPendientes(administrativo).size());
         System.out.println("  Solicitudes enviadas a HCE (stub): "
                 + servicioHCE.getSolicitudesEnviadas().size());
+    }
+
+    private void demoSeguimientos() {
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        if (solicitud == null || solicitud.getPaciente() == null) {
+            System.out.println("  No hay solicitudes de demostración para programar seguimientos.");
+            return;
+        }
+
+        LocalDate inicio = LocalDate.now().plusDays(7);
+        ReglaSeguimiento regla = seguimientoController.programar(medico, solicitud.getId(),
+                Periodicidad.SEMANAL, 2, inicio);
+        System.out.println("  Regla aplicada con id: " + regla.getId() + " ("
+                + regla.getNumeroSeguimientos() + " seguimientos)");
+
+        List<Seguimiento> seguimientos = seguimientoController.listarPorPaciente(
+                paciente, solicitud.getPaciente().getId());
+        System.out.println("  Seguimientos visibles para el paciente: " + seguimientos.size());
+
+        if (seguimientos.size() >= 2) {
+            Seguimiento cancelado = seguimientoController.cancelar(medico, seguimientos.get(0).getId());
+            Seguimiento reprogramado = seguimientoController.reprogramar(administrativo,
+                    seguimientos.get(1).getId(), inicio.plusDays(60));
+            System.out.println("  Seguimiento cancelado: " + cancelado.getEstado());
+            System.out.println("  Seguimiento reprogramado: " + reprogramado.getEstado());
+        }
     }
 
     private void demoCitas() {
