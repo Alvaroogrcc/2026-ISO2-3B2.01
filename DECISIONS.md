@@ -96,3 +96,56 @@ Las **clases de datos** existentes (`Cita`, `Paciente`, `Doctor`, `Persona` y DT
 - El **cliente** no accede directamente a clases del servidor: se comunica a través de la interfaz `ApiClient` (abstracción del canal) intercambiando **DTOs** (`*DTO`).
 - La implementación prevista es una **API remota (p. ej. REST/HTTP)** expuesta por el módulo `servidor`; `ApiClientRest` encapsula el punto de acceso (p. ej. `baseUrl`) y en iteraciones posteriores incorporará las llamadas reales a la red. Las vistas se mantienen como interfaces para desacoplar la UI concreta de cada plataforma.
 - El **servidor** expone la funcionalidad mediante sus interfaces de controlador/servicio sobre el modelo de dominio; la adaptación modelo↔DTO se realizará en la frontera cuando se concrete la API. Se pospone un módulo común de contratos/DTOs hasta definir el contrato de API/serialización para evitar acoplamiento prematuro.
+
+## D-004 · VERSIONADO DE MÓDULOS Y RELEASES
+
+Fecha: 30/11/2026
+
+### 1. Regla acordada
+
+- Se aplica **Semantic Versioning**.
+- Cada caso de uso que modifique un módulo sube **+1 versión menor (MINOR)** de ese módulo. Como los CU afectan a cliente y servidor, ambos módulos avanzan en paralelo.
+- Las versiones son **simples**: no se usa `-SNAPSHOT` en ningún `pom`.
+- El `pom` padre representa la versión del producto y sube una MINOR al cerrar cada iteración/release.
+- En cada release, el `pom` padre y los módulos quedan con la versión publicada, sin `-SNAPSHOT`.
+
+### 2. Plan de versiones
+
+| Iteración | Versión padre | Versión `servidor`/`cliente` | Release |
+| :--- | :--- | :--- | :--- |
+| **It0** | `0.1.0` | `1.0.0` | — |
+| **It1** (7 CU) | `0.1.0` | `1.7.0` | `v0.1.0` |
+| **It2** (6 CU) | `0.2.0` | `1.13.0` | `v0.2.0` |
+| **It3** (8 CU) | `0.3.0` | `1.21.0` | `v0.3.0` |
+| **ItN** (cierre) | `1.0.0` | `1.21.0` | `v1.0.0` |
+
+### 3. Reparto de versiones por caso de uso
+
+| Iteración | CU | Versión del módulo |
+| :--- | :--- | :--- |
+| It1 | CU-01 | `1.1.0` |
+| It1 | CU-06 | `1.2.0` |
+| It1 | CU-09 | `1.3.0` |
+| It1 | CU-12 | `1.4.0` |
+| It1 | CU-13 | `1.5.0` |
+| It1 | CU-17 | `1.6.0` |
+| It1 | CU-18 | `1.7.0` |
+| It2 | CU-02 | `1.8.0` |
+| It2 | CU-05 | `1.9.0` |
+| It2 | CU-07 | `1.10.0` |
+| It2 | CU-10 | `1.11.0` |
+| It2 | CU-15 | `1.12.0` |
+| It2 | CU-19 | `1.13.0` |
+| It3 | CU-03 | `1.14.0` |
+| It3 | CU-04 | `1.15.0` |
+| It3 | CU-08 | `1.16.0` |
+| It3 | CU-11 | `1.17.0` |
+| It3 | CU-14 | `1.18.0` |
+| It3 | CU-16 | `1.19.0` |
+| It3 | CU-20 | `1.20.0` |
+| It3 | CU-21 | `1.21.0` |
+
+### 4. Estado histórico
+
+- La release `v0.1.0` se publicó con `0.1.0-SNAPSHOT` en el padre y `1.0.0-SNAPSHOT` en los módulos. No se reescribe la historia; la corrección se aplica desde la siguiente release.
+- El tag `v.0.1.1` se documentará en la decisión correspondiente al proceso de release.
