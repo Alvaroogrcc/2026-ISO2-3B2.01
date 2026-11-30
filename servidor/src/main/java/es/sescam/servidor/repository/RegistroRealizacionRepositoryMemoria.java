@@ -37,6 +37,19 @@ public class RegistroRealizacionRepositoryMemoria implements RegistroRealizacion
     }
 
     @Override
+    public Optional<RegistroRealizacion> findBySolicitudId(Long solicitudId) {
+        if (solicitudId == null) {
+            return Optional.empty();
+        }
+        for (RegistroRealizacion registro : registros.values()) {
+            if (solicitudId.equals(registro.getSolicitudId())) {
+                return Optional.of(registro);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
     public RegistroRealizacion save(RegistroRealizacion registro) {
         Objects.requireNonNull(registro, "registro");
         if (registro.getId() == null) {
