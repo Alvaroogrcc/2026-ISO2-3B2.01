@@ -21,7 +21,8 @@ puertos ni espera peticiones: imprime una demostración por consola y termina.
 `ServidorMain` es el **único punto de composición** del módulo. En su constructor
 crea, en este orden:
 
-1. `AuditoriaStub`, `ControlAccesoBasico` y `ServicioAutenticacionSSOMemoria`.
+1. `AuditoriaServiceImpl` (con retención configurada), `ControlAccesoBasico` y
+   `ServicioAutenticacionSSOMemoria`.
 2. Integraciones simuladas: `CatalogoPruebasStub`, `ServicioHCEStub`,
    `ServicioAdmisionStub`, `ServicioImagenesStub` y
    `ServicioAutorizacionClinicaStub`.
@@ -41,10 +42,13 @@ La demostración recorre los casos de uso implementados:
 | Alta y listado de médicos | CU-01 | `DoctorController` |
 | Catálogo, protocolos, horarios, políticas y prioridades | CU-17 | `ParametrosMaestrosController` |
 | Prescripción de pruebas y envío a HCE | CU-06 | `SolicitudPruebaController` |
-| Creación, asignación, reprogramación y cancelación de citas | CU-07 | `CitaController` |
+| Programación, consulta, cancelación y reprogramación de seguimientos | CU-07 | `SeguimientoController` |
+| Creación, asignación, reprogramación y cancelación de citas | CU-01/CU-13 | `CitaController` |
+| Registro de realización e incidencias de pruebas | CU-10 | `RegistroRealizacionController` |
 | Creación, firma, consulta e imágenes de informes | CU-09 | `InformeClinicoController` |
+| Consulta y filtrado de pistas de auditoría | CU-19 | `AuditoriaController` |
 
-Al final se imprime el número de eventos de auditoría generados. Cada etapa está
+Al final se imprime el número de pistas de auditoría registradas. Cada etapa está
 aislada: si una falla, se muestra el mensaje y continúa la siguiente.
 
 > Todos los datos son ficticios y anonimizados (DNI `0000000xA`, dominios
@@ -83,7 +87,7 @@ es.sescam.servidor
   D-002/D-003 de `DECISIONS.md`. El módulo `cliente` usa hoy clientes REST
   simulados, sin red.
 - Los estados de cita se gestionan como cadenas (`PENDIENTE`, `CONFIRMADA`,
-  `CANCELADA`) para no alterar el modelo existente.
+  `CANCELADA`, `REALIZADA`) para no alterar el modelo existente.
 - La persistencia es volátil: al terminar el proceso se pierden los datos.
 
 ## Pruebas

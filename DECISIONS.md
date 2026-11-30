@@ -96,3 +96,88 @@ Las **clases de datos** existentes (`Cita`, `Paciente`, `Doctor`, `Persona` y DT
 - El **cliente** no accede directamente a clases del servidor: se comunica a través de la interfaz `ApiClient` (abstracción del canal) intercambiando **DTOs** (`*DTO`).
 - La implementación prevista es una **API remota (p. ej. REST/HTTP)** expuesta por el módulo `servidor`; `ApiClientRest` encapsula el punto de acceso (p. ej. `baseUrl`) y en iteraciones posteriores incorporará las llamadas reales a la red. Las vistas se mantienen como interfaces para desacoplar la UI concreta de cada plataforma.
 - El **servidor** expone la funcionalidad mediante sus interfaces de controlador/servicio sobre el modelo de dominio; la adaptación modelo↔DTO se realizará en la frontera cuando se concrete la API. Se pospone un módulo común de contratos/DTOs hasta definir el contrato de API/serialización para evitar acoplamiento prematuro.
+
+### 4. CU-07 — Programar pruebas de seguimiento
+
+Contrato ratificado para la issue #26:
+
+- **Servidor**: nuevos tipos de datos `Periodicidad`, `EstadoReglaSeguimiento`, `EstadoSeguimiento`, `ReglaSeguimiento` y `Seguimiento`; repositorios `ReglaSeguimientoRepository` y `SeguimientoRepository` con implementaciones `*Memoria`; servicio `SeguimientoService` con `SeguimientoServiceImpl` y controlador `SeguimientoController` con `SeguimientoControllerImpl`.
+- **Regla**: `programar(medico, solicitudId, periodicidad, numeroSeguimientos, fechaInicio)` crea la regla `ACTIVA`, genera una `Cita` pendiente por seguimiento con fechas `fechaInicio + (orden - 1) * periodicidad.dias`, y deja constancia del evento `REGLA_SEGUIMIENTO` en auditoría.
+- **Consulta y cambios**: `listarPorPaciente` y `listarReglasPorPaciente` están permitidos para `PACIENTE`, `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR_SISTEMA`; `cancelar` y `reprogramar` para `MEDICO`, `ADMINISTRATIVO` y `ADMINISTRADOR_SISTEMA`. Cancelar libera la cita asociada; reprogramar cambia la fecha prevista y permite reactivar un seguimiento cancelado.
+- **Cliente**: DTOs propios (`PeriodicidadDTO`, `ReglaSeguimientoDTO`, `SeguimientoDTO`), `SeguimientoApiClient` / `SeguimientoApiClientRest`, controlador de presentación, vista `SeguimientoView` y pestaña Swing «Seguimientos». No se importan clases del servidor.
+- **Sin cambios de contratos existentes**: no se han modificado firmas, enums ni DTOs preexistentes; los tipos nuevos son aditivos. No se añaden dependencias ni persistencia.
+- **Integración con RF-14**: la «agenda médica» se modela como huecos de `Cita` ya existentes; la asignación real de fecha/hora sigue en `CitaService` (CU-01/CU-13). No se implementa configuración de agendas (CU-14) porque pertenece a otra iteración.
+
+## D-004 · VERSIONADO DE MÓDULOS Y RELEASES
+
+Fecha: 30/11/2026
+
+### 1. Regla acordada
+
+- Se aplica **Semantic Versioning**.
+- Cada caso de uso que modifique un módulo sube **+1 versión menor (MINOR)** de ese módulo. Como los CU afectan a cliente y servidor, ambos módulos avanzan en paralelo.
+- Las versiones son **simples**: no se usa `-SNAPSHOT` en ningún `pom`.
+- El `pom` padre representa la versión del producto y sube una MINOR al cerrar cada iteración/release.
+- En cada release, el `pom` padre y los módulos quedan con la versión publicada, sin `-SNAPSHOT`.
+
+### 2. Plan de versiones
+
+| Iteración | Versión padre | Versión `servidor`/`cliente` | Release |
+| :--- | :--- | :--- | :--- |
+| **It0** | `0.1.0` | `1.0.0` | — |
+| **It1** (7 CU) | `0.1.0` | `1.7.0` | `v0.1.0` |
+| **It2** (6 CU) | `0.2.0` | `1.13.0` | `v0.2.0` |
+| **It3** (8 CU) | `0.3.0` | `1.21.0` | `v0.3.0` |
+| **ItN** (cierre) | `1.0.0` | `1.21.0` | `v1.0.0` |
+
+### 3. Reparto de versiones por caso de uso
+
+| Iteración | CU | Versión del módulo |
+| :--- | :--- | :--- |
+| It1 | CU-01 | `1.1.0` |
+| It1 | CU-06 | `1.2.0` |
+| It1 | CU-09 | `1.3.0` |
+| It1 | CU-12 | `1.4.0` |
+| It1 | CU-13 | `1.5.0` |
+| It1 | CU-17 | `1.6.0` |
+| It1 | CU-18 | `1.7.0` |
+| It2 | CU-02 | `1.8.0` |
+| It2 | CU-05 | `1.9.0` |
+| It2 | CU-07 | `1.10.0` |
+| It2 | CU-10 | `1.11.0` |
+| It2 | CU-15 | `1.12.0` |
+| It2 | CU-19 | `1.13.0` |
+| It3 | CU-03 | `1.14.0` |
+| It3 | CU-04 | `1.15.0` |
+| It3 | CU-08 | `1.16.0` |
+| It3 | CU-11 | `1.17.0` |
+| It3 | CU-14 | `1.18.0` |
+| It3 | CU-16 | `1.19.0` |
+| It3 | CU-20 | `1.20.0` |
+| It3 | CU-21 | `1.21.0` |
+
+### 4. Estado histórico
+
+- La release `v0.1.0` se publicó con `0.1.0-SNAPSHOT` en el padre y `1.0.0-SNAPSHOT` en los módulos. No se reescribe la historia; la corrección se aplica desde la siguiente release.
+- La etiqueta `v.0.1.1` se documenta en la decisión **D-005**.
+
+## D-005 · ETIQUETA v.0.1.1 Y PROCESO DE RELEASE
+
+Fecha: 30/11/2026
+
+### 1. Hecho
+
+La etiqueta `v.0.1.1` se creó el 29/11/2026 sobre el merge `48f4dd1` de `develop` en `main`, sin una rama `release/*`, con un punto de más en el nombre y con el `pom` padre todavía en `0.1.0-SNAPSHOT`.
+
+### 2. Decisión
+
+- Se conserva la etiqueta como registro histórico; no se borra ni se reescribe.
+- No se considera la release de la iteración 2.
+- La siguiente release planificada es `v0.2.0`, preparada en la rama `release/0.2.0`.
+- A partir de ahora, las releases se crean desde `release/X.Y.Z` y se integran en `main` mediante pull request.
+
+### 3. Consecuencias
+
+- El nombre correcto es `vX.Y.Z`, sin punto después de la `v`.
+- `main` no recibe merges directos de `develop`; solo de `release/*` o `hotfix/*`.
+- El `pom` padre y los módulos quedan sin `-SNAPSHOT` en la release.

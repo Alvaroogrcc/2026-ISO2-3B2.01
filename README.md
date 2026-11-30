@@ -184,6 +184,27 @@ autoevaluación y autocrítica de cada miembro.
 | `DECISIONS.md` | Decisiones arquitecturales, suposiciones y su razonamiento. |
 | Wiki | Actas, análisis, casos de uso, informes y autoevaluación. |
 
+### Matriz de trazabilidad (RF → CU → módulo → prueba)
+
+La tabla recoge los casos de uso que ya tienen prueba automática en el
+repositorio. Las clases citadas se ejecutan con `mvn clean verify` (JUnit 5) y se
+ampliarán a medida que se cierren los issues de cada iteración.
+
+| RF | CU | Módulo | Prueba automática |
+| --- | --- | --- | --- |
+| RF-18 | CU-18 | `servidor` | `GestionUsuariosServiceTest`, `GestionUsuariosControllerTest` |
+| RF-03 (transversal) | It. 0 | `servidor` | `ServicioAutenticacionSSOMemoriaTest`, `AuditoriaStubTest` |
+| RF-12 | CU-12 | `servidor` | `PacienteRepositoryMemoriaTest` |
+| RF-17 | CU-17 | `servidor`, `cliente` | `ParametrosMaestrosServiceTest`, `ParametrosMaestrosControllerTest`, `ParametrosMaestrosRepositoryMemoriaTest`, `ConfigurarParametrosMaestrosClienteTest`, `ConfigurarParametrosMaestrosCoberturaTest` |
+| RF-13 | CU-13 | `servidor`, `cliente` | `GestionCitasServiceTest`, `GestionCitasControllerTest`, `GestionCitasClienteTest`, `CitaControllerClienteTest` |
+| RF-10 | CU-10 | `servidor`, `cliente` | `RegistroRealizacionServiceTest`, `RegistroRealizacionControllerTest`, `RegistroRealizacionClienteTest` |
+
+La fila de **RF-10 → CU-10** verifica los criterios de aceptación de la issue
+#29: el médico registra la realización efectiva, documenta incidencias vinculadas
+a la prueba y al paciente, la cita pasa a `REALIZADA` y se conservan la fecha y
+hora de realización. También cubre el control de acceso por rol, las validaciones
+y la auditoría de todos los accesos a datos clínicos (RNF-SEG-01 y RNF-SEG-02).
+
 ## Convenciones de trabajo
 
 - Un issue por cada decisión o compromiso de reunión, con objetivos, disciplinas
