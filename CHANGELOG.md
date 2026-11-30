@@ -6,8 +6,17 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.2.0] - 30/11/2026
+
 ### Added
 
+- CU-02 (issue #21): notificaciones y recordatorios con histórico, reintento y
+  pestaña Swing de notificaciones.
+- CU-05 (issue #24): información de seguimiento y revisiones con consulta,
+  recomendaciones y control de permisos.
+- CU-15 (issue #34): gestión de listas de espera con prioridades y huecos.
+- CU-19 (issue #38): auditoría de actividades y accesos con registro y consulta
+  de pistas de auditoría.
 - CU-07 (issue #26): programación de pruebas de seguimiento con periodicidad y
   número de seguimientos, generación de necesidades de cita futuras, consulta por
   paciente, cancelación con liberación de cita y reprogramación.
@@ -39,3 +48,4 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 ### Notes
 
 - Los contratos del CU-07 quedan registrados en `DECISIONS.md` §4.
+- Versiones de la release: `pom` padre `0.2.0`; módulos `servidor` y `cliente` `1.13.0`.

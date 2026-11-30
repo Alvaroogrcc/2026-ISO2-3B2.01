@@ -149,14 +149,15 @@ Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcion
 | `main` | — | — | Producción. **Nunca** se hace commit directo |
 | `develop` | `main` | — | Integración. También protegida: todo entra por PR |
 | `feature/CU-NN-nombre` | `develop` | `develop` | Una por CU/issue |
-| `release/vX.Y.0` | `develop` | `main` y `develop` | Al cierre de cada iteración; tag anotado |
+| `release/X.Y.Z` | `develop` | `main` y `develop` | Al cierre de cada iteración; tag anotado |
 | `hotfix/vX.Y.Z` | `main` | `main` y `develop` | Solo urgencias |
 
 - **Commits:** *Conventional Commits* (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) que **referencian el número de issue**. Ejemplo: `feat(citas): reprogramar cita (#13)`.
 - **Pull request:** a `develop`, con `Closes #NN` en la descripción y la etiqueta **`ai-assisted`** si has generado código.
 - **CI en verde obligatorio** antes de fusionar. Si falla, corrige; no desactives comprobaciones.
 - **Versionado (SemVer):** cada iteración sube la MINOR (v0.1.0, v0.2.0, v0.3.0); la **v1.0.0 es la entrega final** con interfaces congeladas. PATCH = corrección sin tocar interfaces; MINOR = añadir compatible; **MAJOR = romper algo que otros usan** (lo deciden Víctor y Abraham). Cada módulo Maven lleva su propia versión.
-- **Hitos:** v0.1.0 (27/11), v0.2.0 (4/12), v0.3.0 y v1.0.0-rc.1 (11/12), v1.0.0 (15/12).
+- **Versiones simples:** no se usa `-SNAPSHOT`. Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release.
+- **Hitos:** v0.1.0 (23/11), v0.2.0 (30/11), v0.3.0 (04/12), v1.0.0-rc.1 (09/12), v1.0.0 (15/12).
 - Cada tag anotado en `main` publica `MODULES.md` con las versiones de cada artefacto y el `CHANGELOG.md` (*Keep a Changelog*).
 
 ## 7. Cómo trabajar una issue
