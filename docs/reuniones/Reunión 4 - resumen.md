@@ -140,4 +140,4 @@ Se acuerda reunirse el **lunes 9 de noviembre a las 12:00** (se barajó también
 
 ---
 
-*Resumen elaborado a partir de una transcripción automática. Puede contener errores de reconocimiento de voz o de nombres.*
+

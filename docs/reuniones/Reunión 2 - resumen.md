@@ -103,4 +103,4 @@ Se discute si el catálogo de pruebas, la biblioteca u otros elementos son actor
 
 ---
 
-*Resumen elaborado a partir de una transcripción automática. Puede contener errores de reconocimiento de voz o de nombres.*
+
