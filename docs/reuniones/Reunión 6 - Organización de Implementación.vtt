@@ -1,0 +1,4515 @@
+WEBVTT
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/9-0
+00:00:05.899 --> 00:00:06.899
+<v MARCELINO IZQUIERDO MOLINA>Hola chicos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/10-0
+00:00:07.659 --> 00:00:08.059
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Hola.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/13-0
+00:00:07.899 --> 00:00:09.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Hola, chavales.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/12-0
+00:00:08.019 --> 00:00:08.819
+<v JUAN ZOPEQUE GIN&#201;S>Buenas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/11-0
+00:00:08.059 --> 00:00:08.819
+<v V&#205;CTOR BRAVO ROJO>Buenas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/14-0
+00:00:11.179 --> 00:00:13.373
+<v MARCELINO IZQUIERDO MOLINA>Bueno,
+pues vamos a empezar con esto los casos</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/14-1
+00:00:13.373 --> 00:00:13.699
+<v MARCELINO IZQUIERDO MOLINA>de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/15-0
+00:00:14.419 --> 00:00:15.459
+<v V&#205;CTOR BRAVO ROJO>Mi gente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/17-0
+00:00:14.699 --> 00:00:17.279
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+lo primero vamos a decidir lo de los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/17-1
+00:00:17.279 --> 00:00:19.739
+<v JUAN ZOPEQUE GIN&#201;S>módulos made even para lo de los agentes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/18-0
+00:00:21.699 --> 00:00:24.108
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+entonces Abraham que me ha dicho cada una</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/18-1
+00:00:24.108 --> 00:00:24.659
+<v JUAN ZOPEQUE GIN&#201;S>nueva rama.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/19-0
+00:00:25.379 --> 00:00:25.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Great.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/23-0
+00:00:26.259 --> 00:00:29.262
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí,
+creo una rama para poner planes a los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/20-0
+00:00:26.939 --> 00:00:27.339
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/23-1
+00:00:29.262 --> 00:00:31.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>agentes y que no se hagan cosas raras.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/22-0
+00:00:30.899 --> 00:00:31.259
+<v JUAN ZOPEQUE GIN&#201;S>Right.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/24-0
+00:00:32.499 --> 00:00:33.379
+<v JUAN ZOPEQUE GIN&#201;S>¿Cómo se hace eso?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/26-0
+00:00:34.339 --> 00:00:37.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Branches of Lewal branches.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/25-0
+00:00:34.619 --> 00:00:35.499
+<v RA&#218;L ARROYO CA&#209;ADAS>Hey.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/28-0
+00:00:35.699 --> 00:00:39.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>Apenas en GitHub en el no avisual code.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/27-0
+00:00:38.339 --> 00:00:38.739
+<v JUAN ZOPEQUE GIN&#201;S>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/29-0
+00:00:38.379 --> 00:00:40.939
+<v RA&#218;L ARROYO CA&#209;ADAS>Hola, sí, vete al visual.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/30-0
+00:00:41.139 --> 00:00:42.299
+<v JUAN ZOPEQUE GIN&#201;S>Ah, venga, güey.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/31-0
+00:00:42.299 --> 00:00:42.539
+<v RA&#218;L ARROYO CA&#209;ADAS>What?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/32-0
+00:00:45.019 --> 00:00:46.699
+<v RA&#218;L ARROYO CA&#209;ADAS>Estás compartiendo solo Google, creo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/33-0
+00:00:49.019 --> 00:00:49.419
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/34-0
+00:00:50.659 --> 00:00:52.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No tenía mi doble.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/35-0
+00:00:52.819 --> 00:00:53.259
+<v MARCELINO IZQUIERDO MOLINA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/36-0
+00:00:58.419 --> 00:00:59.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Eso qué es?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/37-0
+00:01:00.899 --> 00:01:01.739
+<v MARCELINO IZQUIERDO MOLINA>Elizantes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/38-0
+00:01:02.339 --> 00:01:03.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>My Mia.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/39-0
+00:01:05.299 --> 00:01:06.979
+<v JUAN ZOPEQUE GIN&#201;S>¿Esto que era, vale?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/40-0
+00:01:15.939 --> 00:01:17.139
+<v JUAN ZOPEQUE GIN&#201;S>Vale, estoy.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/41-0
+00:01:19.939 --> 00:01:22.379
+<v JUAN ZOPEQUE GIN&#201;S>Primero hago un beat pool,
+no para traer el método.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/42-0
+00:01:22.739 --> 00:01:23.219
+<v MARCELINO IZQUIERDO MOLINA>Thank you.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/43-0
+00:01:23.379 --> 00:01:23.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/44-0
+00:01:25.739 --> 00:01:26.779
+<v JUAN ZOPEQUE GIN&#201;S>Parece que no veo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/45-0
+00:01:28.219 --> 00:01:28.739
+<v JUAN ZOPEQUE GIN&#201;S>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/46-0
+00:01:29.099 --> 00:01:29.659
+<v MARCELINO IZQUIERDO MOLINA>de México</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/47-0
+00:01:29.899 --> 00:01:30.299
+<v JUAN ZOPEQUE GIN&#201;S>Bye.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/48-0
+00:01:32.139 --> 00:01:32.859
+<v MARCELINO IZQUIERDO MOLINA>We are.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/49-0
+00:01:39.219 --> 00:01:39.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/50-0
+00:01:41.859 --> 00:01:43.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Oye, si tenemos los módulos, Mayver.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/51-0
+00:01:45.659 --> 00:01:46.899
+<v V&#205;CTOR BRAVO ROJO>Está adecuado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/52-0
+00:01:49.779 --> 00:01:50.579
+<v JUAN ZOPEQUE GIN&#201;S>¿Esto dices?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/53-0
+00:01:51.659 --> 00:01:54.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>En me aparece a mí me aparecen los 3.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/54-0
+00:01:55.619 --> 00:01:56.019
+<v MARCELINO IZQUIERDO MOLINA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/59-0
+00:01:57.059 --> 00:02:00.178
+<v &#193;LVARO GARC&#205;A C&#193;MARA>O sea,
+cuando tú le das a la a un desplegable de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/55-0
+00:01:57.779 --> 00:01:58.259
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Dónde?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/59-1
+00:02:00.178 --> 00:02:03.233
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Maven,
+a mí me aparecen los 3 módulos: cliente,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/57-0
+00:02:01.539 --> 00:02:02.499
+<v JUAN ZOPEQUE GIN&#201;S>¿Qué te aparece?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/59-2
+00:02:03.233 --> 00:02:05.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>radio, radio diagnóstico y servidor, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/58-0
+00:02:03.699 --> 00:02:04.259
+<v JUAN ZOPEQUE GIN&#201;S>En el.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/60-0
+00:02:07.059 --> 00:02:08.099
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Dónde Álvaro?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/61-0
+00:02:08.579 --> 00:02:09.139
+<v JUAN ZOPEQUE GIN&#201;S>¿Pero dónde?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/62-0
+00:02:09.219 --> 00:02:12.859
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Donde te aparece el explorador de
+archivos abajo del todo pone Maven.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/63-0
+00:02:14.819 --> 00:02:15.379
+<v JUAN ZOPEQUE GIN&#201;S>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/66-0
+00:02:14.979 --> 00:02:19.019
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Si le das ahí, si le das ahí,
+a mí se me despliega y aparece un.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/65-0
+00:02:15.219 --> 00:02:16.019
+<v RA&#218;L ARROYO CA&#209;ADAS>Man.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/64-0
+00:02:15.459 --> 00:02:15.779
+<v MARCELINO IZQUIERDO MOLINA>No sé.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/68-0
+00:02:18.099 --> 00:02:21.179
+<v MARCELINO IZQUIERDO MOLINA>Cliente, Cliente,
+realidad diagnóstico y servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/67-0
+00:02:20.179 --> 00:02:21.219
+<v JUAN ZOPEQUE GIN&#201;S>Aquí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/69-0
+00:02:22.419 --> 00:02:24.059
+<v JUAN ZOPEQUE GIN&#201;S>Aquí donde aparece me ven tú.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/71-0
+00:02:24.459 --> 00:02:26.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>A tu izquierda, abajo del todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/72-0
+00:02:26.579 --> 00:02:28.179
+<v MARCELINO IZQUIERDO MOLINA>Abajo del trabajo del trabajo del.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/74-0
+00:02:29.619 --> 00:02:30.979
+<v RA&#218;L ARROYO CA&#209;ADAS>Que te voy a me vende el precio.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/75-0
+00:02:29.619 --> 00:02:30.979
+<v MARCELINO IZQUIERDO MOLINA>No, abajo, abajo, abajo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/73-0
+00:02:30.019 --> 00:02:30.939
+<v JUAN ZOPEQUE GIN&#201;S>Ah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/76-0
+00:02:32.219 --> 00:02:32.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Are you moving?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/77-0
+00:02:32.339 --> 00:02:32.979
+<v JUAN ZOPEQUE GIN&#201;S>¿Qué?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/78-0
+00:02:33.939 --> 00:02:36.619
+<v JUAN ZOPEQUE GIN&#201;S>Vale cliente, servidores,
+radiodiagnóstico.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/80-0
+00:02:36.859 --> 00:02:38.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Eso no son los 3 módulos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/79-0
+00:02:37.459 --> 00:02:38.019
+<v RA&#218;L ARROYO CA&#209;ADAS>De verdad.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/81-0
+00:02:39.139 --> 00:02:39.539
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/83-0
+00:02:40.739 --> 00:02:44.498
+<v RA&#218;L ARROYO CA&#209;ADAS>¿De hecho, supo a ver,
+al final tenemos un POM XML dentro de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/83-1
+00:02:44.498 --> 00:02:46.099
+<v RA&#218;L ARROYO CA&#209;ADAS>cliente y servidor, sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/87-0
+00:02:48.739 --> 00:02:52.711
+<v RA&#218;L ARROYO CA&#209;ADAS>Entonces supongo que si como tal de será,
+¿no? ¿Sabes lo que os digo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/84-0
+00:02:50.019 --> 00:02:50.579
+<v JUAN ZOPEQUE GIN&#201;S>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/87-1
+00:02:52.711 --> 00:02:57.362
+<v RA&#218;L ARROYO CA&#209;ADAS>Tipo dentro de la carpeta cliente tenemos
+el POM y dentro del servidor tenemos el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/85-0
+00:02:53.019 --> 00:02:54.539
+<v V&#205;CTOR BRAVO ROJO>Sí, yo creo que sí es eso a él.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/87-2
+00:02:57.362 --> 00:02:59.915
+<v RA&#218;L ARROYO CA&#209;ADAS>POM,
+lo que es el Maiven lo tenemos además y</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/87-3
+00:02:59.915 --> 00:03:03.659
+<v RA&#218;L ARROYO CA&#209;ADAS>el otro día cuando hicimos las prebases
+en clase fue y así sabes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/86-0
+00:03:02.939 --> 00:03:04.499
+<v JUAN ZOPEQUE GIN&#201;S>¿Y esta ****** porque?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/88-0
+00:03:05.459 --> 00:03:05.579
+<v RA&#218;L ARROYO CA&#209;ADAS>What?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/90-0
+00:03:06.899 --> 00:03:09.059
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Tío, qué haces con el traductor?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/89-0
+00:03:08.899 --> 00:03:09.339
+<v JUAN ZOPEQUE GIN&#201;S>Hola.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/91-0
+00:03:11.299 --> 00:03:11.899
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/92-0
+00:03:13.859 --> 00:03:15.299
+<v JUAN ZOPEQUE GIN&#201;S>Esto es lo que me ha dicho.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/93-0
+00:03:18.339 --> 00:03:19.379
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, eso lo tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/94-0
+00:03:22.259 --> 00:03:25.859
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+el versionado lo tenemos a la</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/94-1
+00:03:25.859 --> 00:03:28.259
+<v JUAN ZOPEQUE GIN&#201;S>comunicación Redes JSUN.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/96-0
+00:03:28.659 --> 00:03:33.166
+<v RA&#218;L ARROYO CA&#209;ADAS>Eso básicamente es para cada caso de uso,
+pero ¿cómo lo programamos?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/96-1
+00:03:33.166 --> 00:03:37.410
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Sabes para comunicarlo?
+Yo creo que ya básicamente es hacer los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/95-0
+00:03:33.299 --> 00:03:34.699
+<v JUAN ZOPEQUE GIN&#201;S>Sí, yo creo que es solo de un.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/96-2
+00:03:37.410 --> 00:03:38.259
+<v RA&#218;L ARROYO CA&#209;ADAS>casos de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/98-0
+00:03:39.059 --> 00:03:40.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yo te diría que eso ya lo tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/97-0
+00:03:39.619 --> 00:03:40.499
+<v JUAN ZOPEQUE GIN&#201;S>Esto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/99-0
+00:03:43.379 --> 00:03:45.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Porque claro en el.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/100-0
+00:03:43.819 --> 00:03:48.106
+<v JUAN ZOPEQUE GIN&#201;S>Me evita que los 21 casos choquen en un
+mismo archivo y respeta la segregación de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/100-1
+00:03:48.106 --> 00:03:49.099
+<v JUAN ZOPEQUE GIN&#201;S>interfaces de Soli.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/102-0
+00:03:48.659 --> 00:03:52.080
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Juan, tengo un API cliente,
+un API cliente REST,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/101-0
+00:03:50.259 --> 00:03:50.659
+<v JUAN ZOPEQUE GIN&#201;S>M.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/102-1
+00:03:52.080 --> 00:03:55.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que esto lo que hace es comunicarse con
+el servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/103-0
+00:04:00.819 --> 00:04:01.459
+<v JUAN ZOPEQUE GIN&#201;S>Take again.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/104-0
+00:04:02.659 --> 00:04:05.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Que yo en el código que tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/105-0
+00:04:03.979 --> 00:04:07.219
+<v JUAN ZOPEQUE GIN&#201;S>¿Pero se me está bugueando todo con el
+compartir pantalla, qué *******?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/107-0
+00:04:08.339 --> 00:04:13.454
+<v &#193;LVARO GARC&#205;A C&#193;MARA>En el código que tenemos,
+tenemos un en el código del cliente tiene</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/106-0
+00:04:09.459 --> 00:04:09.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/107-1
+00:04:13.454 --> 00:04:18.267
+<v &#193;LVARO GARC&#205;A C&#193;MARA>servicios y esos servicios tienes API
+client y API client rest,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/107-2
+00:04:18.267 --> 00:04:20.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>y eso se comunican con el servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/109-0
+00:04:24.339 --> 00:04:28.753
+<v JUAN ZOPEQUE GIN&#201;S>Claro, pues eso es lo que dice esto,
+que lo tienes todo unificado y recomiendo</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/108-0
+00:04:28.099 --> 00:04:29.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No está unificado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/109-1
+00:04:28.753 --> 00:04:30.819
+<v JUAN ZOPEQUE GIN&#201;S>hacer una interfaz para cada recurso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/110-0
+00:04:31.379 --> 00:04:34.104
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Que no está todo unificado,
+no tengo uno en cliente y otro en</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/110-1
+00:04:34.104 --> 00:04:34.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/111-0
+00:04:36.659 --> 00:04:42.779
+<v JUAN ZOPEQUE GIN&#201;S>Y esto te está diciendo que uno para cada
+recurso, una cita API, un paciente API.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/112-0
+00:04:44.019 --> 00:04:48.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>O sea, que en vez de hacer un yo que sé,
+aplicación API.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/113-0
+00:04:49.299 --> 00:04:51.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Que haga un API para cada uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/115-0
+00:04:52.339 --> 00:04:54.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>En vez de tener un API cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/114-0
+00:04:52.579 --> 00:04:53.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>Claro, exacto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/118-0
+00:04:52.859 --> 00:04:56.484
+<v JUAN ZOPEQUE GIN&#201;S>Sí, pero vamos, también te digo,
+estos son estos son decisiones que toman</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/118-1
+00:04:56.484 --> 00:05:00.599
+<v JUAN ZOPEQUE GIN&#201;S>en plan que podemos tomar la que queramos,
+que si lo queremos dejar así no creo que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/118-2
+00:05:00.599 --> 00:05:02.019
+<v JUAN ZOPEQUE GIN&#201;S>tampoco quede mucho problema.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/116-0
+00:05:01.059 --> 00:05:01.459
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/117-0
+00:05:01.099 --> 00:05:01.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/120-0
+00:05:03.179 --> 00:05:04.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>De normal se hace una interfaz por.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/119-0
+00:05:03.299 --> 00:05:04.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Lo único que va.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/121-0
+00:05:05.659 --> 00:05:10.219
+<v ABRAHAM ESCALONA SECO DE HERRERA>Por se hace como un contrato de interfaz
+por cada cosa, no en general.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/122-0
+00:05:11.219 --> 00:05:12.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Hace 1:1.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/123-0
+00:05:13.699 --> 00:05:14.219
+<v ABRAHAM ESCALONA SECO DE HERRERA>Progress.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/124-0
+00:05:13.779 --> 00:05:14.339
+<v JUAN ZOPEQUE GIN&#201;S>Claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/126-0
+00:05:16.019 --> 00:05:17.459
+<v ABRAHAM ESCALONA SECO DE HERRERA>Vamos, yo lo que he hecho así.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/125-0
+00:05:16.099 --> 00:05:17.139
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Cuánto de dólar?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/128-0
+00:05:17.299 --> 00:05:21.379
+<v JUAN ZOPEQUE GIN&#201;S>Cada vez que contrato contrato es uno por
+interfaz.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/127-0
+00:05:18.659 --> 00:05:18.939
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/130-0
+00:05:22.659 --> 00:05:29.457
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Bueno, entonces luego le puedo cambiarlo.
+Cambio en vez de tener API client y API</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/130-1
+00:05:29.457 --> 00:05:33.684
+<v &#193;LVARO GARC&#205;A C&#193;MARA>client rest, que sea API paciente,
+API sea doctor,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/130-2
+00:05:33.684 --> 00:05:36.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>API administrador y ya está, ¿no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/129-0
+00:05:35.539 --> 00:05:37.619
+<v JUAN ZOPEQUE GIN&#201;S>Sí, una por cada uno, claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/131-0
+00:05:37.539 --> 00:05:38.179
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/132-0
+00:05:40.579 --> 00:05:43.605
+<v JUAN ZOPEQUE GIN&#201;S>Vale, luego el siguiente: entidad,
+solicitud,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/132-1
+00:05:43.605 --> 00:05:48.735
+<v JUAN ZOPEQUE GIN&#201;S>prueba mínima en la base y de paciente,
+médico, solicitante, tipo de pruebas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/132-2
+00:05:48.735 --> 00:05:53.931
+<v JUAN ZOPEQUE GIN&#201;S>Pasa a tener la solicitud, plan cita,
+pasa a tener la solicitud y cita a punto</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/132-3
+00:05:53.931 --> 00:05:58.995
+<v JUAN ZOPEQUE GIN&#201;S>doctor es quien realiza la prueba.
+Daño de la agenda no lleva estado propio,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/132-4
+00:05:58.995 --> 00:06:01.099
+<v JUAN ZOPEQUE GIN&#201;S>se reduce de si tiene cita o no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/133-0
+00:06:01.299 --> 00:06:05.971
+<v JUAN ZOPEQUE GIN&#201;S>Enunciado separa la prescripción del
+médico de la cita que gestiona</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/133-1
+00:06:05.971 --> 00:06:09.681
+<v JUAN ZOPEQUE GIN&#201;S>administración.
+Los casos de uso 67813 y 15 usan esta</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/133-2
+00:06:09.681 --> 00:06:13.459
+<v JUAN ZOPEQUE GIN&#201;S>pieza. Sin ella,
+cada grupo le inventaría por su lado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/134-0
+00:06:15.779 --> 00:06:18.164
+<v JUAN ZOPEQUE GIN&#201;S>O sea,
+que hay que crear una entidad para</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/134-1
+00:06:18.164 --> 00:06:19.299
+<v JUAN ZOPEQUE GIN&#201;S>solicitar la prueba.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/135-0
+00:06:23.299 --> 00:06:23.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>Oh.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/136-0
+00:06:25.859 --> 00:06:28.831
+<v JUAN ZOPEQUE GIN&#201;S>Luego estado cita. Bueno, sí,
+esto ya lo tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/136-1
+00:06:28.831 --> 00:06:31.922
+<v JUAN ZOPEQUE GIN&#201;S>Lo que pasa es que no sé por qué coger
+como que no,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/136-2
+00:06:31.922 --> 00:06:34.299
+<v JUAN ZOPEQUE GIN&#201;S>pero se supone que está ya en el código.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/138-0
+00:06:37.459 --> 00:06:42.449
+<v JUAN ZOPEQUE GIN&#201;S>Luego esto de usuario, persona ID, bueno,
+lo hace porque como que crea una clase</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/138-1
+00:06:42.449 --> 00:06:47.008
+<v JUAN ZOPEQUE GIN&#201;S>persona de la que heredan paciente y
+doctor. Entonces, persona ID, bueno,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/138-2
+00:06:47.008 --> 00:06:48.979
+<v JUAN ZOPEQUE GIN&#201;S>lo podemos poner como funcional.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/137-0
+00:06:48.819 --> 00:06:49.059
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/139-0
+00:06:52.659 --> 00:06:56.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Entonces, para quiénes son? ¿Para doctor,
+para paciente?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/140-0
+00:06:57.619 --> 00:07:00.128
+<v JUAN ZOPEQUE GIN&#201;S>Espera,
+primero lo leemos y ahora vamos 1 1,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/140-1
+00:07:00.128 --> 00:07:01.019
+<v JUAN ZOPEQUE GIN&#201;S>así bien Álvaro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/141-0
+00:07:03.539 --> 00:07:05.757
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí,
+yo lo que estoy preguntando es que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/141-1
+00:07:05.757 --> 00:07:10.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>entonces las interfaces para qué son para
+paciente y para doctor o para algo más.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/142-0
+00:07:10.019 --> 00:07:12.139
+<v JUAN ZOPEQUE GIN&#201;S>Para cada entidad, para cada entidad.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/143-0
+00:07:13.139 --> 00:07:17.228
+<v JUAN ZOPEQUE GIN&#201;S>¿O sea, para cada recurso, ves en plan,
+cita API, en plan,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/143-1
+00:07:17.228 --> 00:07:21.939
+<v JUAN ZOPEQUE GIN&#201;S>porque cada recurso tiene que poder
+comunicarse por sí solo, sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/144-0
+00:07:25.539 --> 00:07:25.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/145-0
+00:07:30.819 --> 00:07:31.499
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/146-0
+00:07:32.659 --> 00:07:35.470
+<v JUAN ZOPEQUE GIN&#201;S>Luego,
+excepciones comunes en iteración cero</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/146-1
+00:07:35.470 --> 00:07:38.281
+<v JUAN ZOPEQUE GIN&#201;S>base, entidad no encontrada, validación,
+sí,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/146-2
+00:07:38.281 --> 00:07:40.779
+<v JUAN ZOPEQUE GIN&#201;S>validación incorrecta y acceso denegado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/147-0
+00:07:41.539 --> 00:07:46.680
+<v JUAN ZOPEQUE GIN&#201;S>El borden hasta luce a 40400 y 4031
+contrato de errores único hace que el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/147-1
+00:07:46.680 --> 00:07:50.015
+<v JUAN ZOPEQUE GIN&#201;S>cliente sepa interpretar cualquier caso
+de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/147-2
+00:07:50.015 --> 00:07:53.350
+<v JUAN ZOPEQUE GIN&#201;S>Es barato ahora y caro de homogeneizar
+después,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/147-3
+00:07:53.350 --> 00:07:57.379
+<v JUAN ZOPEQUE GIN&#201;S>por eso que también otro otro contrato
+solo para errores.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/148-0
+00:08:01.859 --> 00:08:04.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Y otro para errores, te refieres?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/149-0
+00:08:05.619 --> 00:08:08.219
+<v JUAN ZOPEQUE GIN&#201;S>Claro, o sea, no una app y un contrato.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/150-0
+00:08:12.579 --> 00:08:12.979
+<v JUAN ZOPEQUE GIN&#201;S>Got it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/151-0
+00:08:13.699 --> 00:08:14.019
+<v RA&#218;L ARROYO CA&#209;ADAS>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/152-0
+00:08:15.059 --> 00:08:18.095
+<v JUAN ZOPEQUE GIN&#201;S>En plan para errores,
+en plan errores así súper básicos de la</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/152-1
+00:08:18.095 --> 00:08:20.837
+<v JUAN ZOPEQUE GIN&#201;S>iteración, un cero en plan como pone aquí,
+por ejemplo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/152-2
+00:08:20.837 --> 00:08:24.019
+<v JUAN ZOPEQUE GIN&#201;S>entidad no encontrada o validación
+incorrecta o acceso denegado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/153-0
+00:08:26.459 --> 00:08:26.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/155-0
+00:08:28.979 --> 00:08:31.539
+<v JUAN ZOPEQUE GIN&#201;S>¿Luego, CI qué es?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/154-0
+00:08:29.259 --> 00:08:29.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Demos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/156-0
+00:08:33.219 --> 00:08:34.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>Integración continua.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/157-0
+00:08:35.059 --> 00:08:36.099
+<v ABRAHAM ESCALONA SECO DE HERRERA>¿Qué es?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/158-0
+00:08:35.619 --> 00:08:36.179
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/161-0
+00:08:37.979 --> 00:08:44.076
+<v JUAN ZOPEQUE GIN&#201;S>Pues CI escalonado en la iteración cero,
+GitHub Actions con Maven Verify en cada</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/159-0
+00:08:38.699 --> 00:08:39.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>Claro que.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/161-1
+00:08:44.076 --> 00:08:49.194
+<v JUAN ZOPEQUE GIN&#201;S>pull request a develop o email y
+protección de rama que le exija en</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/161-2
+00:08:49.194 --> 00:08:53.259
+<v JUAN ZOPEQUE GIN&#201;S>detección uno, arch unit,
+cobertura de interacción 2,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/161-3
+00:08:53.259 --> 00:08:58.076
+<v JUAN ZOPEQUE GIN&#201;S>escaneo de dependencias.
+Sin CI no se puede cumplir CI en verde</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/160-0
+00:08:55.659 --> 00:08:56.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>That's all.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/161-4
+00:08:58.076 --> 00:08:58.979
+<v JUAN ZOPEQUE GIN&#201;S>obligatorio.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/162-0
+00:08:59.699 --> 00:09:04.236
+<v JUAN ZOPEQUE GIN&#201;S>El resto se escalona porque el recorte
+dejó poco margen y los umbrales de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/162-1
+00:09:04.236 --> 00:09:07.179
+<v JUAN ZOPEQUE GIN&#201;S>coberturas se recalibran tras la
+iteración uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/163-0
+00:09:14.019 --> 00:09:16.889
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+y luego lo otro es creo que es como usar</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/163-1
+00:09:16.889 --> 00:09:18.659
+<v JUAN ZOPEQUE GIN&#201;S>zabadoc para documentar todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/164-0
+00:09:20.099 --> 00:09:20.499
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sure.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/165-0
+00:09:21.219 --> 00:09:21.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Hmm.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/167-0
+00:09:22.499 --> 00:09:27.499
+<v JUAN ZOPEQUE GIN&#201;S>Y context md y plan md, pero en plan,
+todo esto ya lo tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/166-0
+00:09:23.059 --> 00:09:23.539
+<v RA&#218;L ARROYO CA&#209;ADAS>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/168-0
+00:09:28.419 --> 00:09:30.219
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, literalmente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/169-0
+00:09:29.459 --> 00:09:30.579
+<v MARCELINO IZQUIERDO MOLINA>Sí, siento la música.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/170-0
+00:09:29.619 --> 00:09:34.299
+<v JUAN ZOPEQUE GIN&#201;S>O sea, lo principal del código sería eso,
+crear una API para cada recurso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/171-0
+00:09:34.699 --> 00:09:36.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí, y el contrato de errores.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/172-0
+00:09:35.539 --> 00:09:38.899
+<v JUAN ZOPEQUE GIN&#201;S>Y un Y un contrato de errores general.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/173-0
+00:09:39.699 --> 00:09:40.499
+<v MARCELINO IZQUIERDO MOLINA>Perfecto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/174-0
+00:09:39.779 --> 00:09:43.781
+<v JUAN ZOPEQUE GIN&#201;S>¿Que son más tipo errores de cuando
+intentas entrar a la aplicación,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/174-1
+00:09:43.781 --> 00:09:44.419
+<v JUAN ZOPEQUE GIN&#201;S>sabes tipo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/175-0
+00:09:45.179 --> 00:09:45.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/176-0
+00:09:46.219 --> 00:09:49.579
+<v JUAN ZOPEQUE GIN&#201;S>Pues eso,
+acceso denegado o entidad la encontrada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/178-0
+00:09:47.819 --> 00:09:51.379
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Pues ya lo estoy cambiando, vale,
+ya lo estoy cambiando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/177-0
+00:09:50.659 --> 00:09:51.219
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/179-0
+00:09:51.459 --> 00:09:54.277
+<v MARCELINO IZQUIERDO MOLINA>¿Pero eso de la API por qué es?
+¿Me lo podéis explicar?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/179-1
+00:09:54.277 --> 00:09:56.139
+<v MARCELINO IZQUIERDO MOLINA>No lo acabo de en plan para cada una.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/180-0
+00:09:56.619 --> 00:10:02.299
+<v JUAN ZOPEQUE GIN&#201;S>Plan, porque por lo que he entendido,
+en plan, la API es como lo que tiene.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/181-0
+00:10:02.339 --> 00:10:05.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>El servidor lo que hace es conectar
+servidor con clientes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-0
+00:10:03.499 --> 00:10:06.387
+<v JUAN ZOPEQUE GIN&#201;S>Claro,
+lo que tiene una API es lo que se puede</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-1
+00:10:06.387 --> 00:10:09.519
+<v JUAN ZOPEQUE GIN&#201;S>comunicar,
+lo que tiene una API es lo que se puede</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/182-0
+00:10:09.099 --> 00:10:09.619
+<v MARCELINO IZQUIERDO MOLINA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-2
+00:10:09.519 --> 00:10:12.775
+<v JUAN ZOPEQUE GIN&#201;S>comunicar. Entonces,
+como lo tenemos nosotros ahora,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-3
+00:10:12.775 --> 00:10:17.321
+<v JUAN ZOPEQUE GIN&#201;S>tenemos API cliente y API servidor.
+¿Qué pasa? Que las cosas del cliente,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-4
+00:10:17.321 --> 00:10:20.085
+<v JUAN ZOPEQUE GIN&#201;S>o sea,
+lo las entidades que usen el cliente,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/184-5
+00:10:20.085 --> 00:10:24.139
+<v JUAN ZOPEQUE GIN&#201;S>solo se pueden comunicar con el servidor
+a partir de API cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/186-0
+00:10:24.779 --> 00:10:29.446
+<v JUAN ZOPEQUE GIN&#201;S>Sabes entonces,
+en lugar de tener como algo súper</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/183-0
+00:10:25.059 --> 00:10:25.419
+<v MARCELINO IZQUIERDO MOLINA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/186-1
+00:10:29.446 --> 00:10:34.113
+<v JUAN ZOPEQUE GIN&#201;S>unificado,
+te puede dar algún error o lo que sea,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/186-2
+00:10:34.113 --> 00:10:34.859
+<v JUAN ZOPEQUE GIN&#201;S>pues es.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/189-0
+00:10:35.619 --> 00:10:38.701
+<v MARCELINO IZQUIERDO MOLINA>Vale, sí, lo entiendo,
+más o menos es como intentar en vez de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/187-0
+00:10:36.299 --> 00:10:36.619
+<v JUAN ZOPEQUE GIN&#201;S>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/189-1
+00:10:38.701 --> 00:10:42.132
+<v MARCELINO IZQUIERDO MOLINA>que sea un bloque muy grande,
+únicamente dividirlo en varios bloques</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/189-2
+00:10:42.132 --> 00:10:44.219
+<v MARCELINO IZQUIERDO MOLINA>porque si uno falle no afecta a los demás.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/188-0
+00:10:44.539 --> 00:10:45.379
+<v JUAN ZOPEQUE GIN&#201;S>Eso es.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/196-0
+00:10:44.539 --> 00:10:47.546
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí, más o menos así,
+porque si falla la pintera, en plan,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/190-0
+00:10:46.259 --> 00:10:46.819
+<v MARCELINO IZQUIERDO MOLINA>Vale, ok.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/196-1
+00:10:47.546 --> 00:10:50.709
+<v &#193;LVARO GARC&#205;A C&#193;MARA>si falla la pintera del cliente se va
+todo a tomar por culo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/191-0
+00:10:50.299 --> 00:10:50.339
+<v RA&#218;L ARROYO CA&#209;ADAS>Y.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/196-2
+00:10:50.709 --> 00:10:53.405
+<v &#193;LVARO GARC&#205;A C&#193;MARA>pero si el solo falla la de las citas,
+por ejemplo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/196-3
+00:10:53.405 --> 00:10:57.397
+<v &#193;LVARO GARC&#205;A C&#193;MARA>el doctor puede seguir mirando otras
+cosas o la persona puede seguir mirando</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/192-0
+00:10:54.779 --> 00:10:55.059
+<v RA&#218;L ARROYO CA&#209;ADAS>Yes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/194-0
+00:10:56.419 --> 00:10:57.099
+<v JUAN ZOPEQUE GIN&#201;S>So, put it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/193-0
+00:10:56.499 --> 00:10:57.139
+<v MARCELINO IZQUIERDO MOLINA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/196-4
+00:10:57.397 --> 00:10:58.019
+<v &#193;LVARO GARC&#205;A C&#193;MARA>otras cosas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/200-0
+00:10:58.699 --> 00:11:02.574
+<v JUAN ZOPEQUE GIN&#201;S>Porque imagínate que a lo mejor te
+tocamos algo de citas y eso,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/195-0
+00:10:59.379 --> 00:10:59.619
+<v MARCELINO IZQUIERDO MOLINA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/197-0
+00:11:01.859 --> 00:11:02.179
+<v MARCELINO IZQUIERDO MOLINA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/200-1
+00:11:02.574 --> 00:11:06.934
+<v JUAN ZOPEQUE GIN&#201;S>y eso de citas genera un error,
+pues ya toda la API del cliente deja de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/198-0
+00:11:02.939 --> 00:11:03.619
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/200-2
+00:11:06.934 --> 00:11:07.539
+<v JUAN ZOPEQUE GIN&#201;S>funcionar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/199-0
+00:11:08.219 --> 00:11:08.579
+<v RA&#218;L ARROYO CA&#209;ADAS>Right.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/202-0
+00:11:09.019 --> 00:11:12.793
+<v JUAN ZOPEQUE GIN&#201;S>Sin embargo, si lo tienen dividido,
+pues solo es la pidecita la que te falla,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/201-0
+00:11:09.219 --> 00:11:09.779
+<v MARCELINO IZQUIERDO MOLINA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/202-1
+00:11:12.793 --> 00:11:14.099
+<v JUAN ZOPEQUE GIN&#201;S>el resto sigue funcionando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/206-0
+00:11:14.099 --> 00:11:16.422
+<v MARCELINO IZQUIERDO MOLINA>Vale,
+entonces ahora hace lo de la pista para</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/206-1
+00:11:16.422 --> 00:11:19.956
+<v MARCELINO IZQUIERDO MOLINA>ponerlo para todos, Álvaro,
+y ahora después de eso ya nos tenemos que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/204-0
+00:11:19.739 --> 00:11:20.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/206-2
+00:11:19.956 --> 00:11:23.339
+<v MARCELINO IZQUIERDO MOLINA>poner nosotros ya hacer lo de los casos
+de uso, no implementarlos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/205-0
+00:11:23.019 --> 00:11:23.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/207-0
+00:11:23.739 --> 00:11:27.849
+<v JUAN ZOPEQUE GIN&#201;S>Sí, con todo eso ya estaría,
+porque lo de las versiones Abraham lo</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/207-1
+00:11:27.849 --> 00:11:28.339
+<v JUAN ZOPEQUE GIN&#201;S>tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/209-0
+00:11:28.939 --> 00:11:32.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Pero no te hemos hablado, sí,
+estaba ya estaba puesto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/210-0
+00:11:34.379 --> 00:11:34.939
+<v RA&#218;L ARROYO CA&#209;ADAS>There you go.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/211-0
+00:11:34.699 --> 00:11:35.259
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/212-0
+00:11:34.699 --> 00:11:36.739
+<v ABRAHAM ESCALONA SECO DE HERRERA>La versión esa es cuando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/213-0
+00:11:38.139 --> 00:11:38.699
+<v JUAN ZOPEQUE GIN&#201;S>¿Cómo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/214-0
+00:11:40.219 --> 00:11:41.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>Cuando terminamos todos los casos de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/217-0
+00:11:43.259 --> 00:11:45.996
+<v RA&#218;L ARROYO CA&#209;ADAS>Claro,
+cuando terminemos esto de los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/216-0
+00:11:43.819 --> 00:11:45.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro, por iteración, cero cuad.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/215-0
+00:11:44.619 --> 00:11:45.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>Close.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/217-1
+00:11:45.996 --> 00:11:49.619
+<v RA&#218;L ARROYO CA&#209;ADAS>prioritarios,
+cuando hagamos estos prioritarios.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/218-0
+00:11:48.099 --> 00:11:50.487
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro,
+cuando terminemos los prioritarios</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/218-1
+00:11:50.487 --> 00:11:51.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>tenemos la 1.0.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/221-0
+00:11:51.979 --> 00:11:55.459
+<v JUAN ZOPEQUE GIN&#201;S>No la 0.1, la 0.1 tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/219-0
+00:11:52.099 --> 00:11:53.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Hola 0.0.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/220-0
+00:11:54.179 --> 00:11:54.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Bueno, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/222-0
+00:11:55.899 --> 00:12:00.379
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Cuando subamos los de los altos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/223-0
+00:11:59.339 --> 00:12:03.579
+<v JUAN ZOPEQUE GIN&#201;S>Cuando tengamos las 3 iteraciones,
+tenemos la 1.0.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/225-0
+00:12:04.459 --> 00:12:08.739
+<v JUAN ZOPEQUE GIN&#201;S>Y a partir de ahí vamos como arreglando
+cosas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/224-0
+00:12:05.939 --> 00:12:06.779
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/226-0
+00:12:06.899 --> 00:12:10.809
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No Juan el 1.
+0 depende de si hemos hecho grandes</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/226-1
+00:12:10.809 --> 00:12:16.047
+<v &#193;LVARO GARC&#205;A C&#193;MARA>cambios o pocos. Por ejemplo,
+ahora subimos la 0.0, o sea, la 0.0.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/226-2
+00:12:16.047 --> 00:12:20.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>1 y esa es la base si en el siguiente,
+si en la siguiente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/227-0
+00:12:17.339 --> 00:12:21.194
+<v JUAN ZOPEQUE GIN&#201;S>Claro, pero es lo que te dije,
+es lo que te dije ayer que me dijo esto,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/227-1
+00:12:21.194 --> 00:12:23.657
+<v JUAN ZOPEQUE GIN&#201;S>mira,
+es lo que te dije ayer que me dijo esto</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/228-0
+00:12:22.099 --> 00:12:24.934
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Si,
+pero si en la siguiente iteración</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/227-2
+00:12:23.657 --> 00:12:24.299
+<v JUAN ZOPEQUE GIN&#201;S>que en plan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/228-1
+00:12:24.934 --> 00:12:29.856
+<v &#193;LVARO GARC&#205;A C&#193;MARA>nosotros cambiamos algo tocho,
+en plan cambiamos y metemos muchas</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/228-2
+00:12:29.856 --> 00:12:33.660
+<v &#193;LVARO GARC&#205;A C&#193;MARA>funcionalidades,
+lo que tenemos que poner es la 1.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/228-3
+00:12:33.660 --> 00:12:36.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>0 porque es un cambio mayor si el si.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/229-0
+00:12:34.779 --> 00:12:37.926
+<v JUAN ZOPEQUE GIN&#201;S>No, lo que me lo que me dijo esto,
+lo escúchame,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/229-1
+00:12:37.926 --> 00:12:42.871
+<v JUAN ZOPEQUE GIN&#201;S>lo que me dijo esto es añadir casos de
+uso, en plan, añadir funcionalidades.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/229-2
+00:12:42.871 --> 00:12:46.339
+<v JUAN ZOPEQUE GIN&#201;S>En plan, no es un cambio grande,
+un cambio grande es.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/231-0
+00:12:47.419 --> 00:12:51.908
+<v JUAN ZOPEQUE GIN&#201;S>No sé cómo decirte ahora mismo,
+pero en plan añadir como caso de uso no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/231-1
+00:12:51.908 --> 00:12:56.770
+<v JUAN ZOPEQUE GIN&#201;S>es un cambio grande y es esto lo mira,
+por ejemplo, me dice la iteración uno,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/231-2
+00:12:56.770 --> 00:12:59.699
+<v JUAN ZOPEQUE GIN&#201;S>ves la cero uno cero porque es como un
+módulo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/230-0
+00:12:58.939 --> 00:12:59.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/233-0
+00:13:00.619 --> 00:13:04.424
+<v JUAN ZOPEQUE GIN&#201;S>Luego le iteración 2, la 2:0 cero,
+porque como lo tenemos ahora,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/233-1
+00:13:04.424 --> 00:13:08.520
+<v JUAN ZOPEQUE GIN&#201;S>el cliente servidor es lo que te dije,
+que no es ir haciendo cambios,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/233-2
+00:13:08.520 --> 00:13:12.441
+<v JUAN ZOPEQUE GIN&#201;S>es ir agregando, ¿me entiendes? O sea,
+es sobre lo que ya tenemos,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/232-0
+00:13:11.499 --> 00:13:11.859
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/233-3
+00:13:12.441 --> 00:13:14.899
+<v JUAN ZOPEQUE GIN&#201;S>sobre cuando tú termines la iteración uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/234-0
+00:13:15.699 --> 00:13:19.633
+<v JUAN ZOPEQUE GIN&#201;S>La iteración 2 simplemente es a la
+iteración uno que has hecho antes</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/234-1
+00:13:19.633 --> 00:13:22.939
+<v JUAN ZOPEQUE GIN&#201;S>agregarle cosas.
+Luego eso no es un cambio mayor, ¿sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/235-0
+00:13:23.659 --> 00:13:24.139
+<v &#193;LVARO GARC&#205;A C&#193;MARA>So.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/236-0
+00:13:25.099 --> 00:13:30.225
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Pero realmente sería en plan a cuanta
+mayor funcionalidad. Bueno,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/236-1
+00:13:30.225 --> 00:13:34.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>si cambias algo grande en la aplicación
+sería la 1.0.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/237-0
+00:13:36.379 --> 00:13:40.691
+<v JUAN ZOPEQUE GIN&#201;S>Pero es que algo grande en la es que
+cambiar algo grande en la aplicación no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/237-1
+00:13:40.691 --> 00:13:42.259
+<v JUAN ZOPEQUE GIN&#201;S>es añadirle funcionalidades.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/239-0
+00:13:43.019 --> 00:13:46.305
+<v ABRAHAM ESCALONA SECO DE HERRERA>Vale,
+que la versión es que la mayor solo se va</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/238-0
+00:13:44.659 --> 00:13:45.619
+<v V&#205;CTOR BRAVO ROJO>Partipar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/239-1
+00:13:46.305 --> 00:13:49.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>a sacar cuando se publique con el cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/240-0
+00:13:50.539 --> 00:13:52.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>Luego cada iteración va a ser una.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/243-0
+00:13:53.139 --> 00:13:57.697
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Vale, o sea, en plan,
+vamos a tener de momento la 0.1 no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/243-1
+00:13:57.697 --> 00:14:01.945
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Y cuando saquemos todo va a ser al final,
+claro, la 1.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/241-0
+00:13:58.059 --> 00:14:00.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>A la uno vamos a cuando lo saquemos todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/243-2
+00:14:01.945 --> 00:14:04.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>0 cuando lleguemos al final no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/242-0
+00:14:01.979 --> 00:14:02.219
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/245-0
+00:14:05.219 --> 00:14:06.379
+<v ABRAHAM ESCALONA SECO DE HERRERA>Claro, ella.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/248-0
+00:14:05.299 --> 00:14:09.274
+<v JUAN ZOPEQUE GIN&#201;S>Claro, la 1.
+0 es cuando ya tenga los 3 módulos que te</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/244-0
+00:14:05.739 --> 00:14:06.299
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/248-1
+00:14:09.274 --> 00:14:14.259
+<v JUAN ZOPEQUE GIN&#201;S>funcionen y luego ya vas a ir aumentando
+cuando los vayas mejorando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/246-0
+00:14:10.779 --> 00:14:11.339
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/247-0
+00:14:11.019 --> 00:14:11.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/249-0
+00:14:15.419 --> 00:14:15.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/250-0
+00:14:17.739 --> 00:14:21.459
+<v ABRAHAM ESCALONA SECO DE HERRERA>Ahora la 0.2 o 3 o cuatro dependiendo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/253-0
+00:14:23.099 --> 00:14:26.653
+<v ABRAHAM ESCALONA SECO DE HERRERA>Ya está,
+has creado con el plan o el agente MD</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/253-1
+00:14:26.653 --> 00:14:30.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>para que tenga un contexto de cómo lo
+vamos a hacer.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/252-0
+00:14:29.379 --> 00:14:29.739
+<v V&#205;CTOR BRAVO ROJO>Algo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/255-0
+00:14:31.179 --> 00:14:36.219
+<v JUAN ZOPEQUE GIN&#201;S>No, pero voy,
+¿cómo creo aquí habrá una rama con esto?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/254-0
+00:14:34.259 --> 00:14:34.499
+<v ABRAHAM ESCALONA SECO DE HERRERA>What?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/256-0
+00:14:37.139 --> 00:14:37.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>Televisual.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/257-0
+00:14:38.539 --> 00:14:39.059
+<v JUAN ZOPEQUE GIN&#201;S>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/258-0
+00:14:40.059 --> 00:14:42.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>Vete a mí primero abajo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/259-0
+00:14:41.179 --> 00:14:42.579
+<v JUAN ZOPEQUE GIN&#201;S>Estoy compartiendo pantalla.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/260-0
+00:14:43.739 --> 00:14:44.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, no se ve.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/261-0
+00:14:46.019 --> 00:14:46.779
+<v JUAN ZOPEQUE GIN&#201;S>¿Cómo que ya me ves?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/262-0
+00:14:48.299 --> 00:14:50.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>No me sale el tupando, no lo sé,
+pero bueno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/263-0
+00:14:50.139 --> 00:14:51.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Abajo a la izquierda, Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/265-0
+00:14:52.379 --> 00:14:53.699
+<v ABRAHAM ESCALONA SECO DE HERRERA>Lo de abajo a la izquierda.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/264-0
+00:14:52.939 --> 00:14:53.379
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/266-0
+00:14:54.299 --> 00:14:55.739
+<v ABRAHAM ESCALONA SECO DE HERRERA>Te sale la rama que estás.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/267-0
+00:14:54.699 --> 00:14:55.819
+<v RA&#218;L ARROYO CA&#209;ADAS>De normalidad bajo de.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/268-0
+00:14:57.339 --> 00:14:59.099
+<v JUAN ZOPEQUE GIN&#201;S>Aja izquierda, no te escucho.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/269-0
+00:14:59.899 --> 00:15:01.739
+<v ABRAHAM ESCALONA SECO DE HERRERA>Soy la rama en la que estás.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/270-0
+00:15:02.499 --> 00:15:05.859
+<v MARCELINO IZQUIERDO MOLINA>Abajo del trabajo de todo Juan te pone
+mail vender proyecto eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/271-0
+00:15:04.139 --> 00:15:07.179
+<v JUAN ZOPEQUE GIN&#201;S>Vale, me vende el proyecto, me sale,
+me vende el proyecto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/272-0
+00:15:07.339 --> 00:15:08.219
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/276-0
+00:15:11.099 --> 00:15:14.339
+<v RA&#218;L ARROYO CA&#209;ADAS>Oye, dale, escribe el nuevo nombre.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/273-0
+00:15:11.259 --> 00:15:12.139
+<v ABRAHAM ESCALONA SECO DE HERRERA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/274-0
+00:15:11.459 --> 00:15:12.339
+<v JUAN ZOPEQUE GIN&#201;S>vale, Cree.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/275-0
+00:15:13.299 --> 00:15:13.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>Main.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/278-0
+00:15:15.419 --> 00:15:18.939
+<v RA&#218;L ARROYO CA&#209;ADAS>Pero ponle desde new,
+da la create new branch from.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/277-0
+00:15:15.659 --> 00:15:16.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>Do that mean nothing?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/279-0
+00:15:20.619 --> 00:15:21.099
+<v JUAN ZOPEQUE GIN&#201;S>Aquí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/280-0
+00:15:20.779 --> 00:15:21.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, new ones.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/282-0
+00:15:21.019 --> 00:15:25.972
+<v RA&#218;L ARROYO CA&#209;ADAS>¿El de abajo, sí,
+ahí y eliges crearlo desde la de Develop,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/281-0
+00:15:22.339 --> 00:15:22.779
+<v V&#205;CTOR BRAVO ROJO>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/282-1
+00:15:25.972 --> 00:15:26.219
+<v RA&#218;L ARROYO CA&#209;ADAS>no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/284-0
+00:15:26.379 --> 00:15:27.419
+<v JUAN ZOPEQUE GIN&#201;S>¿De develop, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/283-0
+00:15:26.619 --> 00:15:26.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Two.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/286-0
+00:15:28.059 --> 00:15:28.979
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, dale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/285-0
+00:15:28.339 --> 00:15:28.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/287-0
+00:15:28.619 --> 00:15:29.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/289-0
+00:15:29.019 --> 00:15:32.339
+<v JUAN ZOPEQUE GIN&#201;S>Vale, y ahora el nombre agentes MD.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/288-0
+00:15:30.139 --> 00:15:31.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Ya le parece nombre.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/290-0
+00:15:33.779 --> 00:15:34.139
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/291-0
+00:15:34.139 --> 00:15:37.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Docs o pone docs agentes MD o cualquier
+cosa de esas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/292-0
+00:15:37.859 --> 00:15:41.379
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, bueno, sí, la rama, pero tú pon.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/294-0
+00:15:43.899 --> 00:15:47.259
+<v JUAN ZOPEQUE GIN&#201;S>Vale docs agente.md se llama,
+¿lo estáis viendo, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/293-0
+00:15:44.339 --> 00:15:44.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>¿Qué tengas?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/296-0
+00:15:47.739 --> 00:15:48.539
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/295-0
+00:15:47.899 --> 00:15:48.419
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/297-0
+00:15:48.659 --> 00:15:48.699
+<v ABRAHAM ESCALONA SECO DE HERRERA>O.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/298-0
+00:15:50.219 --> 00:15:50.899
+<v JUAN ZOPEQUE GIN&#201;S>Vale, por eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/299-0
+00:15:54.619 --> 00:15:56.619
+<v JUAN ZOPEQUE GIN&#201;S>Vale, ¿y ahora en esta rama qué hago?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/300-0
+00:15:59.539 --> 00:15:59.779
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/301-0
+00:16:01.419 --> 00:16:01.979
+<v JUAN ZOPEQUE GIN&#201;S>Abraham.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/302-0
+00:16:03.219 --> 00:16:03.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>Dime.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/304-0
+00:16:04.539 --> 00:16:05.739
+<v JUAN ZOPEQUE GIN&#201;S>¿En esta rama qué hago?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/303-0
+00:16:05.339 --> 00:16:05.659
+<v RA&#218;L ARROYO CA&#209;ADAS>****.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/306-0
+00:16:06.859 --> 00:16:14.942
+<v ABRAHAM ESCALONA SECO DE HERRERA>En esa rama subes en el directorio
+principal un archivo que se llame agents</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/305-0
+00:16:11.059 --> 00:16:11.419
+<v V&#205;CTOR BRAVO ROJO>Five.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/306-1
+00:16:14.942 --> 00:16:15.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>punto md.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/308-0
+00:16:17.139 --> 00:16:21.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>Con un archivo y con el con todo el
+contexto que te ha pasado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/307-0
+00:16:17.339 --> 00:16:19.579
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Te pasó un hace un archivo nuevo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/309-0
+00:16:21.179 --> 00:16:24.699
+<v JUAN ZOPEQUE GIN&#201;S>Aquí esto que es como lo principal,
+aquí hago un archivo nuevo, ¿no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/312-0
+00:16:25.179 --> 00:16:27.539
+<v RA&#218;L ARROYO CA&#209;ADAS>sí, que se llama.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/310-0
+00:16:25.299 --> 00:16:25.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>No sé.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/311-0
+00:16:26.699 --> 00:16:27.659
+<v JUAN ZOPEQUE GIN&#201;S>Para el new file.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/313-0
+00:16:30.379 --> 00:16:31.379
+<v JUAN ZOPEQUE GIN&#201;S>Vale la gente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/314-0
+00:16:30.459 --> 00:16:32.859
+<v RA&#218;L ARROYO CA&#209;ADAS>Juan está,
+se te va a hacer dentro del cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/315-0
+00:16:32.339 --> 00:16:34.499
+<v MARCELINO IZQUIERDO MOLINA>Está entre el cliente, cuidado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/316-0
+00:16:35.059 --> 00:16:35.779
+<v JUAN ZOPEQUE GIN&#201;S>*****.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/317-0
+00:16:35.259 --> 00:16:38.179
+<v RA&#218;L ARROYO CA&#209;ADAS>Dale, bórralo,
+bórralo y dale a clic a todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/318-0
+00:16:36.699 --> 00:16:38.459
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pero luego lo mueves.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/319-0
+00:16:40.379 --> 00:16:41.419
+<v RA&#218;L ARROYO CA&#209;ADAS>Dale, ábrelo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/321-0
+00:16:42.939 --> 00:16:46.878
+<v MARCELINO IZQUIERDO MOLINA>Claro, pero a claro,
+debajo debajo debajo de debajo de Readme,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/320-0
+00:16:43.019 --> 00:16:45.699
+<v RA&#218;L ARROYO CA&#209;ADAS>Despliega eso,
+dar clic derecho en cualquier lado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/321-1
+00:16:46.878 --> 00:16:49.379
+<v MARCELINO IZQUIERDO MOLINA>ahí debajo de Readme es click, de hecho.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/323-0
+00:16:50.219 --> 00:16:51.899
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, dale a new file.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/322-0
+00:16:50.579 --> 00:16:50.939
+<v JUAN ZOPEQUE GIN&#201;S>Bye.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/324-0
+00:16:51.459 --> 00:16:52.699
+<v MARCELINO IZQUIERDO MOLINA>I have a new file.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/325-0
+00:16:53.899 --> 00:16:54.539
+<v MARCELINO IZQUIERDO MOLINA>¿Qué coño?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/327-0
+00:16:55.339 --> 00:16:58.739
+<v RA&#218;L ARROYO CA&#209;ADAS>Bueno, pues ahora después lo sacaba igual,
+ponle a hens.md.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/326-0
+00:16:55.499 --> 00:16:56.219
+<v JUAN ZOPEQUE GIN&#201;S>You made it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/328-0
+00:17:00.539 --> 00:17:01.699
+<v JUAN ZOPEQUE GIN&#201;S>Punto MD.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/331-0
+00:17:02.219 --> 00:17:06.099
+<v RA&#218;L ARROYO CA&#209;ADAS>Ahora he sacado a bueno, vale, sí,
+es cierto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/330-0
+00:17:02.619 --> 00:17:03.819
+<v JUAN ZOPEQUE GIN&#201;S>Esa sí está fuera.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/329-0
+00:17:02.779 --> 00:17:03.619
+<v MARCELINO IZQUIERDO MOLINA>I'm a CC.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/332-0
+00:17:05.259 --> 00:17:07.659
+<v JUAN ZOPEQUE GIN&#201;S>¿Vale, y ahora entro aquí qué hago?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/334-0
+00:17:09.099 --> 00:17:12.059
+<v RA&#218;L ARROYO CA&#209;ADAS>Dile al cloud a un.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/333-0
+00:17:09.899 --> 00:17:10.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>El.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/336-0
+00:17:13.179 --> 00:17:16.699
+<v RA&#218;L ARROYO CA&#209;ADAS>Básicamente la información que se le
+tique pasa a los agentes porque no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/337-0
+00:17:15.819 --> 00:17:18.244
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí,
+quiere que te cree sobre lo que te ha</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/335-0
+00:17:16.419 --> 00:17:16.899
+<v MARCELINO IZQUIERDO MOLINA>Hola.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/337-1
+00:17:18.244 --> 00:17:20.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>hecho ahora mismo, que te cree un agents.
+md.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/338-0
+00:17:21.059 --> 00:17:26.036
+<v MARCELINO IZQUIERDO MOLINA>¿Una pregunta que tengo respecto a lo de
+lo que ha hecho del GitHub,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/338-1
+00:17:26.036 --> 00:17:29.859
+<v MARCELINO IZQUIERDO MOLINA>por qué sale una en la clase una U?
+¿Por qué es eso?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/339-0
+00:17:30.739 --> 00:17:31.859
+<v RA&#218;L ARROYO CA&#209;ADAS>¿A ver, qué dices?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/340-0
+00:17:31.099 --> 00:17:31.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>Un tracker.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/341-0
+00:17:33.219 --> 00:17:33.619
+<v MARCELINO IZQUIERDO MOLINA>¿Cómo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/342-0
+00:17:33.259 --> 00:17:36.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>Es que eso todavía no tiene ese archivo
+metido.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/343-0
+00:17:37.779 --> 00:17:38.499
+<v MARCELINO IZQUIERDO MOLINA>vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-0
+00:17:40.859 --> 00:17:45.160
+<v JUAN ZOPEQUE GIN&#201;S>Vale, mira, por ejemplo,
+le he pedido Álvaro un ejemplo de cuándo</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-1
+00:17:45.160 --> 00:17:48.157
+<v JUAN ZOPEQUE GIN&#201;S>cambia la versión. Mira, por ejemplo,
+cambio,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-2
+00:17:48.157 --> 00:17:53.044
+<v JUAN ZOPEQUE GIN&#201;S>corregir un error sin tocar interfaces.
+Eso es un cambio en plan de estos,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-3
+00:17:53.044 --> 00:17:57.735
+<v JUAN ZOPEQUE GIN&#201;S>que es lo más pequeño, que es 1.0.
+1 luego añadir algo sin romper nada,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/344-0
+00:17:54.859 --> 00:17:55.499
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hotmail.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/345-0
+00:17:56.139 --> 00:17:56.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/346-0
+00:17:57.019 --> 00:17:57.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-4
+00:17:57.735 --> 00:18:00.798
+<v JUAN ZOPEQUE GIN&#201;S>o sea,
+un nuevo método y un nuevo caso de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/347-5
+00:18:00.798 --> 00:18:01.579
+<v JUAN ZOPEQUE GIN&#201;S>Por ejemplo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/350-0
+00:18:01.659 --> 00:18:05.518
+<v JUAN ZOPEQUE GIN&#201;S>Es menor y luego cambiar o quitar algo
+que otros usan,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/350-1
+00:18:05.518 --> 00:18:08.745
+<v JUAN ZOPEQUE GIN&#201;S>cambiar la firma de cita service punto
+crear,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/350-2
+00:18:08.745 --> 00:18:13.515
+<v JUAN ZOPEQUE GIN&#201;S>quitar un valor de estado cita en plan
+como lo que ya tienes hecho,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/348-0
+00:18:08.859 --> 00:18:09.139
+<v RA&#218;L ARROYO CA&#209;ADAS>It.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/350-3
+00:18:13.515 --> 00:18:15.339
+<v JUAN ZOPEQUE GIN&#201;S>pues como reestructurarlo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/354-0
+00:18:14.059 --> 00:18:18.085
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, si tocas,
+si básicamente si tocas algo que ya está</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/349-0
+00:18:14.179 --> 00:18:14.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/354-1
+00:18:18.085 --> 00:18:24.088
+<v RA&#218;L ARROYO CA&#209;ADAS>hecho, modificas algo que ya está hecho,
+pues entonces ahí es un es el mayor y si</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/351-0
+00:18:23.819 --> 00:18:24.499
+<v JUAN ZOPEQUE GIN&#201;S>Eso es.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/354-2
+00:18:24.088 --> 00:18:28.699
+<v RA&#218;L ARROYO CA&#209;ADAS>son añadir cosas nuevas,
+un minor y algún bug o algo un patch.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/352-0
+00:18:26.459 --> 00:18:27.099
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/353-0
+00:18:28.299 --> 00:18:30.139
+<v JUAN ZOPEQUE GIN&#201;S>Esto copio, pego y lo pongo ahí, ¿no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/355-0
+00:18:30.699 --> 00:18:31.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/356-0
+00:18:31.219 --> 00:18:31.539
+<v V&#205;CTOR BRAVO ROJO>Ya.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/357-0
+00:18:34.259 --> 00:18:34.459
+<v V&#205;CTOR BRAVO ROJO>A ver.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/358-0
+00:18:36.779 --> 00:18:38.219
+<v JUAN ZOPEQUE GIN&#201;S>Vale, pues.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/359-0
+00:18:39.179 --> 00:18:39.419
+<v JUAN ZOPEQUE GIN&#201;S>A.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/360-0
+00:18:40.619 --> 00:18:42.339
+<v JUAN ZOPEQUE GIN&#201;S>Lo subo y lo revisáis.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/362-0
+00:18:42.539 --> 00:18:50.219
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, guárdalo y te vas a lo de mandarlo,
+dale controles algo para guardarlo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/361-0
+00:18:43.619 --> 00:18:44.019
+<v MARCELINO IZQUIERDO MOLINA>Me.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/363-0
+00:18:50.219 --> 00:18:52.619
+<v JUAN ZOPEQUE GIN&#201;S>Sí, le he dado controles, vale,
+ahora hago el commit.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/366-0
+00:18:53.179 --> 00:18:57.739
+<v RA&#218;L ARROYO CA&#209;ADAS>Ponle un nombre al cómic, sí,
+ponle agentes o algo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/364-0
+00:18:55.099 --> 00:18:55.579
+<v JUAN ZOPEQUE GIN&#201;S>Aquí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/365-0
+00:18:56.979 --> 00:18:57.379
+<v V&#205;CTOR BRAVO ROJO>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/367-0
+00:19:00.859 --> 00:19:04.179
+<v JUAN ZOPEQUE GIN&#201;S>Le pongo, por ejemplo, creación archivo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/368-0
+00:19:05.899 --> 00:19:07.619
+<v JUAN ZOPEQUE GIN&#201;S>Agents, vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/370-0
+00:19:07.099 --> 00:19:10.815
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale,
+hacia el commit y publicar la rema de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/369-0
+00:19:09.979 --> 00:19:10.659
+<v JUAN ZOPEQUE GIN&#201;S>Yes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/370-1
+00:19:10.815 --> 00:19:11.659
+<v RA&#218;L ARROYO CA&#209;ADAS>leyes, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/371-0
+00:19:12.859 --> 00:19:14.259
+<v RA&#218;L ARROYO CA&#209;ADAS>Y ahora publica la reclama.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/372-0
+00:19:16.779 --> 00:19:19.019
+<v JUAN ZOPEQUE GIN&#201;S>¿Y eso hace automáticamente la PR, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/373-0
+00:19:20.459 --> 00:19:22.939
+<v RA&#218;L ARROYO CA&#209;ADAS>No te ponemos a echar el remaro,
+te ves al Github.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/374-0
+00:19:24.379 --> 00:19:24.419
+<v JUAN ZOPEQUE GIN&#201;S>I.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/375-0
+00:19:24.459 --> 00:19:25.179
+<v RA&#218;L ARROYO CA&#209;ADAS>En Google.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/376-0
+00:19:27.019 --> 00:19:30.019
+<v RA&#218;L ARROYO CA&#209;ADAS>Te vas al GitHub, das a pull request.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/378-0
+00:19:32.459 --> 00:19:36.899
+<v RA&#218;L ARROYO CA&#209;ADAS>A Italia, compadre, sí, dale directamente,
+sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/377-0
+00:19:32.859 --> 00:19:35.899
+<v JUAN ZOPEQUE GIN&#201;S>Es a esto, compare ampul request, te doy.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/379-0
+00:19:39.819 --> 00:19:41.339
+<v RA&#218;L ARROYO CA&#209;ADAS>Y aquí por reguesto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/380-0
+00:19:41.979 --> 00:19:45.099
+<v JUAN ZOPEQUE GIN&#201;S>Sin añadir título ni nada, da igual,
+bueno, ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/381-0
+00:19:42.379 --> 00:19:46.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Y ya lo aceptamos, nada igual, suda,
+sudapito.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/382-0
+00:19:47.259 --> 00:19:48.139
+<v JUAN ZOPEQUE GIN&#201;S>Vale, pues ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/384-0
+00:19:54.779 --> 00:19:56.939
+<v MARCELINO IZQUIERDO MOLINA>Vale, le echo un ojo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/383-0
+00:19:55.099 --> 00:19:55.579
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/386-0
+00:19:57.899 --> 00:20:00.499
+<v RA&#218;L ARROYO CA&#209;ADAS>Aceptarla si queréis vosotros.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/385-0
+00:19:58.299 --> 00:19:58.779
+<v JUAN ZOPEQUE GIN&#201;S>Dale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/387-0
+00:20:00.699 --> 00:20:02.699
+<v JUAN ZOPEQUE GIN&#201;S>No en plan mirarlo primero y eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/388-0
+00:20:02.699 --> 00:20:05.899
+<v MARCELINO IZQUIERDO MOLINA>No, nada más meterme,
+me pone a mí review required.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/389-0
+00:20:07.019 --> 00:20:08.539
+<v MARCELINO IZQUIERDO MOLINA>Margin is blocked.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/392-0
+00:20:07.099 --> 00:20:13.124
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, porque le tienes que poner,
+te tienes que ir a lo de File Change File</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/390-0
+00:20:09.739 --> 00:20:10.339
+<v MARCELINO IZQUIERDO MOLINA>Alright.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/392-1
+00:20:13.124 --> 00:20:16.299
+<v RA&#218;L ARROYO CA&#209;ADAS>Chengy, lo ves y ya le das a mi review.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/391-0
+00:20:14.779 --> 00:20:15.339
+<v MARCELINO IZQUIERDO MOLINA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/393-0
+00:20:22.699 --> 00:20:25.179
+<v MARCELINO IZQUIERDO MOLINA>Aquí la gente tampoco tengo mucho donde
+revisar, ¿no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/394-0
+00:20:27.899 --> 00:20:28.939
+<v RA&#218;L ARROYO CA&#209;ADAS>No, tampoco.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/395-0
+00:20:28.939 --> 00:20:30.899
+<v JUAN ZOPEQUE GIN&#201;S>No, ella está si queréis hablarla.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/396-0
+00:20:31.859 --> 00:20:34.219
+<v MARCELINO IZQUIERDO MOLINA>Le voy a submit, no submit review.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/397-0
+00:20:35.819 --> 00:20:36.299
+<v V&#205;CTOR BRAVO ROJO>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/399-0
+00:20:37.899 --> 00:20:39.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yo creo que lo mío también está ahora.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/398-0
+00:20:38.059 --> 00:20:39.579
+<v V&#205;CTOR BRAVO ROJO>Y tenés que marcar a Proof.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/401-0
+00:20:40.459 --> 00:20:42.219
+<v V&#205;CTOR BRAVO ROJO>Tienes que marcar a Proof Marce.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/402-0
+00:20:43.219 --> 00:20:44.099
+<v MARCELINO IZQUIERDO MOLINA>Como la proof.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/404-0
+00:20:45.739 --> 00:20:47.219
+<v V&#205;CTOR BRAVO ROJO>Mira, espera, le estoy dando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/403-0
+00:20:45.979 --> 00:20:46.379
+<v MARCELINO IZQUIERDO MOLINA>Dale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/405-0
+00:20:49.419 --> 00:20:50.939
+<v MARCELINO IZQUIERDO MOLINA>Profa, profa, profa, profa.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/407-0
+00:20:51.499 --> 00:20:57.676
+<v V&#205;CTOR BRAVO ROJO>Tienes que ya le he dado yo, Marce,
+porque tienes que darle a submit y luego</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/407-1
+00:20:57.676 --> 00:21:03.130
+<v V&#205;CTOR BRAVO ROJO>te salen como 3 botones abajo en la misma
+esta que se te despliega,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/406-0
+00:20:59.779 --> 00:21:00.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>Por.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/407-2
+00:21:03.130 --> 00:21:06.499
+<v V&#205;CTOR BRAVO ROJO>sabes de a proof o commit o algo así raro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/408-0
+00:21:08.619 --> 00:21:09.539
+<v MARCELINO IZQUIERDO MOLINA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/410-0
+00:21:09.899 --> 00:21:13.341
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+cuidado porque como el cloud a mí me ha</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/410-1
+00:21:13.341 --> 00:21:19.028
+<v JUAN ZOPEQUE GIN&#201;S>dicho de crear unos archivos que son plan
+mdy otro que no me acuerdo ahora,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/410-2
+00:21:19.028 --> 00:21:24.041
+<v JUAN ZOPEQUE GIN&#201;S>que era otro MD también,
+pero lo pone como archivos base. En plan,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/409-0
+00:21:22.619 --> 00:21:22.899
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/410-3
+00:21:24.041 --> 00:21:28.979
+<v JUAN ZOPEQUE GIN&#201;S>me refiero que habrá puesto cosas que él
+me ha dicho que hagamos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/411-0
+00:21:29.099 --> 00:21:29.659
+<v JUAN ZOPEQUE GIN&#201;S>¿Sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/412-0
+00:21:35.259 --> 00:21:35.739
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Cómo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/413-0
+00:21:36.259 --> 00:21:36.859
+<v MARCELINO IZQUIERDO MOLINA>Is it?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/414-0
+00:21:37.499 --> 00:21:40.139
+<v JUAN ZOPEQUE GIN&#201;S>En plan, por ejemplo, ¿me estáis viendo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/415-0
+00:21:40.619 --> 00:21:41.299
+<v RA&#218;L ARROYO CA&#209;ADAS>sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/416-0
+00:21:40.939 --> 00:21:42.139
+<v V&#205;CTOR BRAVO ROJO>Te lo he aceptado Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/417-0
+00:21:41.179 --> 00:21:42.499
+<v MARCELINO IZQUIERDO MOLINA>No voy.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/419-0
+00:21:42.139 --> 00:21:45.819
+<v JUAN ZOPEQUE GIN&#201;S>Mira,
+el plan MD y el context MD lo tenemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/420-0
+00:21:46.859 --> 00:21:47.579
+<v MARCELINO IZQUIERDO MOLINA>Sí, no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/421-0
+00:21:47.899 --> 00:21:48.419
+<v JUAN ZOPEQUE GIN&#201;S>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/422-0
+00:21:49.819 --> 00:21:50.459
+<v JUAN ZOPEQUE GIN&#201;S>Sí, no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/423-0
+00:21:50.219 --> 00:21:52.979
+<v MARCELINO IZQUIERDO MOLINA>Me menciona a mí que sí, pero te miro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/424-0
+00:21:53.579 --> 00:21:53.619
+<v RA&#218;L ARROYO CA&#209;ADAS>A.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/425-0
+00:21:56.219 --> 00:21:57.099
+<v RA&#218;L ARROYO CA&#209;ADAS>Indox, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/426-0
+00:21:59.179 --> 00:21:59.419
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/428-0
+00:22:04.139 --> 00:22:04.459
+<v ABRAHAM ESCALONA SECO DE HERRERA>To.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/429-0
+00:22:08.899 --> 00:22:10.379
+<v MARCELINO IZQUIERDO MOLINA>¿Nunca está esperando a eso, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/430-0
+00:22:12.819 --> 00:22:13.419
+<v MARCELINO IZQUIERDO MOLINA>Google.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/431-0
+00:22:17.339 --> 00:22:17.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>Oh.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/433-0
+00:22:18.219 --> 00:22:20.379
+<v RA&#218;L ARROYO CA&#209;ADAS>Yo no las teníamos que.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/434-0
+00:22:19.659 --> 00:22:21.259
+<v V&#205;CTOR BRAVO ROJO>no tenemos, Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/432-0
+00:22:20.139 --> 00:22:20.499
+<v ABRAHAM ESCALONA SECO DE HERRERA>Es.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/435-0
+00:22:20.139 --> 00:22:22.219
+<v MARCELINO IZQUIERDO MOLINA>No esto, pero no lo estoy viendo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/436-0
+00:22:23.339 --> 00:22:23.659
+<v MARCELINO IZQUIERDO MOLINA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/438-0
+00:22:25.659 --> 00:22:30.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Porque en vez del plan M de pasión,
+tenemos el decisions que lango.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/437-0
+00:22:30.139 --> 00:22:30.699
+<v V&#205;CTOR BRAVO ROJO>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/440-0
+00:22:33.419 --> 00:22:34.739
+<v RA&#218;L ARROYO CA&#209;ADAS>Y contesteme de.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/439-0
+00:22:33.979 --> 00:22:34.299
+<v JUAN ZOPEQUE GIN&#201;S>What?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/441-0
+00:22:35.979 --> 00:22:37.339
+<v RA&#218;L ARROYO CA&#209;ADAS>Post transportant hotel.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/443-0
+00:22:35.979 --> 00:22:39.525
+<v JUAN ZOPEQUE GIN&#201;S>Pues eso, en plan,
+que ha puesto como cosas que tenemos que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/443-1
+00:22:39.525 --> 00:22:42.539
+<v JUAN ZOPEQUE GIN&#201;S>crear nosotros, plan,
+como buenas prácticas y eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/442-0
+00:22:40.379 --> 00:22:40.819
+<v RA&#218;L ARROYO CA&#209;ADAS>Hmm.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/444-0
+00:22:43.539 --> 00:22:46.081
+<v JUAN ZOPEQUE GIN&#201;S>Pero claro,
+esto porque lo he visto y ahora que es</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/444-1
+00:22:46.081 --> 00:22:49.469
+<v JUAN ZOPEQUE GIN&#201;S>así lo que está lo último,
+pero saber lo que haya puesto también de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/444-2
+00:22:49.469 --> 00:22:52.459
+<v JUAN ZOPEQUE GIN&#201;S>cosas que me haya dicho aquí es a lo que
+me quiero referir.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/445-0
+00:22:56.459 --> 00:22:57.019
+<v MARCELINO IZQUIERDO MOLINA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/446-0
+00:22:57.139 --> 00:22:58.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>Revisarlo rápido.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/447-0
+00:23:00.459 --> 00:23:01.739
+<v JUAN ZOPEQUE GIN&#201;S>¿Te avisan el Tao, no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/449-0
+00:23:02.539 --> 00:23:03.899
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, gracias, está mal, seguro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/448-0
+00:23:03.019 --> 00:23:03.499
+<v JUAN ZOPEQUE GIN&#201;S>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/450-0
+00:23:03.739 --> 00:23:05.419
+<v MARCELINO IZQUIERDO MOLINA>Diez, no, gracias.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/451-0
+00:23:05.659 --> 00:23:06.859
+<v V&#205;CTOR BRAVO ROJO>No está bien.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/452-0
+00:23:06.219 --> 00:23:07.459
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, do you?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/453-0
+00:23:07.819 --> 00:23:07.859
+<v MARCELINO IZQUIERDO MOLINA>I.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/454-0
+00:23:08.219 --> 00:23:12.228
+<v JUAN ZOPEQUE GIN&#201;S>Vale, pero si por ejemplo,
+si acercéis una pull request,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/454-1
+00:23:12.228 --> 00:23:14.619
+<v JUAN ZOPEQUE GIN&#201;S>yo si hará un commit en esta rama.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/455-0
+00:23:15.459 --> 00:23:16.299
+<v JUAN ZOPEQUE GIN&#201;S>Se modifica.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/456-0
+00:23:15.579 --> 00:23:16.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, hay que hacer otra.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/457-0
+00:23:17.819 --> 00:23:18.739
+<v JUAN ZOPEQUE GIN&#201;S>Hay que hacer otra.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/459-0
+00:23:19.899 --> 00:23:23.059
+<v JUAN ZOPEQUE GIN&#201;S>Ahora mismo la rama que yo he creado está
+como cerrada, por así decirlo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/458-0
+00:23:21.179 --> 00:23:21.499
+<v MARCELINO IZQUIERDO MOLINA>Yes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/462-0
+00:23:23.659 --> 00:23:26.431
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Chicos,
+os voy a hacer una pull request para lo</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/460-0
+00:23:23.819 --> 00:23:25.099
+<v ABRAHAM ESCALONA SECO DE HERRERA>No está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/461-0
+00:23:26.179 --> 00:23:27.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>Está merriado, pero puedes seguir.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/462-1
+00:23:26.431 --> 00:23:29.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que me habíais dicho que creara, mirarla,
+porfa.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/463-0
+00:23:30.699 --> 00:23:31.499
+<v JUAN ZOPEQUE GIN&#201;S>Abraham.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/464-0
+00:23:30.699 --> 00:23:31.899
+<v MARCELINO IZQUIERDO MOLINA>¿Qué pasa?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/465-0
+00:23:31.179 --> 00:23:33.986
+<v V&#205;CTOR BRAVO ROJO>Buah,
+pero Juan revisa todo eso porque hay</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/465-1
+00:23:33.986 --> 00:23:34.899
+<v V&#205;CTOR BRAVO ROJO>cosas ahí que.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/467-0
+00:23:37.419 --> 00:23:39.139
+<v JUAN ZOPEQUE GIN&#201;S>Ya bro, pero no haberla aceptado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/466-0
+00:23:38.059 --> 00:23:38.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>That's one is good.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/469-0
+00:23:40.059 --> 00:23:43.019
+<v ABRAHAM ESCALONA SECO DE HERRERA>Qué paso hay que revisar, chicos,
+las gracias del.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/468-0
+00:23:40.619 --> 00:23:41.259
+<v RA&#218;L ARROYO CA&#209;ADAS>So.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/470-0
+00:23:42.659 --> 00:23:45.019
+<v RA&#218;L ARROYO CA&#209;ADAS>Claro, tienes que se aceptaban las cosas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/471-0
+00:23:43.299 --> 00:23:45.899
+<v JUAN ZOPEQUE GIN&#201;S>Claro, era gracias por descubrir.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/472-0
+00:23:46.939 --> 00:23:49.955
+<v RA&#218;L ARROYO CA&#209;ADAS>Abraham,
+porque no ha aceptado la del otro y le he</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/472-1
+00:23:49.955 --> 00:23:52.379
+<v RA&#218;L ARROYO CA&#209;ADAS>colado un apoyo enorme y no se da cuenta.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/473-0
+00:23:53.099 --> 00:23:55.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí, es lo que hace.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/474-0
+00:23:53.179 --> 00:23:56.493
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Chicos, sí,
+he subido lo que me habíais pedido por si</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/474-1
+00:23:56.493 --> 00:24:00.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>lo queréis revisar. Bueno, si queréis,
+no tenéis que revisarlo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/475-0
+00:23:57.979 --> 00:24:01.499
+<v MARCELINO IZQUIERDO MOLINA>Es que lo estoy, yo lo estoy revisando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/476-0
+00:24:02.059 --> 00:24:04.099
+<v V&#205;CTOR BRAVO ROJO>pero puedo revertir.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/478-0
+00:24:04.859 --> 00:24:08.179
+<v V&#205;CTOR BRAVO ROJO>¿Puedo revertirlo o no? Sí,
+me sale aquí que sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/477-0
+00:24:06.939 --> 00:24:07.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/481-0
+00:24:09.019 --> 00:24:14.326
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Lo que vais a ver es que en el cliente,
+en el SRC, en servicios,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/479-0
+00:24:11.099 --> 00:24:11.339
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hello!</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/481-1
+00:24:14.326 --> 00:24:19.795
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que es donde están las APIs,
+ahora hay un API client que lo que te</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/480-0
+00:24:19.579 --> 00:24:19.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>O.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/481-2
+00:24:19.795 --> 00:24:25.019
+<v &#193;LVARO GARC&#205;A C&#193;MARA>hace es simplemente conectarte la cita al
+paciente y el doctor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/482-0
+00:24:25.899 --> 00:24:30.059
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Y cada uno tiene su cliente,
+esa su API suya propia.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/483-0
+00:24:32.139 --> 00:24:32.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/485-0
+00:24:34.539 --> 00:24:38.019
+<v &#193;LVARO GARC&#205;A C&#193;MARA>También la tengo que crear en el servidor,
+esa SAPIs.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/486-0
+00:24:38.779 --> 00:24:39.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>Wow, bueno, nos hace.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/488-0
+00:24:41.179 --> 00:24:43.939
+<v MARCELINO IZQUIERDO MOLINA>Ayudarme alguna a revisar esto que es
+demasiado contenido.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/487-0
+00:24:41.659 --> 00:24:42.539
+<v JUAN ZOPEQUE GIN&#201;S>¿Cómo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/489-0
+00:24:44.459 --> 00:24:45.499
+<v JUAN ZOPEQUE GIN&#201;S>¿Qué dices, Álvaro?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/490-0
+00:24:44.579 --> 00:24:47.339
+<v V&#205;CTOR BRAVO ROJO>Que sí puedo, sí se puede borrar, Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/492-0
+00:24:46.579 --> 00:24:50.627
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Que he creado ya la pull request de lo de
+las APIs,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/492-1
+00:24:50.627 --> 00:24:56.619
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que si también tengo que crear las APIs
+en el servidor o solo en el cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/491-0
+00:24:51.779 --> 00:24:52.659
+<v JUAN ZOPEQUE GIN&#201;S>Sí, eso sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/494-0
+00:24:57.259 --> 00:25:00.713
+<v JUAN ZOPEQUE GIN&#201;S>Claro, en plan de cada recurso,
+en plan habrá recursos que sean del</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/493-0
+00:24:57.539 --> 00:24:57.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/494-1
+00:25:00.713 --> 00:25:03.099
+<v JUAN ZOPEQUE GIN&#201;S>cliente,
+habrá recursos que sean del servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/495-0
+00:25:03.059 --> 00:25:04.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro, es que sabes qué pasa.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/496-0
+00:25:03.179 --> 00:25:06.846
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, los recursos están en el servidor,
+el cliente son simplemente es una</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/496-1
+00:25:06.846 --> 00:25:07.699
+<v ABRAHAM ESCALONA SECO DE HERRERA>interfaz, chicos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/497-0
+00:25:09.099 --> 00:25:13.326
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Escucharme,
+lo que tengo es que la API client conecta</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/497-1
+00:25:13.326 --> 00:25:18.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>todas las otras APIs que yo tengo y las
+mete en el servidor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/500-0
+00:25:20.579 --> 00:25:25.277
+<v JUAN ZOPEQUE GIN&#201;S>Yo creo que a lo que se refiere esto más
+es a que cada una pueda conectarse con el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/500-1
+00:25:25.277 --> 00:25:29.691
+<v JUAN ZOPEQUE GIN&#201;S>servidor directamente, porque si no,
+qué gracia tiene si aún así van a seguir</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/498-0
+00:25:28.539 --> 00:25:28.779
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/499-0
+00:25:28.699 --> 00:25:29.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/500-2
+00:25:29.691 --> 00:25:31.219
+<v JUAN ZOPEQUE GIN&#201;S>pasando por el mismo punto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/501-0
+00:25:35.579 --> 00:25:37.699
+<v JUAN ZOPEQUE GIN&#201;S>Planteado igual dejarlo como lo estaba
+antes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/503-0
+00:25:38.619 --> 00:25:40.563
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No,
+porque no se conectan de la misma forma,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/502-0
+00:25:38.779 --> 00:25:39.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/503-1
+00:25:40.563 --> 00:25:40.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/504-0
+00:25:42.699 --> 00:25:45.400
+<v JUAN ZOPEQUE GIN&#201;S>Sí,
+pero si al final la que se conecta con el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/504-1
+00:25:45.400 --> 00:25:47.219
+<v JUAN ZOPEQUE GIN&#201;S>servidor es la del cliente API.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/505-0
+00:25:48.459 --> 00:25:51.778
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No,
+cada cada una yo creo que no se conecta,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/505-1
+00:25:51.778 --> 00:25:53.179
+<v &#193;LVARO GARC&#205;A C&#193;MARA>no se conectan así.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/506-0
+00:25:54.859 --> 00:25:55.819
+<v JUAN ZOPEQUE GIN&#201;S>No sé cómo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/508-0
+00:25:57.179 --> 00:25:58.379
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Porque cada una.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/507-0
+00:25:57.339 --> 00:25:58.299
+<v RA&#218;L ARROYO CA&#209;ADAS>Por Marcia Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/509-0
+00:26:00.779 --> 00:26:02.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Cada una se está conectando diferente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/510-0
+00:26:03.819 --> 00:26:05.699
+<v JUAN ZOPEQUE GIN&#201;S>Sí, pero cómo se cae tan diferente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/511-0
+00:26:06.459 --> 00:26:08.379
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Coño, que lo estoy mirando, Juan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/512-0
+00:26:08.939 --> 00:26:09.499
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/513-0
+00:26:10.539 --> 00:26:11.259
+<v RA&#218;L ARROYO CA&#209;ADAS>Ya.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/514-0
+00:26:13.819 --> 00:26:14.299
+<v JUAN ZOPEQUE GIN&#201;S>Hía.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/516-0
+00:26:15.579 --> 00:26:15.939
+<v RA&#218;L ARROYO CA&#209;ADAS>Ay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/515-0
+00:26:15.699 --> 00:26:16.059
+<v MARCELINO IZQUIERDO MOLINA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/517-0
+00:26:21.099 --> 00:26:21.579
+<v RA&#218;L ARROYO CA&#209;ADAS>Spirit.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/518-0
+00:26:25.939 --> 00:26:27.219
+<v JUAN ZOPEQUE GIN&#201;S>Tú ya estás susurrando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/519-0
+00:26:32.379 --> 00:26:32.699
+<v MARCELINO IZQUIERDO MOLINA>Eat.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/520-0
+00:26:33.259 --> 00:26:37.364
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No, Juan,
+no hacen nada en el API cliente ya no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/520-1
+00:26:37.364 --> 00:26:38.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>hace nada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/521-0
+00:26:38.979 --> 00:26:39.899
+<v JUAN ZOPEQUE GIN&#201;S>Entonces quita el o no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/522-0
+00:26:41.419 --> 00:26:42.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí se podría eliminar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/523-0
+00:26:42.539 --> 00:26:44.539
+<v JUAN ZOPEQUE GIN&#201;S>¿O hace falta para algo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/524-0
+00:26:46.779 --> 00:26:47.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/526-0
+00:26:47.579 --> 00:26:51.379
+<v ABRAHAM ESCALONA SECO DE HERRERA>Es que no sé a ver hasta el momento,
+me estoy leyendo el comité.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/525-0
+00:26:50.139 --> 00:26:50.219
+<v MARCELINO IZQUIERDO MOLINA>Yo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/527-0
+00:26:53.979 --> 00:26:55.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Habéis visto el commit, Neo?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/530-0
+00:26:55.979 --> 00:26:58.819
+<v JUAN ZOPEQUE GIN&#201;S>Sí, realmente lo estoy mirando, lo estoy,
+lo estoy revisando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/529-0
+00:26:56.459 --> 00:26:58.499
+<v MARCELINO IZQUIERDO MOLINA>Pero es que lubrando,
+pero es que hay mucho.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/528-0
+00:26:56.859 --> 00:26:58.139
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/532-0
+00:27:00.059 --> 00:27:02.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Son 18 clases, bueno, 18.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/533-0
+00:27:01.259 --> 00:27:03.579
+<v MARCELINO IZQUIERDO MOLINA>¿A ver, tú por cuál vas Juan?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/531-0
+00:27:02.379 --> 00:27:02.699
+<v V&#205;CTOR BRAVO ROJO>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/534-0
+00:27:05.979 --> 00:27:08.579
+<v JUAN ZOPEQUE GIN&#201;S>Yo voy a pasárselo al club de que ya
+tiene todo el contexto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/535-0
+00:27:09.699 --> 00:27:11.619
+<v RA&#218;L ARROYO CA&#209;ADAS>So, and when and we were?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/537-0
+00:27:13.499 --> 00:27:17.105
+<v JUAN ZOPEQUE GIN&#201;S>Más que nada porque yo no sé vosotros,
+pero yo de apis y todo eso pues no sé</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/536-0
+00:27:14.139 --> 00:27:16.779
+<v ABRAHAM ESCALONA SECO DE HERRERA>Siguiente servicio.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/537-1
+00:27:17.105 --> 00:27:17.339
+<v JUAN ZOPEQUE GIN&#201;S>nada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/539-0
+00:27:18.619 --> 00:27:21.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>Cliente, servicio, paciente, API, cliente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/538-0
+00:27:20.539 --> 00:27:20.619
+<v RA&#218;L ARROYO CA&#209;ADAS>A.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/541-0
+00:27:22.619 --> 00:27:26.219
+<v V&#205;CTOR BRAVO ROJO>Elimino tu rama, Juan,
+la que has creado antes de del toque ese.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/540-0
+00:27:23.459 --> 00:27:23.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/543-0
+00:27:26.459 --> 00:27:30.395
+<v JUAN ZOPEQUE GIN&#201;S>No déjala porque si tengo que modificar
+algo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/542-0
+00:27:27.019 --> 00:27:28.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>¿Y por qué?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/543-1
+00:27:30.395 --> 00:27:35.699
+<v JUAN ZOPEQUE GIN&#201;S>lo hago desde esa rama y hago el push
+desde ahí directamente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/544-0
+00:27:36.139 --> 00:27:39.213
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pero porque hay un cliente y un cliente
+rest,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/544-1
+00:27:39.213 --> 00:27:41.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>hay un porque ha estado duplicado todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/546-0
+00:27:42.779 --> 00:27:46.954
+<v &#193;LVARO GARC&#205;A C&#193;MARA>En plan, no, porque por un lado sería,
+como por así decirlo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/546-1
+00:27:46.954 --> 00:27:50.650
+<v &#193;LVARO GARC&#205;A C&#193;MARA>la interfaz y por otro lado es que hace
+todo. ¿Sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/545-0
+00:27:49.939 --> 00:27:50.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>Jab.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/546-2
+00:27:50.650 --> 00:27:55.919
+<v &#193;LVARO GARC&#205;A C&#193;MARA>El API cliente lo que te hace es el
+contrato de las funciones que va a tener</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/546-3
+00:27:55.919 --> 00:27:57.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>el API client rest.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/547-0
+00:27:59.419 --> 00:28:02.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Eso fue lo que dijimos ayer.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/548-0
+00:28:03.979 --> 00:28:06.651
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Que tenía que estar orientado a
+interfaces.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/548-1
+00:28:06.651 --> 00:28:10.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Las interfaces lo que hace es recoger las
+clases que va a tener el.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/549-0
+00:28:11.819 --> 00:28:14.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>El método que la clase que se va a
+implementar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/550-0
+00:28:15.019 --> 00:28:15.419
+<v ABRAHAM ESCALONA SECO DE HERRERA>Tap it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/555-0
+00:28:18.939 --> 00:28:22.504
+<v JUAN ZOPEQUE GIN&#201;S>Vale, mira,
+me ha dicho Álvaro que está bien y ahora</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/551-0
+00:28:21.379 --> 00:28:21.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hello, sir.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/552-0
+00:28:22.299 --> 00:28:22.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/555-1
+00:28:22.504 --> 00:28:27.279
+<v JUAN ZOPEQUE GIN&#201;S>cambios, lo que hemos dicho,
+eliminar API client y API client rest que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/555-2
+00:28:27.279 --> 00:28:32.726
+<v JUAN ZOPEQUE GIN&#201;S>están marcadas de percated como Legacy,
+pero el código tiene 2 días y ya tiene y</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/553-0
+00:28:28.939 --> 00:28:29.179
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Hello?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/555-3
+00:28:32.726 --> 00:28:35.819
+<v JUAN ZOPEQUE GIN&#201;S>ya nadie las usa,
+para eso que ya no se usan.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/554-0
+00:28:36.619 --> 00:28:37.059
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Correct.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-0
+00:28:37.819 --> 00:28:40.968
+<v JUAN ZOPEQUE GIN&#201;S>Luego,
+una sola forma de decir no he encontrado,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-1
+00:28:40.968 --> 00:28:46.174
+<v JUAN ZOPEQUE GIN&#201;S>obtener cita devuelve null si no existe y
+el controlador lo trata como un y cita</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-2
+00:28:46.174 --> 00:28:49.837
+<v JUAN ZOPEQUE GIN&#201;S>igual igual a null,
+mientras que los errores van por API</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-3
+00:28:49.837 --> 00:28:53.050
+<v JUAN ZOPEQUE GIN&#201;S>exception.
+Es ambiguo porque un null puede ser no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-4
+00:28:53.050 --> 00:28:57.292
+<v JUAN ZOPEQUE GIN&#201;S>existe o algo ha fallado.
+Lo coherente con el contrato de errores</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/556-5
+00:28:57.292 --> 00:29:01.019
+<v JUAN ZOPEQUE GIN&#201;S>es que el 404 del servidor se convierta
+en API exception.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/557-0
+00:29:01.899 --> 00:29:05.741
+<v JUAN ZOPEQUE GIN&#201;S>Con un código como cita no encontrada y
+que no devuelva nulos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/557-1
+00:29:05.741 --> 00:29:10.863
+<v JUAN ZOPEQUE GIN&#201;S>Esto conviene acordarlo ahora con en plan,
+pone Víctor porque como está puesto como</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/557-2
+00:29:10.863 --> 00:29:14.888
+<v JUAN ZOPEQUE GIN&#201;S>el responsable de esto,
+porque todos los casos de uso seguirán la</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/557-3
+00:29:14.888 --> 00:29:15.619
+<v JUAN ZOPEQUE GIN&#201;S>misma regla.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/558-0
+00:29:17.499 --> 00:29:21.509
+<v JUAN ZOPEQUE GIN&#201;S>En plan,
+eso que como que haces obtener cita igual</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/558-1
+00:29:21.509 --> 00:29:22.059
+<v JUAN ZOPEQUE GIN&#201;S>a null.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/559-0
+00:29:23.659 --> 00:29:26.499
+<v JUAN ZOPEQUE GIN&#201;S>Y conviene mejor registrarnos lo de los
+errores.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/560-0
+00:29:27.419 --> 00:29:28.019
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/561-0
+00:29:29.979 --> 00:29:31.499
+<v JUAN ZOPEQUE GIN&#201;S>No me has escuchado lo que te he dicho.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/562-0
+00:29:31.819 --> 00:29:34.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Es que me has dicho tantas cosas en un
+momento que no me ha dado para todos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/563-0
+00:29:34.139 --> 00:29:37.019
+<v JUAN ZOPEQUE GIN&#201;S>vale a ver qué</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/564-0
+00:29:36.379 --> 00:29:38.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Tengo evitar el API cliente y el API
+cliente, esto lo sé.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/567-0
+00:29:39.259 --> 00:29:42.913
+<v JUAN ZOPEQUE GIN&#201;S>En la esta, en la API,
+en la de obtener cita,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/565-0
+00:29:42.379 --> 00:29:42.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/566-0
+00:29:42.619 --> 00:29:42.659
+<v RA&#218;L ARROYO CA&#209;ADAS>A.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/567-1
+00:29:42.913 --> 00:29:49.584
+<v JUAN ZOPEQUE GIN&#201;S>que será cita punto API, en obtener cita,
+lo tienes como que devuelve un null si no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/567-2
+00:29:49.584 --> 00:29:50.139
+<v JUAN ZOPEQUE GIN&#201;S>existe.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/568-0
+00:29:51.099 --> 00:29:51.459
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/570-0
+00:29:51.219 --> 00:29:53.579
+<v JUAN ZOPEQUE GIN&#201;S>Pero eso básicamente lo que te dice.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/569-0
+00:29:51.979 --> 00:29:52.339
+<v RA&#218;L ARROYO CA&#209;ADAS>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/571-0
+00:29:54.619 --> 00:29:57.419
+<v JUAN ZOPEQUE GIN&#201;S>En plan,
+no te dice nada porque un null puede ser</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/571-1
+00:29:57.419 --> 00:30:01.339
+<v JUAN ZOPEQUE GIN&#201;S>tanto que no existe o como que algo como
+que algo ha fallado, ¿sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/572-0
+00:30:02.059 --> 00:30:02.459
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/573-0
+00:30:07.019 --> 00:30:07.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/574-0
+00:30:07.499 --> 00:30:08.899
+<v JUAN ZOPEQUE GIN&#201;S>Los errores.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/575-0
+00:30:09.819 --> 00:30:10.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/577-0
+00:30:09.899 --> 00:30:13.474
+<v JUAN ZOPEQUE GIN&#201;S>No,
+que no lo de los errores porque los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/577-1
+00:30:13.474 --> 00:30:20.087
+<v JUAN ZOPEQUE GIN&#201;S>errores los van por API exception.
+Entonces dice que ahí conviene que sea</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/577-2
+00:30:20.087 --> 00:30:22.499
+<v JUAN ZOPEQUE GIN&#201;S>tratado como el código 404.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/579-0
+00:30:23.859 --> 00:30:28.166
+<v JUAN ZOPEQUE GIN&#201;S>En plan que el contrato de errores es que
+el 402 cuatro del servidor se convierta</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/578-0
+00:30:24.299 --> 00:30:24.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/579-1
+00:30:28.166 --> 00:30:29.059
+<v JUAN ZOPEQUE GIN&#201;S>en API exception.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/580-0
+00:30:30.099 --> 00:30:34.351
+<v JUAN ZOPEQUE GIN&#201;S>¿Y con un código y que de menos 1 código
+como cita no encontrarlo así en plan como</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/580-1
+00:30:34.351 --> 00:30:35.939
+<v JUAN ZOPEQUE GIN&#201;S>para ser más específico, sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/582-0
+00:30:38.899 --> 00:30:44.924
+<v JUAN ZOPEQUE GIN&#201;S>En lugar de que te devuelva un null y que
+diga, pues algo ha fallado con la cita,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/581-0
+00:30:39.419 --> 00:30:39.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/582-1
+00:30:44.924 --> 00:30:49.259
+<v JUAN ZOPEQUE GIN&#201;S>en plan así como genérico,
+que te diga cita no encontrada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/583-0
+00:30:54.059 --> 00:30:54.619
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/584-0
+00:31:07.059 --> 00:31:08.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno, pero chicos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/586-0
+00:31:09.739 --> 00:31:11.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>Lo de las interfaces ya está hecho, ¿no?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/585-0
+00:31:10.219 --> 00:31:10.539
+<v JUAN ZOPEQUE GIN&#201;S>And.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/587-0
+00:31:13.259 --> 00:31:14.339
+<v JUAN ZOPEQUE GIN&#201;S>Más o menos, sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/589-0
+00:31:15.379 --> 00:31:18.115
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pues ya está,
+se aprueba la publiquest y empezamos a</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/589-1
+00:31:18.115 --> 00:31:18.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>trabajar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/592-0
+00:31:19.659 --> 00:31:22.832
+<v JUAN ZOPEQUE GIN&#201;S>Espera, no la no la probéis,
+no la probéis,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/590-0
+00:31:20.059 --> 00:31:20.459
+<v RA&#218;L ARROYO CA&#209;ADAS>No sé.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/591-0
+00:31:20.339 --> 00:31:22.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Espérate porque estoy, estoy cambiándolo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/592-1
+00:31:22.832 --> 00:31:25.859
+<v JUAN ZOPEQUE GIN&#201;S>no la probéis porque está cambiando cosas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/595-0
+00:31:27.019 --> 00:31:31.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Estoy quitando el API cliente y el API
+client res, estoy cambiando eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/593-0
+00:31:27.619 --> 00:31:28.219
+<v ABRAHAM ESCALONA SECO DE HERRERA>Stop it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/597-0
+00:31:31.899 --> 00:31:34.699
+<v JUAN ZOPEQUE GIN&#201;S>¿Quieres que te pase el párrafo este
+Álvaro?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/596-0
+00:31:32.699 --> 00:31:33.019
+<v RA&#218;L ARROYO CA&#209;ADAS>Not.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/598-0
+00:31:35.019 --> 00:31:36.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No, tranquilo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/599-0
+00:31:39.219 --> 00:31:39.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hijo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/602-0
+00:31:39.379 --> 00:31:42.681
+<v RA&#218;L ARROYO CA&#209;ADAS>¿O sea,
+¿Habéis borrado la la full request que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/602-1
+00:31:42.681 --> 00:31:44.859
+<v RA&#218;L ARROYO CA&#209;ADAS>habéis hecho antes? o sea, que?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/603-0
+00:31:43.899 --> 00:31:49.281
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No, en plan, sigue abierta, sigue abierta,
+pero si tú eliminas las cosas,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/601-0
+00:31:44.379 --> 00:31:44.739
+<v JUAN ZOPEQUE GIN&#201;S>One.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/603-1
+00:31:49.281 --> 00:31:50.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>te lo permite.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/604-0
+00:31:50.619 --> 00:31:54.339
+<v ABRAHAM ESCALONA SECO DE HERRERA>O sea, si haces un commit,
+te coge el último commit de la rama.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/605-0
+00:31:54.219 --> 00:31:54.899
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Got up.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/608-0
+00:31:54.939 --> 00:31:57.239
+<v RA&#218;L ARROYO CA&#209;ADAS>No,
+pero tipo es que antes se han hecho la</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/608-1
+00:31:57.239 --> 00:32:00.501
+<v RA&#218;L ARROYO CA&#209;ADAS>Purre West en la aproba,
+entonces se ha metido el AG en CMD,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/608-2
+00:32:00.501 --> 00:32:04.779
+<v RA&#218;L ARROYO CA&#209;ADAS>lo vais a lo está modificando tú Álvaro
+para yo meterle todo de una bien porque</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/606-0
+00:32:02.539 --> 00:32:02.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/607-0
+00:32:04.059 --> 00:32:05.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yo no lo estoy modificando.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/608-3
+00:32:04.779 --> 00:32:05.099
+<v RA&#218;L ARROYO CA&#209;ADAS>la AG.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/609-0
+00:32:06.059 --> 00:32:08.619
+<v RA&#218;L ARROYO CA&#209;ADAS>La gente se me de también como decía.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/612-0
+00:32:06.619 --> 00:32:09.697
+<v JUAN ZOPEQUE GIN&#201;S>Vale,
+no es no es solencita lo del null que te</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/610-0
+00:32:09.499 --> 00:32:12.345
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Ya es lo estoy poniendo en todo,
+lo estoy poniendo en todo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/612-1
+00:32:09.697 --> 00:32:13.365
+<v JUAN ZOPEQUE GIN&#201;S>he dicho, Álvaro,
+el null está en los 3 recursos, vale,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/610-1
+00:32:12.345 --> 00:32:14.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>lo estoy poniendo todo, tú tranquilo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/612-2
+00:32:13.365 --> 00:32:14.019
+<v JUAN ZOPEQUE GIN&#201;S>bien mona.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/611-0
+00:32:14.379 --> 00:32:14.699
+<v RA&#218;L ARROYO CA&#209;ADAS>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/613-0
+00:32:14.939 --> 00:32:15.499
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/614-0
+00:32:15.979 --> 00:32:16.059
+<v RA&#218;L ARROYO CA&#209;ADAS>Yo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/623-0
+00:32:45.699 --> 00:32:47.779
+<v JUAN ZOPEQUE GIN&#201;S>Vale, luego me dice luego Álvaro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/622-0
+00:32:45.739 --> 00:32:46.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yo creo que ya.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/624-0
+00:32:48.379 --> 00:32:48.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Dement.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/626-0
+00:32:49.779 --> 00:32:54.182
+<v JUAN ZOPEQUE GIN&#201;S>Porque claro,
+usamos un ID tanto para obtener paciente,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/626-1
+00:32:54.182 --> 00:32:58.506
+<v JUAN ZOPEQUE GIN&#201;S>para obtener en plan un ID como para todo.
+Pero claro,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/625-0
+00:32:57.019 --> 00:32:57.539
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/626-2
+00:32:58.506 --> 00:33:04.009
+<v JUAN ZOPEQUE GIN&#201;S>dice que si solo dejamos ese ID,
+que haga un paciente como que podría</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/626-3
+00:33:04.009 --> 00:33:07.939
+<v JUAN ZOPEQUE GIN&#201;S>pedir las citas o los datos de otro,
+básicamente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/627-0
+00:33:07.019 --> 00:33:11.059
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Mirarlo porque ya está cambiado el commit,
+ya lo he cambiado.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/628-0
+00:33:11.459 --> 00:33:14.796
+<v JUAN ZOPEQUE GIN&#201;S>Básicamente,
+como ningún interfaz lleva como una</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/628-1
+00:33:14.796 --> 00:33:18.949
+<v JUAN ZOPEQUE GIN&#201;S>credencial o una sesión,
+hay que decidir pues cómo viaja esa</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/628-2
+00:33:18.949 --> 00:33:24.124
+<v JUAN ZOPEQUE GIN&#201;S>identidad y me va y, por ejemplo,
+un token que reciben las implementaciones</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/628-3
+00:33:24.124 --> 00:33:29.367
+<v JUAN ZOPEQUE GIN&#201;S>al construirse y dejar escrito en el
+contrato que el servidor compruebe esos</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/628-4
+00:33:29.367 --> 00:33:29.979
+<v JUAN ZOPEQUE GIN&#201;S>permisos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/629-0
+00:33:31.819 --> 00:33:32.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Cómo me puedes repetir?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/630-0
+00:33:34.259 --> 00:33:34.819
+<v JUAN ZOPEQUE GIN&#201;S>On it.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/631-0
+00:33:35.619 --> 00:33:36.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí, por favor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/633-0
+00:33:35.859 --> 00:33:39.538
+<v JUAN ZOPEQUE GIN&#201;S>Nosotros,
+para obtener los datos de un paciente en</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/633-1
+00:33:39.538 --> 00:33:45.019
+<v JUAN ZOPEQUE GIN&#201;S>concreto de una cinta en concreta,
+usamos un atributo que sea que es el ID.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/632-0
+00:33:45.419 --> 00:33:45.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Two.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/634-0
+00:33:46.179 --> 00:33:50.819
+<v JUAN ZOPEQUE GIN&#201;S>¿Pero qué pasa,
+que si nosotros solo dejamos ese ID?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/635-0
+00:33:51.579 --> 00:33:51.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/637-0
+00:33:51.899 --> 00:33:57.419
+<v JUAN ZOPEQUE GIN&#201;S>Como plan tal cual, así un cliente,
+por ejemplo, puede pedir datos de otro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/636-0
+00:33:54.059 --> 00:33:54.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/638-0
+00:33:58.059 --> 00:33:58.859
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Entiendo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/639-0
+00:33:58.419 --> 00:34:02.563
+<v JUAN ZOPEQUE GIN&#201;S>Entonces, lo que hay que decidir es algo,
+por ejemplo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/639-1
+00:34:02.563 --> 00:34:08.439
+<v JUAN ZOPEQUE GIN&#201;S>una credencial para las interfaces y que
+el servidor compruebe esos permisos,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/639-2
+00:34:08.439 --> 00:34:11.979
+<v JUAN ZOPEQUE GIN&#201;S>y eso hay que dejarlo en el contrato
+definido.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/640-0
+00:34:13.979 --> 00:34:16.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale,
+pero eso tenemos que decir entre todos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/641-0
+00:34:17.219 --> 00:34:19.419
+<v JUAN ZOPEQUE GIN&#201;S>Claro, pues para eso estamos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/642-0
+00:34:19.899 --> 00:34:22.031
+<v &#193;LVARO GARC&#205;A C&#193;MARA>A ver,
+el nombre y el apellido no debería de ser</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/642-1
+00:34:22.031 --> 00:34:25.379
+<v &#193;LVARO GARC&#205;A C&#193;MARA>por el simple hecho de que hay más de una
+persona que se puede llamar igual.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/644-0
+00:34:25.939 --> 00:34:29.554
+<v JUAN ZOPEQUE GIN&#201;S>Es que, por ejemplo,
+me da un ejemplo y es un token que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/643-0
+00:34:26.859 --> 00:34:28.219
+<v RA&#218;L ARROYO CA&#209;ADAS>When number I believe is any?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/644-1
+00:34:29.554 --> 00:34:32.459
+<v JUAN ZOPEQUE GIN&#201;S>reciben las implementaciones al
+construirse.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/645-0
+00:34:33.099 --> 00:34:35.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>El DNI chavales que el DNI no se repite.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/646-0
+00:34:35.379 --> 00:34:36.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Eso es verdad.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/648-0
+00:34:35.659 --> 00:34:37.699
+<v JUAN ZOPEQUE GIN&#201;S>Por ejemplo, por ejemplo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/647-0
+00:34:36.219 --> 00:34:36.299
+<v RA&#218;L ARROYO CA&#209;ADAS>O.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/649-0
+00:34:41.059 --> 00:34:43.499
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Y cómo lo puedo,
+cómo puedo hacer yo esto?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/650-0
+00:34:44.059 --> 00:34:47.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>¿Bueno,
+pero eso es de vuestro caso de uso o el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/650-1
+00:34:47.899 --> 00:34:48.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>del general?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/652-0
+00:34:49.539 --> 00:34:53.402
+<v JUAN ZOPEQUE GIN&#201;S>No todo lo que estamos hablando ahora
+mismo en las interfaces con los casos de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/651-0
+00:34:50.299 --> 00:34:51.539
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Yo creo que lo general.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/652-1
+00:34:53.402 --> 00:34:54.379
+<v JUAN ZOPEQUE GIN&#201;S>uso también estamos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/653-0
+00:34:54.579 --> 00:34:56.864
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno,
+pero las interfaces se pueden ir tocando</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/653-1
+00:34:56.864 --> 00:34:58.339
+<v ABRAHAM ESCALONA SECO DE HERRERA>mientras haga los casos de uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/654-0
+00:34:58.779 --> 00:34:59.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Tamil.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/655-0
+00:35:00.139 --> 00:35:03.815
+<v JUAN ZOPEQUE GIN&#201;S>Sí, a ver, pero hombre,
+ya que en plan vamos a dejar bien hecha</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/655-1
+00:35:03.815 --> 00:35:05.939
+<v JUAN ZOPEQUE GIN&#201;S>la base para que luego sea más fácil.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/656-0
+00:35:07.819 --> 00:35:09.019
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pues es que luego no lo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/657-0
+00:35:07.899 --> 00:35:11.931
+<v JUAN ZOPEQUE GIN&#201;S>Porque si tú haces un caso de uso en base
+a las interfaz y luego resulta que las</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/657-1
+00:35:11.931 --> 00:35:14.619
+<v JUAN ZOPEQUE GIN&#201;S>tienes que cambiar,
+los casos de uso van a estar más.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/658-0
+00:35:15.899 --> 00:35:16.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>Sí también.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/659-0
+00:35:24.859 --> 00:35:25.899
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno, pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/661-0
+00:35:27.339 --> 00:35:32.015
+<v JUAN ZOPEQUE GIN&#201;S>Por ejemplo, luego relacionado con esto,
+listar pacientes devuelve todos los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/661-1
+00:35:32.015 --> 00:35:34.930
+<v JUAN ZOPEQUE GIN&#201;S>pacientes, pero claro,
+son como datos privados.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/660-0
+00:35:32.299 --> 00:35:32.779
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Two.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/661-2
+00:35:34.930 --> 00:35:39.363
+<v JUAN ZOPEQUE GIN&#201;S>Entonces el contrato también tiene que
+como que definir qué roles pueden</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/661-3
+00:35:39.363 --> 00:35:42.581
+<v JUAN ZOPEQUE GIN&#201;S>llamarlo, por ejemplo,
+un administrador o un médico,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/661-4
+00:35:42.581 --> 00:35:44.099
+<v JUAN ZOPEQUE GIN&#201;S>pero no un paciente sabe.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/662-0
+00:35:44.779 --> 00:35:48.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>Ya, pero eso es,
+eso era de los casos de uso, ¿sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/663-0
+00:35:47.819 --> 00:35:51.459
+<v JUAN ZOPEQUE GIN&#201;S>Ya eso a lo mejor es más tipo caso de uso,
+pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/662-1
+00:35:48.259 --> 00:35:49.419
+<v ABRAHAM ESCALONA SECO DE HERRERA>Y eso ya cada uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/664-0
+00:35:51.139 --> 00:35:54.739
+<v ABRAHAM ESCALONA SECO DE HERRERA>Ya cada uno va editando la interfaz y va
+añadiendo las cosas que toque.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/666-0
+00:35:55.979 --> 00:36:01.007
+<v JUAN ZOPEQUE GIN&#201;S>Vale, claro, pero en plan es que como tal,
+en un caso de uso no te va a poner el</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/665-0
+00:35:57.819 --> 00:35:58.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/666-1
+00:36:01.007 --> 00:36:04.110
+<v JUAN ZOPEQUE GIN&#201;S>paciente,
+no puede invocar esto en plan ya habría</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/666-2
+00:36:04.110 --> 00:36:07.773
+<v JUAN ZOPEQUE GIN&#201;S>que darnos. Entonces,
+si lo dejamos puesto en un contrato,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/666-3
+00:36:07.773 --> 00:36:08.579
+<v JUAN ZOPEQUE GIN&#201;S>nos evitamos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/667-0
+00:36:08.939 --> 00:36:10.619
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale, eso ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/668-0
+00:36:12.219 --> 00:36:14.139
+<v JUAN ZOPEQUE GIN&#201;S>¿El qué lo del token?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/669-0
+00:36:13.979 --> 00:36:17.299
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Eso ya lo ya lo tengo puesto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/670-0
+00:36:18.299 --> 00:36:19.619
+<v JUAN ZOPEQUE GIN&#201;S>Lo de listar pacientes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/671-0
+00:36:21.819 --> 00:36:22.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/672-0
+00:36:23.099 --> 00:36:24.939
+<v JUAN ZOPEQUE GIN&#201;S>¿Vale, y lo del token lo has cambiado?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/673-0
+00:36:25.899 --> 00:36:29.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>En plan, lo estoy,
+lo estoy poniendo para cambiarlo ahora.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/674-0
+00:36:30.059 --> 00:36:31.099
+<v JUAN ZOPEQUE GIN&#201;S>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/676-0
+00:36:31.739 --> 00:36:35.655
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Más cambios es que si me vais diciendo
+cambio de poco a poco cambio una cosa,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/676-1
+00:36:35.655 --> 00:36:39.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>tengo que volver a meterlo,
+sabes entonces prefiero que lo digas todo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/675-0
+00:36:37.819 --> 00:36:38.059
+<v ABRAHAM ESCALONA SECO DE HERRERA>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/678-0
+00:36:39.179 --> 00:36:44.215
+<v JUAN ZOPEQUE GIN&#201;S>Vale, quedan 2, quedan 2, quedan 2.
+El cliente pide cosas que el servidor aún</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/678-1
+00:36:44.215 --> 00:36:48.476
+<v JUAN ZOPEQUE GIN&#201;S>no ofrece. Obtener citas paciente,
+paciente ID no tiene operación</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/678-2
+00:36:48.476 --> 00:36:51.898
+<v JUAN ZOPEQUE GIN&#201;S>equivalente.
+El cita service del servidor solo tiene</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/677-0
+00:36:50.259 --> 00:36:53.379
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno, que pero sabes que no sabe igual.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/678-3
+00:36:51.898 --> 00:36:53.899
+<v JUAN ZOPEQUE GIN&#201;S>crear, obtener por ID y listar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/680-0
+00:36:53.579 --> 00:36:57.246
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Pero eso yo creo que es un caso de uso
+hasta que no tengamos ese caso de uso no</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/681-0
+00:36:56.099 --> 00:36:58.874
+<v JUAN ZOPEQUE GIN&#201;S>Sí,
+eso será un caso de uso y luego y bueno,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/680-1
+00:36:57.246 --> 00:36:57.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>podamos hacerlo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/679-0
+00:36:58.019 --> 00:36:58.659
+<v RA&#218;L ARROYO CA&#209;ADAS>Oh.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/681-1
+00:36:58.874 --> 00:37:03.499
+<v JUAN ZOPEQUE GIN&#201;S>y luego lo de la fachada de API cliente,
+que eso ya lo has hecho, ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/682-0
+00:37:04.539 --> 00:37:08.287
+<v JUAN ZOPEQUE GIN&#201;S>O sea,
+lo más importante es tema de qué interfaz</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/682-1
+00:37:08.287 --> 00:37:11.499
+<v JUAN ZOPEQUE GIN&#201;S>puede invocar el qué controlarlo todo eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/683-0
+00:37:12.259 --> 00:37:12.619
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/684-0
+00:37:12.539 --> 00:37:17.267
+<v JUAN ZOPEQUE GIN&#201;S>Y lo de lo y lo del token para no dejar
+solo que sea el IDE para que otras</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/684-1
+00:37:17.267 --> 00:37:20.419
+<v JUAN ZOPEQUE GIN&#201;S>interfaces no accedan a lo que no pueden
+acceder.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/685-0
+00:37:20.859 --> 00:37:21.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Mola.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/686-0
+00:37:22.619 --> 00:37:24.659
+<v JUAN ZOPEQUE GIN&#201;S>Eso ya estás, así que ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/687-0
+00:37:28.259 --> 00:37:31.365
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno, chavales,
+pues ya estaría para con vuestro caso de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/687-1
+00:37:31.365 --> 00:37:31.579
+<v ABRAHAM ESCALONA SECO DE HERRERA>uso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/690-0
+00:37:32.779 --> 00:37:35.888
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Estoy subiéndolo en cuanto termine de
+subirlo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/688-0
+00:37:34.219 --> 00:37:34.259
+<v ABRAHAM ESCALONA SECO DE HERRERA>Y.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/690-1
+00:37:35.888 --> 00:37:40.982
+<v &#193;LVARO GARC&#205;A C&#193;MARA>lo que lo acepte a alguien y una vez
+aceptado ya a cada uno que se ponga con</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/690-2
+00:37:40.982 --> 00:37:45.215
+<v &#193;LVARO GARC&#205;A C&#193;MARA>su casa el recurso y ya está.
+¿Lo que yo tengo una duda es esta</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/690-3
+00:37:45.215 --> 00:37:50.706
+<v &#193;LVARO GARC&#205;A C&#193;MARA>aplicación cómo se tiene que ejecutar en
+plan tiene que tener una interfaz gráfica</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/690-4
+00:37:50.706 --> 00:37:53.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>o tiene que hacer algo o cómo va esto?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/692-0
+00:37:53.179 --> 00:37:55.388
+<v RA&#218;L ARROYO CA&#209;ADAS>Hombre,
+sea lo suyo que la vemos en la interfaz</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/689-0
+00:37:53.899 --> 00:37:54.659
+<v ABRAHAM ESCALONA SECO DE HERRERA>But yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/692-1
+00:37:55.388 --> 00:37:57.459
+<v RA&#218;L ARROYO CA&#209;ADAS>gráfica,
+pero eso ya lo vemos para adelante.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/691-0
+00:37:56.379 --> 00:37:56.699
+<v ABRAHAM ESCALONA SECO DE HERRERA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/693-0
+00:37:57.379 --> 00:38:01.742
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro, pero que me quiero referir, o sea,
+yo me puedo poner a diseñar</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/693-1
+00:38:01.742 --> 00:38:05.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>funcionalidades, a lo que me dedico,
+pero si no tengo donde verlas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/695-0
+00:38:07.019 --> 00:38:08.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>No sé si me estás entendiendo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/694-0
+00:38:07.259 --> 00:38:08.139
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pues.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/696-0
+00:38:08.939 --> 00:38:11.499
+<v RA&#218;L ARROYO CA&#209;ADAS>Pero al final son funciones de internas,
+tipo con.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/697-0
+00:38:09.779 --> 00:38:11.746
+<v V&#205;CTOR BRAVO ROJO>Claro,
+pero luego como pruebas también creo que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/697-1
+00:38:11.746 --> 00:38:13.139
+<v V&#205;CTOR BRAVO ROJO>está haciendo de código este bien.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/706-0
+00:38:13.739 --> 00:38:18.690
+<v RA&#218;L ARROYO CA&#209;ADAS>Pues porque son funcionalidades de tipo a
+nivel de código que contest, contest,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/698-0
+00:38:13.819 --> 00:38:14.859
+<v JUAN ZOPEQUE GIN&#201;S>Conten ustedes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/701-0
+00:38:15.939 --> 00:38:20.940
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro, por los test lo con los test,
+ahí claro, ahí tienes los test,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/699-0
+00:38:16.899 --> 00:38:19.179
+<v JUAN ZOPEQUE GIN&#201;S>Contra usted vamos a ver los 3 son para
+eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/706-1
+00:38:18.690 --> 00:38:23.208
+<v RA&#218;L ARROYO CA&#209;ADAS>claro, tipo no hace falta verlo,
+no hace falta que te pongan una pestaña</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/700-0
+00:38:19.539 --> 00:38:20.659
+<v V&#205;CTOR BRAVO ROJO>Sí, pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/701-1
+00:38:20.940 --> 00:38:22.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>ahí no te lo de.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/706-2
+00:38:23.208 --> 00:38:26.179
+<v RA&#218;L ARROYO CA&#209;ADAS>visual,
+una interfaz gráfica en la que lo veas,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/702-0
+00:38:23.219 --> 00:38:25.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>Ya sabe usar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/706-3
+00:38:26.179 --> 00:38:30.139
+<v RA&#218;L ARROYO CA&#209;ADAS>simplemente mientras que las cosas vayan
+bien, ya está, ¿sabes?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/703-0
+00:38:26.259 --> 00:38:26.739
+<v JUAN ZOPEQUE GIN&#201;S>Claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/705-0
+00:38:26.299 --> 00:38:27.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>Dejao.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/704-0
+00:38:26.379 --> 00:38:26.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Sí, eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/707-0
+00:38:31.099 --> 00:38:33.619
+<v ABRAHAM ESCALONA SECO DE HERRERA>En Java,
+usar JavaSwitch para hacer las informadas.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/708-0
+00:38:31.299 --> 00:38:35.009
+<v JUAN ZOPEQUE GIN&#201;S>Tú con tu test, Víctor,
+con tu test se supone que puedes probar y</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/708-1
+00:38:35.009 --> 00:38:37.819
+<v JUAN ZOPEQUE GIN&#201;S>ver qué resultado te sale y si es el que
+quieres.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/709-0
+00:38:39.499 --> 00:38:45.408
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale, chicos, he decidido crear una nueva,
+una nueva persona. Bueno, persona no,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/709-1
+00:38:45.408 --> 00:38:49.711
+<v &#193;LVARO GARC&#205;A C&#193;MARA>simplemente he metido para en plan como
+si en el servicio,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/709-2
+00:38:49.711 --> 00:38:55.182
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que es en plan para meter el rol
+solicitante y el en plan para saber quién</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/709-3
+00:38:55.182 --> 00:38:58.099
+<v &#193;LVARO GARC&#205;A C&#193;MARA>está solicitando como una actualización.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/710-0
+00:38:58.619 --> 00:39:02.481
+<v &#193;LVARO GARC&#205;A C&#193;MARA>De quién lo está utilizando y quién y
+quién es el solicitante,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/710-1
+00:39:02.481 --> 00:39:06.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>tiene que meter DNI y tiene que meter el
+rol en el que está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/711-0
+00:39:10.659 --> 00:39:11.019
+<v RA&#218;L ARROYO CA&#209;ADAS>So.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/712-0
+00:39:12.939 --> 00:39:16.138
+<v ABRAHAM ESCALONA SECO DE HERRERA>¿Que para hacer las interfaces usé
+JavaSwitch, vale?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/712-1
+00:39:16.138 --> 00:39:19.819
+<v ABRAHAM ESCALONA SECO DE HERRERA>Y también mientras vayáis haciendo el
+código, hacer JavaDoc.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/714-0
+00:39:20.899 --> 00:39:21.419
+<v JUAN ZOPEQUE GIN&#201;S>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/713-0
+00:39:20.939 --> 00:39:21.419
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/715-0
+00:39:23.099 --> 00:39:25.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>JavaSwing interfaces.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/716-0
+00:39:26.299 --> 00:39:28.779
+<v ABRAHAM ESCALONA SECO DE HERRERA>la interfaz estocable y Java dog</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/717-0
+00:39:29.019 --> 00:39:30.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>La interfaz tiene que ser tu cable.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/718-0
+00:39:31.659 --> 00:39:35.139
+<v ABRAHAM ESCALONA SECO DE HERRERA>No sé, bueno, puedo hacer por terminal,
+da igual.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/719-0
+00:39:36.379 --> 00:39:36.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/721-0
+00:39:37.499 --> 00:39:42.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pero es que no lo va a hacer una gente,
+así que va a tardar 10 segundos más.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/720-0
+00:39:41.339 --> 00:39:41.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/722-0
+00:39:42.939 --> 00:39:43.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Okay, okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/726-0
+00:39:45.659 --> 00:39:48.236
+<v RA&#218;L ARROYO CA&#209;ADAS>Pero tipo,
+primero yo haría lo que viene siendo,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/723-0
+00:39:45.979 --> 00:39:46.339
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/726-1
+00:39:48.236 --> 00:39:50.970
+<v RA&#218;L ARROYO CA&#209;ADAS>por ejemplo,
+una interfaz visual una vez estén esos</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/724-0
+00:39:49.659 --> 00:39:49.979
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hey.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/726-2
+00:39:50.970 --> 00:39:54.441
+<v RA&#218;L ARROYO CA&#209;ADAS>todos los casos de uso,
+porque si no cada uno no lo va a hacer de</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/725-0
+00:39:53.499 --> 00:39:54.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/726-3
+00:39:54.441 --> 00:39:55.019
+<v RA&#218;L ARROYO CA&#209;ADAS>otra forma.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/727-0
+00:39:56.219 --> 00:39:58.428
+<v ABRAHAM ESCALONA SECO DE HERRERA>No, porque son módulos de, bueno,
+da igual,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/727-1
+00:39:58.428 --> 00:40:01.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>luego lo luego lo vamos a vamos moviendo
+mientras lo metemos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/728-0
+00:40:01.819 --> 00:40:05.598
+<v RA&#218;L ARROYO CA&#209;ADAS>Tipo, yo haría luego ya cuando esté todo,
+pues ya directamente una interfaz visual</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/728-1
+00:40:05.598 --> 00:40:09.058
+<v RA&#218;L ARROYO CA&#209;ADAS>que ya controle todo porque si no,
+imagínate que aplica distintos estilos o</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/728-2
+00:40:09.058 --> 00:40:10.059
+<v RA&#218;L ARROYO CA&#209;ADAS>cosas, saber todo feo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/732-0
+00:40:10.699 --> 00:40:14.353
+<v V&#205;CTOR BRAVO ROJO>Yo haría este fin de semana,
+dejaba lo estos casos de uso hecho de los</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/729-0
+00:40:10.939 --> 00:40:12.419
+<v ABRAHAM ESCALONA SECO DE HERRERA>What's that?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/730-0
+00:40:13.739 --> 00:40:14.259
+<v RA&#218;L ARROYO CA&#209;ADAS>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/732-1
+00:40:14.353 --> 00:40:18.624
+<v V&#205;CTOR BRAVO ROJO>prioritarios y la semana que viene vemos
+la interfaz y los siguientes casos de uso</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/731-0
+00:40:14.699 --> 00:40:15.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>Eres una demostración.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/732-2
+00:40:18.624 --> 00:40:20.579
+<v V&#205;CTOR BRAVO ROJO>y ya está más fácil que estamos todos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/735-0
+00:40:19.779 --> 00:40:23.010
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí,
+pues yo como ingeniero haría primero lo</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/734-0
+00:40:22.299 --> 00:40:22.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>It.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/735-1
+00:40:23.010 --> 00:40:28.665
+<v RA&#218;L ARROYO CA&#209;ADAS>que son las funcionalidades y luego ya le
+metería interfaz gráfica a todo ya</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/735-2
+00:40:28.665 --> 00:40:29.619
+<v RA&#218;L ARROYO CA&#209;ADAS>directamente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/737-0
+00:40:29.419 --> 00:40:31.979
+<v &#193;LVARO GARC&#205;A C&#193;MARA>¿Cuál es el médico que es la primera?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/736-0
+00:40:30.899 --> 00:40:31.419
+<v V&#205;CTOR BRAVO ROJO>Sí.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/739-0
+00:40:32.619 --> 00:40:35.220
+<v JUAN ZOPEQUE GIN&#201;S>Claro,
+la interfaz gráfica yo lo haría cuando</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/739-1
+00:40:35.220 --> 00:40:39.459
+<v JUAN ZOPEQUE GIN&#201;S>tengamos la versión uno a cero, o sea,
+cuando tengamos la primera versión.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/738-0
+00:40:35.779 --> 00:40:37.099
+<v RA&#218;L ARROYO CA&#209;ADAS>Incluso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/740-0
+00:40:38.099 --> 00:40:41.792
+<v RA&#218;L ARROYO CA&#209;ADAS>Incluso lo haría como lo haría como un
+requisito no funcional,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/740-1
+00:40:41.792 --> 00:40:44.019
+<v RA&#218;L ARROYO CA&#209;ADAS>incluso la interfaz web o esa gráfica.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/741-0
+00:40:45.539 --> 00:40:46.299
+<v ABRAHAM ESCALONA SECO DE HERRERA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/742-0
+00:40:51.619 --> 00:40:52.179
+<v ABRAHAM ESCALONA SECO DE HERRERA>K.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/744-0
+00:40:53.459 --> 00:40:58.429
+<v ABRAHAM ESCALONA SECO DE HERRERA>Simplemente vamos generando las
+interfaces con JavaSwing y ya está una</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/744-1
+00:40:58.429 --> 00:41:03.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>interfaz para cada funcionalidad y luego
+antes de terminar la iteración.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/745-0
+00:41:04.419 --> 00:41:07.779
+<v ABRAHAM ESCALONA SECO DE HERRERA>Hacemos una un este en común punto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/746-0
+00:41:08.979 --> 00:41:13.113
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale, más y como queráis,
+pero al final se que se comparen así un</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/747-0
+00:41:12.819 --> 00:41:18.539
+<v ABRAHAM ESCALONA SECO DE HERRERA>O sea que el liarlo más y esto no tiene
+que quedar ni funcional.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/746-1
+00:41:13.113 --> 00:41:13.739
+<v RA&#218;L ARROYO CA&#209;ADAS>poco toda.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/748-0
+00:41:19.859 --> 00:41:21.139
+<v RA&#218;L ARROYO CA&#209;ADAS>Ya, bueno, pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/750-0
+00:41:20.659 --> 00:41:25.011
+<v ABRAHAM ESCALONA SECO DE HERRERA>Tiene que compilar, o sea,
+es que dedicarle tiempo es tontería,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/750-1
+00:41:25.011 --> 00:41:26.099
+<v ABRAHAM ESCALONA SECO DE HERRERA>aunque no van a.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/749-0
+00:41:25.459 --> 00:41:25.779
+<v RA&#218;L ARROYO CA&#209;ADAS>Bye.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/751-0
+00:41:27.139 --> 00:41:28.819
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/752-0
+00:41:28.379 --> 00:41:30.939
+<v ABRAHAM ESCALONA SECO DE HERRERA>Porque tenemos que quede bonito,
+si no van a quede bonito.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/754-0
+00:41:31.379 --> 00:41:33.819
+<v RA&#218;L ARROYO CA&#209;ADAS>Para el tema de tiempos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/753-0
+00:41:31.739 --> 00:41:32.139
+<v V&#205;CTOR BRAVO ROJO>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/755-0
+00:41:34.899 --> 00:41:35.779
+<v RA&#218;L ARROYO CA&#209;ADAS>De entrega.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/756-0
+00:41:39.379 --> 00:41:40.179
+<v RA&#218;L ARROYO CA&#209;ADAS>¿Cómo lo hacemos?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/757-0
+00:41:42.939 --> 00:41:44.139
+<v V&#205;CTOR BRAVO ROJO>Como de tiempo de entrada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/758-0
+00:41:44.979 --> 00:41:47.570
+<v RA&#218;L ARROYO CA&#209;ADAS>Tipo,
+pues números commits que los hayamos</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/758-1
+00:41:47.570 --> 00:41:49.979
+<v RA&#218;L ARROYO CA&#209;ADAS>hecho durante esta semana y la anterior.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/759-0
+00:41:51.139 --> 00:41:52.139
+<v MARCELINO IZQUIERDO MOLINA>Voy a hacer eso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/760-0
+00:41:54.099 --> 00:41:56.939
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale, ya está subir, liarlo a alguno,
+por favor.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/761-0
+00:41:58.099 --> 00:41:58.539
+<v RA&#218;L ARROYO CA&#209;ADAS>No.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/762-0
+00:41:58.339 --> 00:41:58.739
+<v ABRAHAM ESCALONA SECO DE HERRERA>Yeah.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/763-0
+00:42:00.819 --> 00:42:01.819
+<v RA&#218;L ARROYO CA&#209;ADAS>Pues.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/764-0
+00:42:03.339 --> 00:42:04.819
+<v MARCELINO IZQUIERDO MOLINA>Pero a mí me sale de antes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/765-0
+00:42:05.659 --> 00:42:06.259
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Reiniciar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/766-0
+00:42:05.779 --> 00:42:10.499
+<v RA&#218;L ARROYO CA&#209;ADAS>Claro, pero la refactoriza,
+la cambia de cosas hostias.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/769-0
+00:42:09.339 --> 00:42:12.627
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro, está refactorizado.
+Hay cosas que están cambiando un poco y</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/769-1
+00:42:12.627 --> 00:42:16.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>hay cosas que están nuevas. Por ejemplo,
+el API error y la API exception es nuevo.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/768-0
+00:42:14.019 --> 00:42:14.819
+<v RA&#218;L ARROYO CA&#209;ADAS>Tirado de.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/770-0
+00:42:17.539 --> 00:42:22.765
+<v RA&#218;L ARROYO CA&#209;ADAS>Hay 500 que se supone que has cambiado
+autorizado solicitante, error. Sí, bueno,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/770-1
+00:42:22.765 --> 00:42:27.539
+<v RA&#218;L ARROYO CA&#209;ADAS>que no hay que a ver esto de este código,
+tampoco vamos a mirar nada, no.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/771-0
+00:42:29.779 --> 00:42:34.635
+<v &#193;LVARO GARC&#205;A C&#193;MARA>A ver, el código que está, o sea,
+lo único es más nuevo, así,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/771-1
+00:42:34.635 --> 00:42:37.219
+<v &#193;LVARO GARC&#205;A C&#193;MARA>por así decirlo, tiene que estar.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/772-0
+00:42:35.859 --> 00:42:39.459
+<v RA&#218;L ARROYO CA&#209;ADAS>Lo voy a aceptar, vale, lo voy a aceptar,
+aviso.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/773-0
+00:42:39.019 --> 00:42:41.179
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Espérate, pero.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/776-0
+00:42:42.019 --> 00:42:44.473
+<v RA&#218;L ARROYO CA&#209;ADAS>Imagina,
+pues es un es un código que no voy a</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/774-0
+00:42:42.179 --> 00:42:43.659
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Por eso sí está todo subido.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/776-1
+00:42:44.473 --> 00:42:47.459
+<v RA&#218;L ARROYO CA&#209;ADAS>entender nada, pero mucho lo de él, o sea,
+que tampoco.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/775-0
+00:42:46.819 --> 00:42:47.739
+<v MARCELINO IZQUIERDO MOLINA>Exactamente.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/778-0
+00:42:49.459 --> 00:42:50.179
+<v RA&#218;L ARROYO CA&#209;ADAS>Okay.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/777-0
+00:42:49.859 --> 00:42:49.899
+<v MARCELINO IZQUIERDO MOLINA>Y.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/779-0
+00:42:49.859 --> 00:42:51.859
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale, ya está.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/780-0
+00:42:52.339 --> 00:42:53.299
+<v RA&#218;L ARROYO CA&#209;ADAS>Lo aceptó.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/781-0
+00:42:52.819 --> 00:42:57.093
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Lo ahora me aparece a lo último,
+si lo único que ha cambiado ha sido que</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/781-1
+00:42:57.093 --> 00:43:01.015
+<v &#193;LVARO GARC&#205;A C&#193;MARA>he metido el rol solicitante,
+que es un enum y que el solicitante,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/781-2
+00:43:01.015 --> 00:43:04.819
+<v &#193;LVARO GARC&#205;A C&#193;MARA>que es una clase para que para que puedas
+coger tú lo que sabes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/784-0
+00:43:04.739 --> 00:43:07.872
+<v MARCELINO IZQUIERDO MOLINA>¿Una preguntilla,
+ahora tenemos que hacer cada uno en</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/782-0
+00:43:06.419 --> 00:43:06.899
+<v RA&#218;L ARROYO CA&#209;ADAS>Mhm.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/784-1
+00:43:07.872 --> 00:43:11.817
+<v MARCELINO IZQUIERDO MOLINA>nuestro caso de uso, vale,
+pero cuál es dónde estaba lo de cuál era</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/783-0
+00:43:10.179 --> 00:43:10.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Claro.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/784-2
+00:43:11.817 --> 00:43:12.339
+<v MARCELINO IZQUIERDO MOLINA>cada uno?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/785-0
+00:43:13.099 --> 00:43:13.739
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Benitos.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/786-0
+00:43:13.379 --> 00:43:14.539
+<v MARCELINO IZQUIERDO MOLINA>El que tiene que hacer cada uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/787-0
+00:43:13.619 --> 00:43:19.099
+<v RA&#218;L ARROYO CA&#209;ADAS>Están en el decisions, te lo digo a Marta,
+que lo he estado mirando yo antes.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/788-0
+00:43:19.139 --> 00:43:20.339
+<v MARCELINO IZQUIERDO MOLINA>Decisions.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/789-0
+00:43:21.219 --> 00:43:24.179
+<v RA&#218;L ARROYO CA&#209;ADAS>Nosotros tenemos que hacer el.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/790-0
+00:43:26.099 --> 00:43:28.419
+<v RA&#218;L ARROYO CA&#209;ADAS>El 9, el 6 y el 12.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/791-0
+00:43:29.619 --> 00:43:30.899
+<v RA&#218;L ARROYO CA&#209;ADAS>Así que hacemos uno cada uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/792-0
+00:43:33.059 --> 00:43:35.539
+<v MARCELINO IZQUIERDO MOLINA>Pues vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/793-0
+00:43:33.739 --> 00:43:36.265
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Venga,
+pues cuando quieras lo puedes aceptar,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/793-1
+00:43:36.265 --> 00:43:36.539
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Raúl.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/794-0
+00:43:37.539 --> 00:43:38.419
+<v RA&#218;L ARROYO CA&#209;ADAS>Ya lo acepto.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/795-0
+00:43:37.739 --> 00:43:38.699
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Hacéis pool.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/796-0
+00:43:38.459 --> 00:43:40.859
+<v ABRAHAM ESCALONA SECO DE HERRERA>Bueno, termina, termina ya la graduación.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/797-0
+00:43:41.779 --> 00:43:42.259
+<v RA&#218;L ARROYO CA&#209;ADAS>Sure.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/798-0
+00:43:42.019 --> 00:43:43.059
+<v MARCELINO IZQUIERDO MOLINA>Vale, voy.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/799-0
+00:43:45.699 --> 00:43:46.579
+<v MARCELINO IZQUIERDO MOLINA>¿Dónde era aquí?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/800-0
+00:43:45.739 --> 00:43:48.353
+<v &#193;LVARO GARC&#205;A C&#193;MARA>Vale, de hecho,
+ya me pone que está hasta merge,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/800-1
+00:43:48.353 --> 00:43:49.579
+<v &#193;LVARO GARC&#205;A C&#193;MARA>está mergeado, me pone.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/801-0
+00:43:48.659 --> 00:43:51.484
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, ya está, ya está hecho. Vale,
+chavales,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/801-1
+00:43:51.484 --> 00:43:56.619
+<v RA&#218;L ARROYO CA&#209;ADAS>Abraham y Aimarce tenemos que hacer el 9,
+el 6 y el 12. Hacemos cada uno a uno.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/802-0
+00:43:56.739 --> 00:43:58.099
+<v MARCELINO IZQUIERDO MOLINA>¿Detengo grabación, vale?</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/804-0
+00:43:57.099 --> 00:44:01.711
+<v ABRAHAM ESCALONA SECO DE HERRERA>Raúl, no, pero directamente,
+tú que tienes token, Raúl,</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/804-1
+00:44:01.711 --> 00:44:04.099
+<v ABRAHAM ESCALONA SECO DE HERRERA>nos metemos ahora la llamada.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/803-0
+00:44:02.659 --> 00:44:03.779
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, me vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/805-0
+00:44:04.739 --> 00:44:06.019
+<v MARCELINO IZQUIERDO MOLINA>Detengo grabación.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/806-0
+00:44:05.259 --> 00:44:09.635
+<v ABRAHAM ESCALONA SECO DE HERRERA>Pues haces tú todo y haces lo de pasar
+los usuarios y pasa los tiempos y ya está</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/806-1
+00:44:09.635 --> 00:44:10.499
+<v ABRAHAM ESCALONA SECO DE HERRERA>y que lo simule.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/807-0
+00:44:10.979 --> 00:44:11.459
+<v RA&#218;L ARROYO CA&#209;ADAS>Vale.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/808-0
+00:44:12.019 --> 00:44:13.499
+<v MARCELINO IZQUIERDO MOLINA>Le tengo grabación, señores.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/809-0
+00:44:14.939 --> 00:44:15.339
+<v ABRAHAM ESCALONA SECO DE HERRERA>Mhm.</v>
+
+0bc9f8f2-0896-4b87-b30d-5047b9e12fec/811-0
+00:44:15.619 --> 00:44:17.459
+<v RA&#218;L ARROYO CA&#209;ADAS>Sí, termina, termina la grabación.</v>
