@@ -19,6 +19,8 @@ import es.sescam.servidor.controller.CitaController;
 import es.sescam.servidor.controller.CitaControllerImpl;
 import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
+import es.sescam.servidor.controller.EstadoSolicitudesController;
+import es.sescam.servidor.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
 import es.sescam.servidor.controller.HistorialPruebasController;
@@ -51,6 +53,7 @@ import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.EstadoSeguimiento;
 import es.sescam.servidor.model.HorarioAtencion;
+import es.sescam.servidor.model.HuecoAgenda;
 import es.sescam.servidor.model.Incidencia;
 import es.sescam.servidor.model.InformacionSeguimiento;
 import es.sescam.servidor.model.InformeClinico;
@@ -66,6 +69,7 @@ import es.sescam.servidor.model.Protocolo;
 import es.sescam.servidor.model.RegistroRealizacion;
 import es.sescam.servidor.model.ReglaSeguimiento;
 import es.sescam.servidor.model.Seguimiento;
+import es.sescam.servidor.model.SolicitudEstado;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
@@ -94,6 +98,7 @@ import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
+import es.sescam.servidor.service.EstadoSolicitudesServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.HistorialPruebasServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
@@ -158,6 +163,7 @@ public final class ServidorMain {
     private final AuditoriaController auditoriaController;
     private final CitaController citaController;
     private final DoctorController doctorController;
+    private final EstadoSolicitudesController estadoSolicitudesController;
     private final GestionUsuariosController gestionUsuariosController;
     private final HistorialPruebasController historialPruebasController;
     private final InformacionSeguimientoController informacionSeguimientoController;
@@ -195,6 +201,9 @@ public final class ServidorMain {
         this.citaController = new CitaControllerImpl(citaService);
         this.doctorController = new DoctorControllerImpl(
                 new DoctorServiceImpl(doctorRepository));
+        this.estadoSolicitudesController = new EstadoSolicitudesControllerImpl(
+                new EstadoSolicitudesServiceImpl(solicitudRepository, doctorRepository,
+                        citaRepository, registroRepository, parametrosRepository, auditoria));
         this.gestionUsuariosController = new GestionUsuariosControllerImpl(
                 new GestionUsuariosServiceImpl(usuarioRepository, controlAcceso, auditoria),
                 controlAcceso);
@@ -236,7 +245,10 @@ public final class ServidorMain {
         usuarioRepository.save(administrador);
         sso.registrarSesion(TOKEN_ADMIN, administrador);
 
-        this.medico = registrarUsuario("u-medico", "medico.demo", "Médico Demo", Rol.MEDICO);
+        this.medico = new Usuario("u-medico", "medico.demo", "Médico Demo",
+                "00000002B", EnumSet.of(Rol.MEDICO));
+        usuarioRepository.save(medico);
+        sso.registrarSesion("token-u-medico", medico);
         this.administrativo = registrarUsuario("u-admision", "admision.demo", "Admisión Demo",
                 Rol.ADMINISTRATIVO);
         this.usuarioPaciente = new Usuario("u-paciente", "paciente.demo", "Paciente Demo",
@@ -260,6 +272,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
         ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
+        ejecutarEtapa("CU-08 Estado de solicitudes y agendas", this::demoEstadoSolicitudes);
         ejecutarEtapa("CU-10 Registrar realización de la prueba", this::demoRealizacion);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
@@ -452,6 +465,38 @@ public final class ServidorMain {
 
         Cita cancelada = citaController.cancelarCita(reprogramada.getId(), administrativo);
         System.out.println("  Cita cancelada: " + cancelada.getEstado());
+    }
+
+    private void demoEstadoSolicitudes() {
+        List<SolicitudEstado> solicitudes = estadoSolicitudesController
+                .listarMisSolicitudes(medico);
+        System.out.println("  Solicitudes del médico: " + solicitudes.size());
+        solicitudes.stream()
+                .filter(solicitud -> solicitud.getEstado() == EstadoSolicitud.PENDIENTE)
+                .findFirst()
+                .ifPresent(solicitud -> {
+                    SolicitudEstado actualizada = estadoSolicitudesController.actualizarEstado(
+                            administrativo, solicitud.getSolicitudId(), EstadoSolicitud.CITADA);
+                    System.out.println("  Estado actualizado: solicitud "
+                            + solicitud.getSolicitudId() + " -> " + actualizada.getEstado());
+                });
+        List<SolicitudEstado> actualizadas = estadoSolicitudesController
+                .listarMisSolicitudes(medico);
+        if (!actualizadas.isEmpty()) {
+            System.out.println("  Primera solicitud: "
+                    + actualizadas.get(0).getSolicitudId() + " ["
+                    + actualizadas.get(0).getEstado() + "]");
+        }
+        LocalDate lunes = LocalDate.of(2026, 11, 30);
+        List<HuecoAgenda> agenda = estadoSolicitudesController
+                .listarDisponibilidadAgenda(medico, lunes, lunes);
+        if (agenda.isEmpty()) {
+            System.out.println("  Sin agenda configurada para el periodo.");
+        } else {
+            HuecoAgenda hueco = agenda.get(0);
+            System.out.println("  Agenda " + hueco.getFecha() + ": " + hueco.getSlotsLibres()
+                    + " huecos libres de " + hueco.getSlotsTotales());
+        }
     }
 
     private void demoRealizacion() {
