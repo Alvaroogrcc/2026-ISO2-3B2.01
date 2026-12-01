@@ -39,6 +39,8 @@ import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.controller.DoctorController;
 import es.sescam.cliente.controller.DoctorControllerImpl;
+import es.sescam.cliente.controller.EstadoSolicitudesController;
+import es.sescam.cliente.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.cliente.controller.HistorialPruebasController;
 import es.sescam.cliente.controller.HistorialPruebasControllerImpl;
 import es.sescam.cliente.controller.InformacionSeguimientoController;
@@ -64,7 +66,10 @@ import es.sescam.cliente.model.CitaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
+import es.sescam.cliente.model.EstadoSolicitud;
 import es.sescam.cliente.model.HorarioAtencionDTO;
+import es.sescam.cliente.model.HuecoAgendaDTO;
+import es.sescam.cliente.model.SolicitudEstadoDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.IncidenciaDTO;
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
@@ -85,6 +90,7 @@ import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.AuditoriaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
+import es.sescam.cliente.service.EstadoSolicitudesApiClientRest;
 import es.sescam.cliente.service.HistorialPruebasApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.InformacionSeguimientoApiClientRest;
@@ -100,6 +106,7 @@ import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.AuditoriaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
+import es.sescam.cliente.view.EstadoSolicitudesView;
 import es.sescam.cliente.view.HistorialPruebasView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.InformacionSeguimientoView;
@@ -212,6 +219,7 @@ public final class ClienteMain {
         pestañas.addTab("Historial de pruebas", crearPanelHistorialPruebas());
         pestañas.addTab("Médicos", crearPanelDoctores());
         pestañas.addTab("Citas", crearPanelCitas());
+        pestañas.addTab("Estado de solicitudes", crearPanelEstadoSolicitudes());
         pestañas.addTab("Realización de pruebas", crearPanelRealizacion());
         pestañas.addTab("Seguimientos", crearPanelSeguimientos());
         pestañas.addTab("Mi seguimiento", crearPanelInformacionSeguimiento());
@@ -321,6 +329,24 @@ public final class ClienteMain {
                         (s, p) -> controlador.consultarDetalle(s, p.numero(0))),
                 new Accion("Listar por paciente",
                         (s, p) -> controlador.consultarPorPaciente(s, p.numero(1))));
+    }
+
+    private JPanel crearPanelEstadoSolicitudes() {
+        VistaTexto vista = new VistaTexto();
+        EstadoSolicitudesController controlador = new EstadoSolicitudesControllerImpl(
+                new EstadoSolicitudesApiClientRest(baseUrl), vista);
+
+        return crearPanel("Estado de solicitudes y agendas (CU-08)",
+                new String[] {"ID solicitud", "Desde (yyyy-MM-dd)", "Hasta (yyyy-MM-dd)",
+                    "Nuevo estado"}, vista,
+                new Accion("Mis solicitudes", (s, p) -> controlador.consultarMisSolicitudes(s)),
+                new Accion("Detalle",
+                        (s, p) -> controlador.consultarDetalle(s, p.numero(0))),
+                new Accion("Disponibilidad",
+                        (s, p) -> controlador.consultarDisponibilidad(s, p.fecha(1), p.fecha(2))),
+                new Accion("Cambiar estado",
+                        (s, p) -> controlador.actualizarEstado(s, p.numero(0),
+                                EstadoSolicitud.valueOf(p.texto(3).toUpperCase()))));
     }
 
     private JPanel crearPanelRealizacion() {
@@ -675,8 +701,8 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            HistorialPruebasView, InformeClinicoView, InformacionSeguimientoView,
-            SolicitudPruebaView, ListaEsperaView,
+            EstadoSolicitudesView, HistorialPruebasView, InformeClinicoView,
+            InformacionSeguimientoView, SolicitudPruebaView, ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
             RegistroRealizacionView {
 
@@ -704,6 +730,21 @@ public final class ClienteMain {
         @Override
         public void mostrarDetalle(EntradaHistorialPruebaDTO entrada) {
             escribir(entrada);
+        }
+
+        @Override
+        public void mostrarSolicitudes(List<SolicitudEstadoDTO> solicitudes) {
+            mostrarLista(solicitudes);
+        }
+
+        @Override
+        public void mostrarDetalle(SolicitudEstadoDTO solicitud) {
+            escribir(solicitud);
+        }
+
+        @Override
+        public void mostrarDisponibilidad(List<HuecoAgendaDTO> disponibilidad) {
+            mostrarLista(disponibilidad);
         }
 
         @Override
@@ -881,6 +922,17 @@ public final class ClienteMain {
         }
 
         private String formatear(Object valor) {
+            if (valor instanceof SolicitudEstadoDTO solicitud) {
+                return "Solicitud #" + solicitud.getSolicitudId() + ": "
+                        + solicitud.getTipoPruebaNombre() + " [" + solicitud.getEstado()
+                        + "] paciente=" + solicitud.getPacienteNombre()
+                        + " cita=" + solicitud.getCitaId();
+            }
+            if (valor instanceof HuecoAgendaDTO hueco) {
+                return "Agenda " + hueco.getFecha() + ": " + hueco.getSlotsLibres()
+                        + " libres de " + hueco.getSlotsTotales()
+                        + " (" + hueco.getHoraInicio() + "-" + hueco.getHoraFin() + ")";
+            }
             if (valor instanceof EntradaHistorialPruebaDTO entrada) {
                 return "Historial #" + entrada.getSolicitudId() + ": "
                         + entrada.getTipoPruebaNombre() + " (" + entrada.getModalidad() + ") ["
