@@ -29,6 +29,8 @@ import es.sescam.servidor.controller.InformacionSeguimientoController;
 import es.sescam.servidor.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
+import es.sescam.servidor.controller.InformeOperativoController;
+import es.sescam.servidor.controller.InformeOperativoControllerImpl;
 import es.sescam.servidor.controller.ListaEsperaController;
 import es.sescam.servidor.controller.ListaEsperaControllerImpl;
 import es.sescam.servidor.controller.NotificacionController;
@@ -57,6 +59,7 @@ import es.sescam.servidor.model.HuecoAgenda;
 import es.sescam.servidor.model.Incidencia;
 import es.sescam.servidor.model.InformacionSeguimiento;
 import es.sescam.servidor.model.InformeClinico;
+import es.sescam.servidor.model.InformeOperativo;
 import es.sescam.servidor.model.ListaEspera;
 import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Notificacion;
@@ -103,6 +106,7 @@ import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.HistorialPruebasServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
+import es.sescam.servidor.service.InformeOperativoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
 import es.sescam.servidor.service.NotificacionServiceImpl;
 import es.sescam.servidor.service.PacienteServiceImpl;
@@ -168,6 +172,7 @@ public final class ServidorMain {
     private final HistorialPruebasController historialPruebasController;
     private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
+    private final InformeOperativoController informeOperativoController;
     private final ListaEsperaController listaEsperaController;
     private final NotificacionController notificacionController;
     private final PacienteController pacienteController;
@@ -214,6 +219,9 @@ public final class ServidorMain {
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
                         new ServicioImagenesStub(), servicioHCE,
                         new ServicioAutorizacionClinicaStub(solicitudRepository), auditoria));
+        this.informeOperativoController = new InformeOperativoControllerImpl(
+                new InformeOperativoServiceImpl(doctorRepository, citaRepository,
+                        parametrosRepository, listaEsperaRepository, auditoria));
         this.listaEsperaController = new ListaEsperaControllerImpl(
                 new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
                         citaRepository, citaService, parametrosRepository, auditoria));
@@ -275,6 +283,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-08 Estado de solicitudes y agendas", this::demoEstadoSolicitudes);
         ejecutarEtapa("CU-10 Registrar realización de la prueba", this::demoRealizacion);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
+        ejecutarEtapa("CU-16 Informes operativos", this::demoInformesOperativos);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
@@ -497,6 +506,23 @@ public final class ServidorMain {
             System.out.println("  Agenda " + hueco.getFecha() + ": " + hueco.getSlotsLibres()
                     + " huecos libres de " + hueco.getSlotsTotales());
         }
+    }
+
+    private void demoInformesOperativos() {
+        LocalDate hoy = LocalDate.now();
+        LocalDate desde = hoy.minusDays(7);
+        LocalDate hasta = hoy.plusDays(7);
+        InformeOperativo ocupacion = informeOperativoController.generarOcupacion(
+                administrativo, desde, hasta);
+        System.out.println("  Ocupación: " + ocupacion.getFilas().size() + " filas");
+        InformeOperativo espera = informeOperativoController.generarTiemposEspera(
+                administrativo, desde, hasta);
+        System.out.println("  Tiempos de espera: " + espera.getFilas().size() + " filas");
+        InformeOperativo cancelaciones = informeOperativoController.generarCancelaciones(
+                administrativo, desde, hasta);
+        System.out.println("  Cancelaciones: " + cancelaciones.getFilas().size() + " filas");
+        String csv = informeOperativoController.exportar(administrativo, ocupacion);
+        System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
     }
 
     private void demoRealizacion() {

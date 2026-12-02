@@ -47,6 +47,8 @@ import es.sescam.cliente.controller.InformacionSeguimientoController;
 import es.sescam.cliente.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.cliente.controller.InformeClinicoController;
 import es.sescam.cliente.controller.InformeClinicoControllerImpl;
+import es.sescam.cliente.controller.InformeOperativoController;
+import es.sescam.cliente.controller.InformeOperativoControllerImpl;
 import es.sescam.cliente.controller.ListaEsperaController;
 import es.sescam.cliente.controller.ListaEsperaControllerImpl;
 import es.sescam.cliente.controller.NotificacionController;
@@ -74,6 +76,7 @@ import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.IncidenciaDTO;
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
+import es.sescam.cliente.model.InformeOperativoDTO;
 import es.sescam.cliente.model.ListaEsperaDTO;
 import es.sescam.cliente.model.NotificacionDTO;
 import es.sescam.cliente.model.PacienteDTO;
@@ -93,6 +96,7 @@ import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.EstadoSolicitudesApiClientRest;
 import es.sescam.cliente.service.HistorialPruebasApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
+import es.sescam.cliente.service.InformeOperativoApiClientRest;
 import es.sescam.cliente.service.InformacionSeguimientoApiClientRest;
 import es.sescam.cliente.service.ListaEsperaApiClientRest;
 import es.sescam.cliente.service.NotificacionApiClientRest;
@@ -109,6 +113,7 @@ import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.EstadoSolicitudesView;
 import es.sescam.cliente.view.HistorialPruebasView;
 import es.sescam.cliente.view.InformeClinicoView;
+import es.sescam.cliente.view.InformeOperativoView;
 import es.sescam.cliente.view.InformacionSeguimientoView;
 import es.sescam.cliente.view.ListaEsperaView;
 import es.sescam.cliente.view.NotificacionView;
@@ -226,6 +231,7 @@ public final class ClienteMain {
         pestañas.addTab("Listas de espera", crearPanelListasEspera());
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
+        pestañas.addTab("Informes operativos", crearPanelInformesOperativos());
         pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
         pestañas.addTab("Auditoría", crearPanelAuditoria());
@@ -418,6 +424,21 @@ public final class ClienteMain {
                 new Accion("Firmar", (s, p) -> controlador.firmar(s, p.numero(0))),
                 new Accion("Cargar imágenes",
                         (s, p) -> controlador.cargarImagenes(s, p.numero(2))));
+    }
+
+    private JPanel crearPanelInformesOperativos() {
+        VistaTexto vista = new VistaTexto();
+        InformeOperativoController controlador = new InformeOperativoControllerImpl(
+                new InformeOperativoApiClientRest(baseUrl), vista);
+
+        return crearPanel("Informes operativos (CU-16)",
+                new String[] {"Desde (yyyy-MM-dd)", "Hasta (yyyy-MM-dd)"}, vista,
+                new Accion("Ocupación",
+                        (s, p) -> controlador.generarOcupacion(s, p.fecha(0), p.fecha(1))),
+                new Accion("Tiempos de espera",
+                        (s, p) -> controlador.generarTiemposEspera(s, p.fecha(0), p.fecha(1))),
+                new Accion("Cancelaciones",
+                        (s, p) -> controlador.generarCancelaciones(s, p.fecha(0), p.fecha(1))));
     }
 
     private JPanel crearPanelNotificaciones() {
@@ -702,7 +723,8 @@ public final class ClienteMain {
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
             EstadoSolicitudesView, HistorialPruebasView, InformeClinicoView,
-            InformacionSeguimientoView, SolicitudPruebaView, ListaEsperaView,
+            InformeOperativoView, InformacionSeguimientoView, SolicitudPruebaView,
+            ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
             RegistroRealizacionView {
 
@@ -730,6 +752,16 @@ public final class ClienteMain {
         @Override
         public void mostrarDetalle(EntradaHistorialPruebaDTO entrada) {
             escribir(entrada);
+        }
+
+        @Override
+        public void mostrarInforme(InformeOperativoDTO informe) {
+            escribir(informe);
+        }
+
+        @Override
+        public void mostrarCsv(String csv) {
+            escribir(csv);
         }
 
         @Override
@@ -922,6 +954,10 @@ public final class ClienteMain {
         }
 
         private String formatear(Object valor) {
+            if (valor instanceof InformeOperativoDTO informe) {
+                return "Informe " + informe.getTipo() + " (" + informe.getDesde() + " - "
+                        + informe.getHasta() + "): " + informe.getFilas().size() + " filas";
+            }
             if (valor instanceof SolicitudEstadoDTO solicitud) {
                 return "Solicitud #" + solicitud.getSolicitudId() + ": "
                         + solicitud.getTipoPruebaNombre() + " [" + solicitud.getEstado()

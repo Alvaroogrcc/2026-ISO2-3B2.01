@@ -14,6 +14,8 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 - CU-08 (issue #27): consulta del estado de solicitudes y de la disponibilidad
   de agendas del médico, con actualización del estado por admisión y auditoría
   de cada consulta.
+- CU-16 (issue #35): informes operativos de ocupación de agendas, tiempos de
+  espera y cancelaciones, con exportación a CSV y auditoría de cada generación.
 
 ## [0.2.0] - 30/11/2026
 
