@@ -39,6 +39,8 @@ import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.controller.DoctorController;
 import es.sescam.cliente.controller.DoctorControllerImpl;
+import es.sescam.cliente.controller.EstadisticaGlobalController;
+import es.sescam.cliente.controller.EstadisticaGlobalControllerImpl;
 import es.sescam.cliente.controller.EstadoSolicitudesController;
 import es.sescam.cliente.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.cliente.controller.HistorialPruebasController;
@@ -68,7 +70,10 @@ import es.sescam.cliente.model.CitaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
+import es.sescam.cliente.model.EstadisticasGlobalesDTO;
 import es.sescam.cliente.model.EstadoSolicitud;
+import es.sescam.cliente.model.FilaEstadisticaDTO;
+import es.sescam.cliente.model.RolEstadistica;
 import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.HuecoAgendaDTO;
 import es.sescam.cliente.model.SolicitudEstadoDTO;
@@ -93,6 +98,7 @@ import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.AuditoriaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
+import es.sescam.cliente.service.EstadisticaGlobalApiClientRest;
 import es.sescam.cliente.service.EstadoSolicitudesApiClientRest;
 import es.sescam.cliente.service.HistorialPruebasApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
@@ -110,6 +116,7 @@ import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.AuditoriaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
+import es.sescam.cliente.view.EstadisticaGlobalView;
 import es.sescam.cliente.view.EstadoSolicitudesView;
 import es.sescam.cliente.view.HistorialPruebasView;
 import es.sescam.cliente.view.InformeClinicoView;
@@ -232,6 +239,7 @@ public final class ClienteMain {
         pestañas.addTab("Solicitudes de prueba", crearPanelSolicitudes());
         pestañas.addTab("Informes clínicos", crearPanelInformes());
         pestañas.addTab("Informes operativos", crearPanelInformesOperativos());
+        pestañas.addTab("Estadísticas globales", crearPanelEstadisticasGlobales());
         pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
         pestañas.addTab("Auditoría", crearPanelAuditoria());
@@ -439,6 +447,27 @@ public final class ClienteMain {
                         (s, p) -> controlador.generarTiemposEspera(s, p.fecha(0), p.fecha(1))),
                 new Accion("Cancelaciones",
                         (s, p) -> controlador.generarCancelaciones(s, p.fecha(0), p.fecha(1))));
+    }
+
+    private JPanel crearPanelEstadisticasGlobales() {
+        VistaTexto vista = new VistaTexto();
+        EstadisticaGlobalController controlador = new EstadisticaGlobalControllerImpl(
+                new EstadisticaGlobalApiClientRest(baseUrl), vista);
+
+        return crearPanel("Estadísticas globales (CU-21)",
+                new String[] {"Desde (yyyy-MM-dd)", "Hasta (yyyy-MM-dd)", "Módulo", "Rol",
+                    "ID tipo prueba"}, vista,
+                new Accion("Consultar", (s, p) -> {
+                    String modulo = p.texto(2);
+                    String rol = p.texto(3);
+                    String tipo = p.texto(4);
+                    controlador.consultarEstadisticas(s, p.fecha(0), p.fecha(1),
+                            modulo == null || modulo.isBlank() ? null : modulo,
+                            rol == null || rol.isBlank() ? null
+                                    : RolEstadistica.valueOf(rol.trim().toUpperCase()),
+                            tipo == null || tipo.isBlank() ? null
+                                    : Long.valueOf(tipo.trim()));
+                }));
     }
 
     private JPanel crearPanelNotificaciones() {
@@ -722,9 +751,9 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            EstadoSolicitudesView, HistorialPruebasView, InformeClinicoView,
-            InformeOperativoView, InformacionSeguimientoView, SolicitudPruebaView,
-            ListaEsperaView,
+            EstadisticaGlobalView, EstadoSolicitudesView, HistorialPruebasView,
+            InformeClinicoView, InformeOperativoView, InformacionSeguimientoView,
+            SolicitudPruebaView, ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
             RegistroRealizacionView {
 
@@ -762,6 +791,11 @@ public final class ClienteMain {
         @Override
         public void mostrarCsv(String csv) {
             escribir(csv);
+        }
+
+        @Override
+        public void mostrarEstadisticas(EstadisticasGlobalesDTO estadisticas) {
+            mostrarLista(estadisticas == null ? null : estadisticas.getFilas());
         }
 
         @Override
@@ -954,6 +988,11 @@ public final class ClienteMain {
         }
 
         private String formatear(Object valor) {
+            if (valor instanceof FilaEstadisticaDTO fila) {
+                return "Estadística " + fila.getModulo() + " / " + fila.getRol() + " / "
+                        + fila.getTipoPrueba() + " / " + fila.getEstado() + ": "
+                        + fila.getCantidad();
+            }
             if (valor instanceof InformeOperativoDTO informe) {
                 return "Informe " + informe.getTipo() + " (" + informe.getDesde() + " - "
                         + informe.getHasta() + "): " + informe.getFilas().size() + " filas";

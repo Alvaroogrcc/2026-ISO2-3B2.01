@@ -19,6 +19,8 @@ import es.sescam.servidor.controller.CitaController;
 import es.sescam.servidor.controller.CitaControllerImpl;
 import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
+import es.sescam.servidor.controller.EstadisticaGlobalController;
+import es.sescam.servidor.controller.EstadisticaGlobalControllerImpl;
 import es.sescam.servidor.controller.EstadoSolicitudesController;
 import es.sescam.servidor.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
@@ -50,6 +52,7 @@ import es.sescam.servidor.imagenes.ServicioImagenesStub;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EntradaHistorialPrueba;
+import es.sescam.servidor.model.EstadisticasGlobales;
 import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
@@ -101,6 +104,7 @@ import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
+import es.sescam.servidor.service.EstadisticaGlobalServiceImpl;
 import es.sescam.servidor.service.EstadoSolicitudesServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.HistorialPruebasServiceImpl;
@@ -167,6 +171,7 @@ public final class ServidorMain {
     private final AuditoriaController auditoriaController;
     private final CitaController citaController;
     private final DoctorController doctorController;
+    private final EstadisticaGlobalController estadisticaGlobalController;
     private final EstadoSolicitudesController estadoSolicitudesController;
     private final GestionUsuariosController gestionUsuariosController;
     private final HistorialPruebasController historialPruebasController;
@@ -222,6 +227,11 @@ public final class ServidorMain {
         this.informeOperativoController = new InformeOperativoControllerImpl(
                 new InformeOperativoServiceImpl(doctorRepository, citaRepository,
                         parametrosRepository, listaEsperaRepository, auditoria));
+        this.estadisticaGlobalController = new EstadisticaGlobalControllerImpl(
+                new EstadisticaGlobalServiceImpl(pacienteRepository, doctorRepository,
+                        usuarioRepository, solicitudRepository, citaRepository, informeRepository,
+                        notificacionRepository, listaEsperaRepository, seguimientoRepository,
+                        catalogo, auditoria));
         this.listaEsperaController = new ListaEsperaControllerImpl(
                 new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
                         citaRepository, citaService, parametrosRepository, auditoria));
@@ -284,6 +294,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-10 Registrar realización de la prueba", this::demoRealizacion);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
         ejecutarEtapa("CU-16 Informes operativos", this::demoInformesOperativos);
+        ejecutarEtapa("CU-21 Estadísticas globales y reportes", this::demoEstadisticasGlobales);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
@@ -522,6 +533,18 @@ public final class ServidorMain {
                 administrativo, desde, hasta);
         System.out.println("  Cancelaciones: " + cancelaciones.getFilas().size() + " filas");
         String csv = informeOperativoController.exportar(administrativo, ocupacion);
+        System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
+    }
+
+    private void demoEstadisticasGlobales() {
+        LocalDate hoy = LocalDate.now();
+        EstadisticasGlobales globales = estadisticaGlobalController.obtenerEstadisticas(
+                administrador, hoy.minusDays(7), hoy.plusDays(7), null, null, null);
+        System.out.println("  Filas del reporte: " + globales.getFilas().size());
+        EstadisticasGlobales citas = estadisticaGlobalController.obtenerEstadisticas(
+                administrador, hoy.minusDays(7), hoy.plusDays(7), "CITAS", null, null);
+        System.out.println("  Filas de citas: " + citas.getFilas().size());
+        String csv = estadisticaGlobalController.exportar(administrador, globales);
         System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
     }
 

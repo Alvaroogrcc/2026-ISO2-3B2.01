@@ -16,6 +16,9 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   de cada consulta.
 - CU-16 (issue #35): informes operativos de ocupación de agendas, tiempos de
   espera y cancelaciones, con exportación a CSV y auditoría de cada generación.
+- CU-21 (issue #40): estadísticas globales y reporte consolidado por módulo, rol,
+  tipo de prueba y estado, con filtros, exportación CSV y acceso exclusivo del
+  administrador.
 
 ## [0.2.0] - 30/11/2026
 
