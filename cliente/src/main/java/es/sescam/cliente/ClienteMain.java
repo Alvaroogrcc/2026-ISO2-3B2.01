@@ -39,6 +39,8 @@ import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.controller.DoctorController;
 import es.sescam.cliente.controller.DoctorControllerImpl;
+import es.sescam.cliente.controller.HistorialPruebasController;
+import es.sescam.cliente.controller.HistorialPruebasControllerImpl;
 import es.sescam.cliente.controller.InformacionSeguimientoController;
 import es.sescam.cliente.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.cliente.controller.InformeClinicoController;
@@ -61,6 +63,7 @@ import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.CitaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
+import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
 import es.sescam.cliente.model.HorarioAtencionDTO;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.IncidenciaDTO;
@@ -82,6 +85,7 @@ import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.AuditoriaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
+import es.sescam.cliente.service.HistorialPruebasApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.InformacionSeguimientoApiClientRest;
 import es.sescam.cliente.service.ListaEsperaApiClientRest;
@@ -96,6 +100,7 @@ import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.AuditoriaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
+import es.sescam.cliente.view.HistorialPruebasView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.InformacionSeguimientoView;
 import es.sescam.cliente.view.ListaEsperaView;
@@ -204,6 +209,7 @@ public final class ClienteMain {
 
     private void crearPestañas() {
         pestañas.addTab("Pacientes", crearPanelPacientes());
+        pestañas.addTab("Historial de pruebas", crearPanelHistorialPruebas());
         pestañas.addTab("Médicos", crearPanelDoctores());
         pestañas.addTab("Citas", crearPanelCitas());
         pestañas.addTab("Realización de pruebas", crearPanelRealizacion());
@@ -233,6 +239,18 @@ public final class ClienteMain {
                         (s, p) -> controlador.crearPaciente(s, pacienteEjemplo())),
                 new Accion("Dar de baja",
                         (s, p) -> controlador.darDeBajaPaciente(s, p.numero(0))));
+    }
+
+    private JPanel crearPanelHistorialPruebas() {
+        VistaTexto vista = new VistaTexto();
+        HistorialPruebasController controlador = new HistorialPruebasControllerImpl(
+                new HistorialPruebasApiClientRest(baseUrl), vista);
+
+        return crearPanel("Historial de pruebas (CU-03)",
+                new String[] {"ID solicitud"}, vista,
+                new Accion("Mis pruebas", (s, p) -> controlador.consultarMisPruebas(s)),
+                new Accion("Detalle",
+                        (s, p) -> controlador.consultarDetalle(s, p.numero(0))));
     }
 
     private JPanel crearPanelDoctores() {
@@ -657,7 +675,8 @@ public final class ClienteMain {
      * </p>
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
-            InformeClinicoView, InformacionSeguimientoView, SolicitudPruebaView, ListaEsperaView,
+            HistorialPruebasView, InformeClinicoView, InformacionSeguimientoView,
+            SolicitudPruebaView, ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
             RegistroRealizacionView {
 
@@ -675,6 +694,16 @@ public final class ClienteMain {
         @Override
         public void mostrarPacientes(List<PacienteDTO> pacientes) {
             mostrarLista(pacientes);
+        }
+
+        @Override
+        public void mostrarHistorial(List<EntradaHistorialPruebaDTO> historial) {
+            mostrarLista(historial);
+        }
+
+        @Override
+        public void mostrarDetalle(EntradaHistorialPruebaDTO entrada) {
+            escribir(entrada);
         }
 
         @Override
@@ -852,6 +881,12 @@ public final class ClienteMain {
         }
 
         private String formatear(Object valor) {
+            if (valor instanceof EntradaHistorialPruebaDTO entrada) {
+                return "Historial #" + entrada.getSolicitudId() + ": "
+                        + entrada.getTipoPruebaNombre() + " (" + entrada.getModalidad() + ") ["
+                        + entrada.getEstado() + "] fecha=" + entrada.getFechaRealizacion()
+                        + " informe=" + (entrada.getInformeId() == null ? "No" : "Sí");
+            }
             if (valor instanceof PacienteDTO paciente) {
                 return "Paciente #" + paciente.getId() + ": " + paciente.getNombre() + " "
                         + paciente.getApellidos() + " (" + paciente.getDni() + ")";

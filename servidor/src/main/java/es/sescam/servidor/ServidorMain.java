@@ -21,6 +21,8 @@ import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
+import es.sescam.servidor.controller.HistorialPruebasController;
+import es.sescam.servidor.controller.HistorialPruebasControllerImpl;
 import es.sescam.servidor.controller.InformacionSeguimientoController;
 import es.sescam.servidor.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.servidor.controller.InformeClinicoController;
@@ -43,6 +45,8 @@ import es.sescam.servidor.hce.ServicioHCEStub;
 import es.sescam.servidor.imagenes.ServicioImagenesStub;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
+import es.sescam.servidor.model.EntradaHistorialPrueba;
+import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.EstadoSeguimiento;
@@ -91,6 +95,7 @@ import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
+import es.sescam.servidor.service.HistorialPruebasServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
@@ -154,6 +159,7 @@ public final class ServidorMain {
     private final CitaController citaController;
     private final DoctorController doctorController;
     private final GestionUsuariosController gestionUsuariosController;
+    private final HistorialPruebasController historialPruebasController;
     private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
     private final ListaEsperaController listaEsperaController;
@@ -192,6 +198,9 @@ public final class ServidorMain {
         this.gestionUsuariosController = new GestionUsuariosControllerImpl(
                 new GestionUsuariosServiceImpl(usuarioRepository, controlAcceso, auditoria),
                 controlAcceso);
+        this.historialPruebasController = new HistorialPruebasControllerImpl(
+                new HistorialPruebasServiceImpl(solicitudRepository, registroRepository,
+                        informeRepository, pacienteRepository, auditoria));
         this.informeController = new InformeClinicoControllerImpl(
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
                         new ServicioImagenesStub(), servicioHCE,
@@ -256,6 +265,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
+        ejecutarEtapa("CU-03 Historial de pruebas diagnósticas", this::demoHistorialPruebas);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
 
@@ -524,6 +534,38 @@ public final class ServidorMain {
                 + informeController.listarImagenes(medico, solicitud.getId()).size());
         System.out.println("  Informes enviados a HCE (stub): "
                 + servicioHCE.getInformesEnviados().size());
+    }
+
+    private void demoHistorialPruebas() {
+        Paciente paciente = Objects.requireNonNull(
+                pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
+                "paciente de demostración");
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream()
+                .filter(actual -> !informeRepository.findBySolicitudId(actual.getId()).isEmpty())
+                .findFirst()
+                .orElseGet(() -> solicitudRepository.findAll().stream().findFirst().orElse(null));
+        if (solicitud == null) {
+            System.out.println("  No hay solicitudes de demostración para el historial.");
+            return;
+        }
+        solicitud.setEstado(EstadoSolicitud.INFORMADA);
+        solicitudRepository.save(solicitud);
+        if (registroRepository.findBySolicitudId(solicitud.getId()).isEmpty()) {
+            registroRepository.save(new RegistroRealizacion(null, null, solicitud.getId(),
+                    paciente.getId(), "REALIZADA", Instant.now(), null));
+        }
+        List<EntradaHistorialPrueba> historial =
+                historialPruebasController.listarMisPruebas(usuarioPaciente);
+        System.out.println("  Pruebas en el historial: " + historial.size());
+        if (!historial.isEmpty()) {
+            EntradaHistorialPrueba primera = historial.get(0);
+            System.out.println("  Primera prueba: " + primera.getTipoPruebaNombre()
+                    + " (" + primera.getEstado() + ")");
+            EntradaHistorialPrueba detalle = historialPruebasController.obtenerDetalle(
+                    usuarioPaciente, primera.getSolicitudId());
+            System.out.println("  Informe disponible: "
+                    + (detalle.getInformeContenido() != null));
+        }
     }
 
     private void demoNotificaciones() {

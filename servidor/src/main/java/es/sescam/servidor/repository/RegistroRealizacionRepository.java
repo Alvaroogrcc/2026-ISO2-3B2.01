@@ -30,6 +30,14 @@ public interface RegistroRealizacionRepository {
     Optional<RegistroRealizacion> findByCitaId(Long citaId);
 
     /**
+     * Busca el registro asociado a una solicitud de prueba.
+     *
+     * @param solicitudId identificador de la solicitud
+     * @return registro encontrado o {@link Optional#empty()} si no existe
+     */
+    Optional<RegistroRealizacion> findBySolicitudId(Long solicitudId);
+
+    /**
      * Guarda un registro. Si no tiene identificador, se le asigna uno nuevo.
      *
      * @param registro registro a guardar
