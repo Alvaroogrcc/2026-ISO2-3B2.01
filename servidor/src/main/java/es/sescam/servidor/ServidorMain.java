@@ -28,6 +28,8 @@ import es.sescam.servidor.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
 import es.sescam.servidor.controller.HistorialPruebasController;
+import es.sescam.servidor.controller.IncidenciaEncuestaController;
+import es.sescam.servidor.controller.IncidenciaEncuestaControllerImpl;
 import es.sescam.servidor.controller.HistorialPruebasControllerImpl;
 import es.sescam.servidor.controller.InformacionSeguimientoController;
 import es.sescam.servidor.controller.InformacionSeguimientoControllerImpl;
@@ -55,12 +57,14 @@ import es.sescam.servidor.model.AgendaMedica;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.ExcepcionAgenda;
+import es.sescam.servidor.model.EncuestaSatisfaccion;
 import es.sescam.servidor.model.EntradaHistorialPrueba;
 import es.sescam.servidor.model.EstadisticasGlobales;
 import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.EstadoSeguimiento;
+import es.sescam.servidor.model.IncidenciaPaciente;
 import es.sescam.servidor.model.HorarioAtencion;
 import es.sescam.servidor.model.HuecoAgenda;
 import es.sescam.servidor.model.Incidencia;
@@ -87,6 +91,8 @@ import es.sescam.servidor.repository.AgendaMedicaRepositoryMemoria;
 import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
+import es.sescam.servidor.repository.EncuestaSatisfaccionRepositoryMemoria;
+import es.sescam.servidor.repository.IncidenciaPacienteRepositoryMemoria;
 import es.sescam.servidor.repository.IncidenciaRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
 import es.sescam.servidor.repository.ListaEsperaRepositoryMemoria;
@@ -113,6 +119,7 @@ import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.EstadisticaGlobalServiceImpl;
 import es.sescam.servidor.service.EstadoSolicitudesServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
+import es.sescam.servidor.service.IncidenciaEncuestaServiceImpl;
 import es.sescam.servidor.service.HistorialPruebasServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
@@ -158,6 +165,10 @@ public final class ServidorMain {
     private final DoctorRepositoryMemoria doctorRepository = new DoctorRepositoryMemoria();
     private final InformeClinicoRepositoryMemoria informeRepository = new InformeClinicoRepositoryMemoria();
     private final IncidenciaRepositoryMemoria incidenciaRepository = new IncidenciaRepositoryMemoria();
+    private final IncidenciaPacienteRepositoryMemoria incidenciaPacienteRepository =
+            new IncidenciaPacienteRepositoryMemoria();
+    private final EncuestaSatisfaccionRepositoryMemoria encuestaRepository =
+            new EncuestaSatisfaccionRepositoryMemoria();
     private final ListaEsperaRepositoryMemoria listaEsperaRepository = new ListaEsperaRepositoryMemoria();
     private final NotificacionRepositoryMemoria notificacionRepository = new NotificacionRepositoryMemoria();
     private final PacienteRepositoryMemoria pacienteRepository = new PacienteRepositoryMemoria();
@@ -184,6 +195,7 @@ public final class ServidorMain {
     private final EstadoSolicitudesController estadoSolicitudesController;
     private final GestionUsuariosController gestionUsuariosController;
     private final HistorialPruebasController historialPruebasController;
+    private final IncidenciaEncuestaController incidenciaEncuestaController;
     private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
     private final InformeOperativoController informeOperativoController;
@@ -229,6 +241,9 @@ public final class ServidorMain {
         this.historialPruebasController = new HistorialPruebasControllerImpl(
                 new HistorialPruebasServiceImpl(solicitudRepository, registroRepository,
                         informeRepository, pacienteRepository, auditoria));
+        this.incidenciaEncuestaController = new IncidenciaEncuestaControllerImpl(
+                new IncidenciaEncuestaServiceImpl(incidenciaPacienteRepository, encuestaRepository,
+                        pacienteRepository, solicitudRepository, auditoria));
         this.informeController = new InformeClinicoControllerImpl(
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
                         new ServicioImagenesStub(), servicioHCE,
@@ -706,6 +721,33 @@ public final class ServidorMain {
                     usuarioPaciente, primera.getSolicitudId());
             System.out.println("  Informe disponible: "
                     + (detalle.getInformeContenido() != null));
+        }
+    }
+
+    private void demoIncidenciasEncuestas() {
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        IncidenciaPaciente incidencia = new IncidenciaPaciente();
+        incidencia.setSolicitudId(solicitud == null ? null : solicitud.getId());
+        incidencia.setCategoria("Atenci?n");
+        incidencia.setDescripcion("Incidencia de demostraci?n registrada por el paciente");
+        IncidenciaPaciente registrada = incidenciaEncuestaController.registrarIncidencia(
+                usuarioPaciente, incidencia);
+        System.out.println("  Incidencia registrada con seguimiento: " + registrada.getId()
+                + " (" + registrada.getEstado() + ")");
+        System.out.println("  Incidencias visibles para administraci?n: "
+                + incidenciaEncuestaController.listarIncidencias(administrativo).size());
+        IncidenciaPaciente actualizada = incidenciaEncuestaController.cambiarEstadoIncidencia(
+                administrativo, registrada.getId(), es.sescam.servidor.model.EstadoIncidencia.EN_REVISION);
+        System.out.println("  Estado actualizado: " + actualizada.getEstado());
+
+        if (solicitud != null) {
+            EncuestaSatisfaccion encuesta = new EncuestaSatisfaccion();
+            encuesta.setSolicitudId(solicitud.getId());
+            encuesta.setPuntuacion(5);
+            encuesta.setComentario("Atenci?n correcta en la prueba de demostraci?n");
+            EncuestaSatisfaccion guardada = incidenciaEncuestaController.responderEncuesta(
+                    usuarioPaciente, encuesta);
+            System.out.println("  Encuesta registrada para solicitud " + guardada.getSolicitudId());
         }
     }
 
