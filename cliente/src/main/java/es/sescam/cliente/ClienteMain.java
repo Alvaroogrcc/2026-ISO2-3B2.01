@@ -47,6 +47,8 @@ import es.sescam.cliente.controller.EstadoSolicitudesController;
 import es.sescam.cliente.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.cliente.controller.HistorialPruebasController;
 import es.sescam.cliente.controller.HistorialPruebasControllerImpl;
+import es.sescam.cliente.controller.IncidenciaEncuestaController;
+import es.sescam.cliente.controller.IncidenciaEncuestaControllerImpl;
 import es.sescam.cliente.controller.InformacionSeguimientoController;
 import es.sescam.cliente.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.cliente.controller.InformeClinicoController;
@@ -74,6 +76,8 @@ import es.sescam.cliente.model.ExcepcionAgendaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
+import es.sescam.cliente.model.EncuestaSatisfaccionDTO;
+import es.sescam.cliente.model.IncidenciaPacienteDTO;
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
 import es.sescam.cliente.model.EstadoSolicitud;
 import es.sescam.cliente.model.FilaEstadisticaDTO;
@@ -106,6 +110,7 @@ import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.EstadisticaGlobalApiClientRest;
 import es.sescam.cliente.service.EstadoSolicitudesApiClientRest;
 import es.sescam.cliente.service.HistorialPruebasApiClientRest;
+import es.sescam.cliente.service.IncidenciaEncuestaApiClientRest;
 import es.sescam.cliente.service.InformeClinicoApiClientRest;
 import es.sescam.cliente.service.InformeOperativoApiClientRest;
 import es.sescam.cliente.service.InformacionSeguimientoApiClientRest;
@@ -125,6 +130,7 @@ import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.EstadisticaGlobalView;
 import es.sescam.cliente.view.EstadoSolicitudesView;
 import es.sescam.cliente.view.HistorialPruebasView;
+import es.sescam.cliente.view.IncidenciaEncuestaView;
 import es.sescam.cliente.view.InformeClinicoView;
 import es.sescam.cliente.view.InformeOperativoView;
 import es.sescam.cliente.view.InformacionSeguimientoView;
@@ -280,6 +286,26 @@ public final class ClienteMain {
                 new Accion("Mis pruebas", (s, p) -> controlador.consultarMisPruebas(s)),
                 new Accion("Detalle",
                         (s, p) -> controlador.consultarDetalle(s, p.numero(0))));
+    }
+
+    private JPanel crearPanelIncidenciasEncuestas() {
+        VistaTexto vista = new VistaTexto();
+        IncidenciaEncuestaController controlador = new IncidenciaEncuestaControllerImpl(
+                new IncidenciaEncuestaApiClientRest(baseUrl), vista);
+
+        return crearPanel("Incidencias y encuestas (CU-04)",
+                new String[] {"ID incidencia", "ID solicitud/prueba", "Categor?a", "Descripci?n",
+                        "Nuevo estado", "Puntuaci?n (1-5)", "Comentario"}, vista,
+                new Accion("Registrar incidencia", (s, p) -> controlador.registrarIncidencia(s,
+                        incidenciaEjemplo(p))),
+                new Accion("Consultar incidencia",
+                        (s, p) -> controlador.consultarIncidencia(s, p.numero(0))),
+                new Accion("Listar incidencias",
+                        (s, p) -> controlador.listarIncidencias(s)),
+                new Accion("Cambiar estado",
+                        (s, p) -> controlador.cambiarEstadoIncidencia(s, p.numero(0), p.texto(4))),
+                new Accion("Responder encuesta",
+                        (s, p) -> controlador.responderEncuesta(s, encuestaEjemplo(p))));
     }
 
     private JPanel crearPanelDoctores() {
@@ -602,6 +628,23 @@ public final class ClienteMain {
         return solicitud;
     }
 
+    private static IncidenciaPacienteDTO incidenciaEjemplo(PanelFuncionalidad panel) {
+        IncidenciaPacienteDTO incidencia = new IncidenciaPacienteDTO();
+        Long solicitudId = panel.numeroOpcional(1);
+        incidencia.setSolicitudId(solicitudId);
+        incidencia.setCategoria(panel.texto(2));
+        incidencia.setDescripcion(panel.texto(3));
+        return incidencia;
+    }
+
+    private static EncuestaSatisfaccionDTO encuestaEjemplo(PanelFuncionalidad panel) {
+        EncuestaSatisfaccionDTO encuesta = new EncuestaSatisfaccionDTO();
+        encuesta.setSolicitudId(panel.numero(1));
+        encuesta.setPuntuacion(Integer.parseInt(panel.texto(5)));
+        encuesta.setComentario(panel.texto(6));
+        return encuesta;
+    }
+
     private static InformeClinicoDTO informeEjemplo(PanelFuncionalidad panel) {
         InformeClinicoDTO informe = new InformeClinicoDTO();
         informe.setSolicitudId(panel.numero(2));
@@ -871,6 +914,21 @@ public final class ClienteMain {
         @Override
         public void mostrarInforme(InformeClinicoDTO informe) {
             escribir(informe);
+        }
+
+        @Override
+        public void mostrarIncidencia(IncidenciaPacienteDTO incidencia) {
+            escribir(incidencia);
+        }
+
+        @Override
+        public void mostrarIncidenciasPaciente(List<IncidenciaPacienteDTO> incidencias) {
+            mostrarLista(incidencias);
+        }
+
+        @Override
+        public void mostrarEncuesta(EncuestaSatisfaccionDTO encuesta) {
+            escribir(encuesta);
         }
 
         @Override
@@ -1152,6 +1210,17 @@ public final class ClienteMain {
                         + " prueba=" + incidencia.getSolicitudId()
                         + " paciente=" + incidencia.getPacienteId()
                         + " - " + incidencia.getDescripcion();
+            }
+            if (valor instanceof IncidenciaPacienteDTO incidencia) {
+                return "Incidencia paciente #" + incidencia.getId() + " [" + incidencia.getEstado()
+                        + "]: solicitud=" + incidencia.getSolicitudId()
+                        + " categor?a=" + incidencia.getCategoria()
+                        + " - " + incidencia.getDescripcion();
+            }
+            if (valor instanceof EncuestaSatisfaccionDTO encuesta) {
+                return "Encuesta #" + encuesta.getId() + ": solicitud=" + encuesta.getSolicitudId()
+                        + " puntuaci?n=" + encuesta.getPuntuacion()
+                        + " comentario=" + encuesta.getComentario();
             }
             return String.valueOf(valor);
         }
