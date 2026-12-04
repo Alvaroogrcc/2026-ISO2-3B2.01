@@ -47,6 +47,14 @@ public interface SolicitudPruebaRepository {
     List<SolicitudPrueba> findByPacienteId(Long pacienteId);
 
     /**
+     * Recupera las solicitudes prescritas por un médico.
+     *
+     * @param doctorId identificador del médico
+     * @return solicitudes del médico
+     */
+    List<SolicitudPrueba> findByDoctorId(Long doctorId);
+
+    /**
      * Recupera las solicitudes que se encuentran en un estado concreto.
      *
      * @param estado estado por el que filtrar

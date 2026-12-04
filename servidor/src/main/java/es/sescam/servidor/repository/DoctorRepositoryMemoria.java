@@ -28,6 +28,19 @@ public class DoctorRepositoryMemoria implements DoctorRepository {
     }
 
     @Override
+    public Optional<Doctor> findByDni(String dni) {
+        if (dni == null || dni.isBlank()) {
+            return Optional.empty();
+        }
+        for (Doctor doctor : doctores.values()) {
+            if (dni.equals(doctor.getDni())) {
+                return Optional.of(doctor);
+            }
+        }
+        return Optional.empty();
+    }
+
+    @Override
     public Doctor save(Doctor doctor) {
         if (doctor == null) {
             throw new IllegalArgumentException("El doctor no puede ser nulo");

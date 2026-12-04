@@ -11,6 +11,9 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 - CU-03 (issue #22): historial de pruebas diagnósticas del paciente con consulta
   de pruebas realizadas o informadas, detalle e informe asociado, acceso por DNI
   del paciente y auditoría de cada consulta.
+- CU-08 (issue #27): consulta del estado de solicitudes y de la disponibilidad
+  de agendas del médico, con actualización del estado por admisión y auditoría
+  de cada consulta.
 
 ## [0.2.0] - 30/11/2026
 

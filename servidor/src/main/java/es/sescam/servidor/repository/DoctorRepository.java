@@ -11,5 +11,13 @@ public interface DoctorRepository {
 
     Optional<Doctor> findById(Long id);
 
+    /**
+     * Busca un doctor por su DNI.
+     *
+     * @param dni DNI del doctor
+     * @return doctor encontrado o {@link Optional#empty()} si no existe
+     */
+    Optional<Doctor> findByDni(String dni);
+
     Doctor save(Doctor doctor);
 }
