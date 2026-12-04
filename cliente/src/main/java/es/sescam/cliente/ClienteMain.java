@@ -825,6 +825,7 @@ public final class ClienteMain {
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
             EstadisticaGlobalView, EstadoSolicitudesView, HistorialPruebasView,
+            IncidenciaEncuestaView,
             InformeClinicoView, InformeOperativoView, InformacionSeguimientoView,
             SolicitudPruebaView, ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
