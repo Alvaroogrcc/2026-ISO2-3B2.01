@@ -23,6 +23,8 @@ import es.sescam.servidor.controller.CitaControllerImpl;
 import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
 import es.sescam.servidor.controller.EstadisticaGlobalController;
+import es.sescam.servidor.controller.EstadisticaMedicoController;
+import es.sescam.servidor.controller.EstadisticaMedicoControllerImpl;
 import es.sescam.servidor.controller.EstadisticaGlobalControllerImpl;
 import es.sescam.servidor.controller.EstadoSolicitudesController;
 import es.sescam.servidor.controller.EstadoSolicitudesControllerImpl;
@@ -73,6 +75,7 @@ import es.sescam.servidor.model.ExcepcionAgenda;
 import es.sescam.servidor.model.EncuestaSatisfaccion;
 import es.sescam.servidor.model.EntradaHistorialPrueba;
 import es.sescam.servidor.model.EstadisticasGlobales;
+import es.sescam.servidor.model.EstadisticasMedico;
 import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
@@ -130,6 +133,7 @@ import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
 import es.sescam.servidor.service.EstadisticaGlobalServiceImpl;
+import es.sescam.servidor.service.EstadisticaMedicoServiceImpl;
 import es.sescam.servidor.service.EstadoSolicitudesServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
 import es.sescam.servidor.service.IncidenciaEncuestaServiceImpl;
@@ -214,6 +218,7 @@ public final class ServidorMain {
     private final CitaController citaController;
     private final DoctorController doctorController;
     private final EstadisticaGlobalController estadisticaGlobalController;
+    private final EstadisticaMedicoController estadisticaMedicoController;
     private final EstadoSolicitudesController estadoSolicitudesController;
     private final GestionUsuariosController gestionUsuariosController;
     private final HistorialPruebasController historialPruebasController;
@@ -279,6 +284,9 @@ public final class ServidorMain {
                         usuarioRepository, solicitudRepository, citaRepository, informeRepository,
                         notificacionRepository, listaEsperaRepository, seguimientoRepository,
                         catalogo, auditoria));
+        this.estadisticaMedicoController = new EstadisticaMedicoControllerImpl(
+                new EstadisticaMedicoServiceImpl(doctorRepository, solicitudRepository,
+                        citaRepository, registroRepository, seguimientoRepository, auditoria));
         this.listaEsperaController = new ListaEsperaControllerImpl(
                 new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
                         citaRepository, citaService, parametrosRepository, auditoria));
@@ -354,6 +362,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
         ejecutarEtapa("CU-16 Informes operativos", this::demoInformesOperativos);
         ejecutarEtapa("CU-21 Estadísticas globales y reportes", this::demoEstadisticasGlobales);
+        ejecutarEtapa("CU-11 Estadísticas del médico", this::demoEstadisticasMedico);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
@@ -629,6 +638,19 @@ public final class ServidorMain {
         System.out.println("  Cancelaciones: " + cancelaciones.getFilas().size() + " filas");
         String csv = informeOperativoController.exportar(administrativo, ocupacion);
         System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
+    }
+
+    private void demoEstadisticasMedico() {
+        LocalDate hoy = LocalDate.now();
+        EstadisticasMedico estadisticas = estadisticaMedicoController.obtenerEstadisticas(
+                medico, hoy.minusDays(30), hoy.plusDays(30));
+        System.out.println("  Médico: " + estadisticas.getDoctorNombre());
+        System.out.println("  Solicitudes: " + estadisticas.getTotalSolicitudes()
+                + " (espera media días: " + estadisticas.getTiempoEsperaMedioDias() + ")");
+        System.out.println("  Recursos analizados: " + estadisticas.getUsoRecursos().size());
+        System.out.println("  Adherencia seguimiento: " + estadisticas.getPorcentajeAdherencia()
+                + "% (" + estadisticas.getSeguimientosAdheridos() + "/"
+                + estadisticas.getTotalSeguimientos() + ")");
     }
 
     private void demoEstadisticasGlobales() {

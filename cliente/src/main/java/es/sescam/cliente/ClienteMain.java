@@ -43,6 +43,8 @@ import es.sescam.cliente.controller.DoctorController;
 import es.sescam.cliente.controller.DoctorControllerImpl;
 import es.sescam.cliente.controller.EstadisticaGlobalController;
 import es.sescam.cliente.controller.EstadisticaGlobalControllerImpl;
+import es.sescam.cliente.controller.EstadisticaMedicoController;
+import es.sescam.cliente.controller.EstadisticaMedicoControllerImpl;
 import es.sescam.cliente.controller.EstadoSolicitudesController;
 import es.sescam.cliente.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.cliente.controller.HistorialPruebasController;
@@ -81,6 +83,7 @@ import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
 import es.sescam.cliente.model.EncuestaSatisfaccionDTO;
 import es.sescam.cliente.model.IncidenciaPacienteDTO;
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
+import es.sescam.cliente.model.EstadisticasMedicoDTO;
 import es.sescam.cliente.model.EstadoSolicitud;
 import es.sescam.cliente.model.FilaEstadisticaDTO;
 import es.sescam.cliente.model.RolEstadistica;
@@ -115,6 +118,7 @@ import es.sescam.cliente.service.AgendaMedicaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.EstadisticaGlobalApiClientRest;
+import es.sescam.cliente.service.EstadisticaMedicoApiClientRest;
 import es.sescam.cliente.service.EstadoSolicitudesApiClientRest;
 import es.sescam.cliente.service.HistorialPruebasApiClientRest;
 import es.sescam.cliente.service.IncidenciaEncuestaApiClientRest;
@@ -136,6 +140,7 @@ import es.sescam.cliente.view.AgendaMedicaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.EstadisticaGlobalView;
+import es.sescam.cliente.view.EstadisticaMedicoView;
 import es.sescam.cliente.view.EstadoSolicitudesView;
 import es.sescam.cliente.view.HistorialPruebasView;
 import es.sescam.cliente.view.IncidenciaEncuestaView;
@@ -261,6 +266,7 @@ public final class ClienteMain {
         pestañas.addTab("Informes clínicos", crearPanelInformes());
         pestañas.addTab("Informes operativos", crearPanelInformesOperativos());
         pestañas.addTab("Estadísticas globales", crearPanelEstadisticasGlobales());
+        pestañas.addTab("Estadísticas médico", crearPanelEstadisticasMedico());
         pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
         pestañas.addTab("Agendas médicas", crearPanelAgendas());
@@ -490,6 +496,17 @@ public final class ClienteMain {
                         (s, p) -> controlador.generarTiemposEspera(s, p.fecha(0), p.fecha(1))),
                 new Accion("Cancelaciones",
                         (s, p) -> controlador.generarCancelaciones(s, p.fecha(0), p.fecha(1))));
+    }
+
+    private JPanel crearPanelEstadisticasMedico() {
+        VistaTexto vista = new VistaTexto();
+        EstadisticaMedicoController controlador = new EstadisticaMedicoControllerImpl(
+                new EstadisticaMedicoApiClientRest(baseUrl), vista);
+
+        return crearPanel("Estadísticas del médico (CU-11)",
+                new String[] {"Desde (yyyy-MM-dd)", "Hasta (yyyy-MM-dd)"}, vista,
+                new Accion("Consultar mis estadísticas",
+                        (s, p) -> controlador.consultarEstadisticas(s, p.fecha(0), p.fecha(1))));
     }
 
     private JPanel crearPanelEstadisticasGlobales() {
@@ -914,6 +931,7 @@ public final class ClienteMain {
      */
     private static final class VistaTexto implements PacienteView, CitaView, DoctorView,
             EstadisticaGlobalView, EstadoSolicitudesView, HistorialPruebasView,
+            EstadisticaMedicoView,
             IncidenciaEncuestaView,
             InformeClinicoView, InformeOperativoView, InformacionSeguimientoView,
             SolicitudPruebaView, ListaEsperaView,
@@ -954,6 +972,11 @@ public final class ClienteMain {
         @Override
         public void mostrarCsv(String csv) {
             escribir(csv);
+        }
+
+        @Override
+        public void mostrarEstadisticas(EstadisticasMedicoDTO estadisticas) {
+            escribir(estadisticas);
         }
 
         @Override
@@ -1191,6 +1214,17 @@ public final class ClienteMain {
         }
 
         private String formatear(Object valor) {
+            if (valor instanceof EstadisticasMedicoDTO estadisticas) {
+                return "Estadisticas medico " + estadisticas.getDoctorNombre()
+                        + " [" + estadisticas.getDesde() + ".." + estadisticas.getHasta() + "]"
+                        + " solicitudes=" + estadisticas.getTotalSolicitudes()
+                        + ", conEspera=" + estadisticas.getSolicitudesConEspera()
+                        + ", esperaMediaDias=" + estadisticas.getTiempoEsperaMedioDias()
+                        + ", recursos=" + estadisticas.getUsoRecursos().size()
+                        + ", adherencia=" + estadisticas.getPorcentajeAdherencia() + "% ("
+                        + estadisticas.getSeguimientosAdheridos() + "/"
+                        + estadisticas.getTotalSeguimientos() + ")";
+            }
             if (valor instanceof FilaEstadisticaDTO fila) {
                 return "Estadística " + fila.getModulo() + " / " + fila.getRol() + " / "
                         + fila.getTipoPrueba() + " / " + fila.getEstado() + ": "
