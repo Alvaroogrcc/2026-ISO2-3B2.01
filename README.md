@@ -198,7 +198,7 @@ ampliarán a medida que se cierren los issues de cada iteración.
 | RF-17 | CU-17 | `servidor`, `cliente` | `ParametrosMaestrosServiceTest`, `ParametrosMaestrosControllerTest`, `ParametrosMaestrosRepositoryMemoriaTest`, `ConfigurarParametrosMaestrosClienteTest`, `ConfigurarParametrosMaestrosCoberturaTest` |
 | RF-13 | CU-13 | `servidor`, `cliente` | `GestionCitasServiceTest`, `GestionCitasControllerTest`, `GestionCitasClienteTest`, `CitaControllerClienteTest` |
 | RF-10 | CU-10 | `servidor`, `cliente` | `RegistroRealizacionServiceTest`, `RegistroRealizacionControllerTest`, `RegistroRealizacionClienteTest` |
-| RF-20 | CU-20 | `servidor`, `cliente` | `ValidadorEsquemaIntegracionTest`, `ServicioSesionIntegracionSSOTest`, `ServicioIntegracionHospitalariaImplTest`, `IntegracionHospitalariaControllerImplTest`, `IntegracionHospitalariaAceptacionTest`, `IntegracionHospitalariaApiClientRestTest`, `IntegracionHospitalariaControllerTest`, `IntegracionHospitalariaViewImplTest` |
+| RF-20 | CU-20 | `servidor`, `cliente` | Pendiente de pruebas |
 
 La fila de **RF-10 → CU-10** verifica los criterios de aceptación de la issue
 #29: el médico registra la realización efectiva, documenta incidencias vinculadas

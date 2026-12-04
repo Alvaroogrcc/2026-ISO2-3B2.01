@@ -30,13 +30,11 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 - Contratos de cliente `IntegracionHospitalariaApiClient`,
   `IntegracionHospitalariaController` e `IntegracionHospitalariaView`, DTOs de
   integración y pestaña Swing «Integración hospitalaria».
-- Pruebas automáticas de contrato, permisos, validación de esquemas, auditoría,
-  registro de fallos y reintentos del CU-20.
-
 ### Notes
 
-- Versiones de la iteración en curso: módulos `servidor` y `cliente` `1.20.0`
-  según el reparto de `DECISIONS.md` D-004.
+- Versiones del proyecto: se conservan las originales de `develop` (`1.14.0` en
+  `servidor` y `cliente`); la actualización de versión se hará al cerrar la
+  iteración.
 - La integración real con SSO, HCE, Admisión y RIS/PACS queda pendiente de la
   Iteración 5: el repositorio solo contiene stubs y contratos, sin credenciales
   ni extremos corporativos.
