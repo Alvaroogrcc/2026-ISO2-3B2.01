@@ -33,6 +33,8 @@ import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
+import es.sescam.cliente.controller.AgendaMedicaController;
+import es.sescam.cliente.controller.AgendaMedicaControllerImpl;
 import es.sescam.cliente.controller.AuditoriaController;
 import es.sescam.cliente.controller.AuditoriaControllerImpl;
 import es.sescam.cliente.controller.CitaController;
@@ -66,7 +68,9 @@ import es.sescam.cliente.controller.SeguimientoControllerImpl;
 import es.sescam.cliente.controller.SolicitudPruebaController;
 import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.model.AuditoriaDTO;
+import es.sescam.cliente.model.AgendaMedicaDTO;
 import es.sescam.cliente.model.CitaDTO;
+import es.sescam.cliente.model.ExcepcionAgendaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
 import es.sescam.cliente.model.DoctorDTO;
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
@@ -96,6 +100,7 @@ import es.sescam.cliente.model.SeguimientoDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.AuditoriaApiClientRest;
+import es.sescam.cliente.service.AgendaMedicaApiClientRest;
 import es.sescam.cliente.service.CitaApiClientRest;
 import es.sescam.cliente.service.DoctorApiClientRest;
 import es.sescam.cliente.service.EstadisticaGlobalApiClientRest;
@@ -114,6 +119,7 @@ import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.AuditoriaView;
+import es.sescam.cliente.view.AgendaMedicaView;
 import es.sescam.cliente.view.CitaView;
 import es.sescam.cliente.view.DoctorView;
 import es.sescam.cliente.view.EstadisticaGlobalView;
@@ -242,6 +248,7 @@ public final class ClienteMain {
         pestañas.addTab("Estadísticas globales", crearPanelEstadisticasGlobales());
         pestañas.addTab("Notificaciones", crearPanelNotificaciones());
         pestañas.addTab("Parámetros maestros", crearPanelParametros());
+        pestañas.addTab("Agendas médicas", crearPanelAgendas());
         pestañas.addTab("Auditoría", crearPanelAuditoria());
     }
 
@@ -514,6 +521,29 @@ public final class ClienteMain {
                 Arrays.asList(acciones));
     }
 
+    private JPanel crearPanelAgendas() {
+        VistaTexto vista = new VistaTexto();
+        AgendaMedicaController controlador = new AgendaMedicaControllerImpl(
+                new AgendaMedicaApiClientRest(baseUrl), vista);
+
+        return crearPanel("Configuración de agendas médicas (CU-14)",
+                new String[] {"ID médico", "Fecha (ISO)", "Hora inicio", "Hora fin",
+                        "Capacidad", "ID agenda/excepción", "Motivo"}, vista,
+                new Accion("Listar agendas",
+                        (s, p) -> controlador.listarAgendas(s, p.numeroOpcional(0))),
+                new Accion("Crear agenda", (s, p) -> controlador.crearAgenda(s,
+                        new AgendaMedicaDTO(null, p.numero(0), p.fecha(1), p.hora(2), p.hora(3),
+                                p.numero(4).intValue(), Boolean.TRUE))),
+                new Accion("Listar excepciones",
+                        (s, p) -> controlador.listarExcepciones(s, p.numeroOpcional(0))),
+                new Accion("Bloquear vacaciones/ausencia", (s, p) -> controlador.bloquearExcepcion(
+                        s, new ExcepcionAgendaDTO(null, p.numero(0), p.fecha(1), p.fecha(1),
+                                p.texto(6)))),
+                new Accion("Consultar disponibilidad",
+                        (s, p) -> controlador.consultarDisponibilidad(s, p.numero(0),
+                                p.fecha(1), p.fecha(1))));
+    }
+
     private JPanel crearPanelAuditoria() {
         VistaTexto vista = new VistaTexto();
         AuditoriaController controlador = new AuditoriaControllerImpl(
@@ -755,7 +785,7 @@ public final class ClienteMain {
             InformeClinicoView, InformeOperativoView, InformacionSeguimientoView,
             SolicitudPruebaView, ListaEsperaView,
             SeguimientoView, NotificacionView, ParametrosMaestrosView, AuditoriaView,
-            RegistroRealizacionView {
+            AgendaMedicaView, RegistroRealizacionView {
 
         private JTextArea area;
 
@@ -903,6 +933,16 @@ public final class ClienteMain {
         @Override
         public void mostrarPistas(List<AuditoriaDTO> pistas) {
             mostrarLista(pistas);
+        }
+
+        @Override
+        public void mostrarAgendas(List<AgendaMedicaDTO> agendas) {
+            mostrarLista(agendas);
+        }
+
+        @Override
+        public void mostrarExcepciones(List<ExcepcionAgendaDTO> excepciones) {
+            mostrarLista(excepciones);
         }
 
         @Override
@@ -1066,6 +1106,17 @@ public final class ClienteMain {
                 return "Pista #" + pista.getId() + ": " + pista.getTipo() + " usuario="
                         + pista.getUsuarioId() + " " + pista.getFechaHora() + " recurso="
                         + pista.getRecurso() + " acción=" + pista.getAccion();
+            }
+            if (valor instanceof AgendaMedicaDTO agenda) {
+                return "Agenda #" + agenda.getId() + ": médico=" + agenda.getDoctorId()
+                        + " " + agenda.getFecha() + " " + agenda.getHoraInicio() + "-"
+                        + agenda.getHoraFin() + " capacidad=" + agenda.getCapacidad()
+                        + " activa=" + agenda.getActiva();
+            }
+            if (valor instanceof ExcepcionAgendaDTO excepcion) {
+                return "Excepción #" + excepcion.getId() + ": médico=" + excepcion.getDoctorId()
+                        + " " + excepcion.getFechaInicio() + " a " + excepcion.getFechaFin()
+                        + " motivo=" + excepcion.getMotivo();
             }
             if (valor instanceof NotificacionDTO notificacion) {
                 return "Notificación #" + notificacion.getId() + ": " + notificacion.getTipo()

@@ -13,6 +13,8 @@ import es.sescam.servidor.admision.ServicioAdmisionStub;
 import es.sescam.servidor.autorizacion.ServicioAutorizacionClinicaStub;
 import es.sescam.servidor.catalogo.CatalogoPruebas;
 import es.sescam.servidor.catalogo.CatalogoPruebasStub;
+import es.sescam.servidor.controller.AgendaMedicaController;
+import es.sescam.servidor.controller.AgendaMedicaControllerImpl;
 import es.sescam.servidor.controller.AuditoriaController;
 import es.sescam.servidor.controller.AuditoriaControllerImpl;
 import es.sescam.servidor.controller.CitaController;
@@ -49,8 +51,10 @@ import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
 import es.sescam.servidor.hce.ServicioHCEStub;
 import es.sescam.servidor.imagenes.ServicioImagenesStub;
+import es.sescam.servidor.model.AgendaMedica;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
+import es.sescam.servidor.model.ExcepcionAgenda;
 import es.sescam.servidor.model.EntradaHistorialPrueba;
 import es.sescam.servidor.model.EstadisticasGlobales;
 import es.sescam.servidor.model.EstadoSolicitud;
@@ -79,6 +83,7 @@ import es.sescam.servidor.model.SolicitudEstado;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.repository.AgendaMedicaRepositoryMemoria;
 import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
@@ -99,6 +104,7 @@ import es.sescam.servidor.seguridad.ControlAccesoBasico;
 import es.sescam.servidor.seguridad.Rol;
 import es.sescam.servidor.seguridad.ServicioAutenticacionSSOMemoria;
 import es.sescam.servidor.seguridad.Usuario;
+import es.sescam.servidor.service.AgendaMedicaServiceImpl;
 import es.sescam.servidor.service.AuditoriaServiceImpl;
 import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
@@ -146,6 +152,8 @@ public final class ServidorMain {
     private final ServicioHCEStub servicioHCE = new ServicioHCEStub();
     private final ServicioAdmisionStub servicioAdmision = new ServicioAdmisionStub();
 
+    private final AgendaMedicaRepositoryMemoria agendaMedicaRepository =
+            new AgendaMedicaRepositoryMemoria();
     private final CitaRepositoryMemoria citaRepository = new CitaRepositoryMemoria();
     private final DoctorRepositoryMemoria doctorRepository = new DoctorRepositoryMemoria();
     private final InformeClinicoRepositoryMemoria informeRepository = new InformeClinicoRepositoryMemoria();
@@ -168,6 +176,7 @@ public final class ServidorMain {
             new SolicitudPruebaRepositoryMemoria();
     private final UsuarioRepositoryMemoria usuarioRepository = new UsuarioRepositoryMemoria();
 
+    private final AgendaMedicaController agendaMedicaController;
     private final AuditoriaController auditoriaController;
     private final CitaController citaController;
     private final DoctorController doctorController;
@@ -244,6 +253,9 @@ public final class ServidorMain {
                 new PacienteServiceImpl(pacienteRepository, auditoria, servicioAdmision));
         this.parametrosController = new ParametrosMaestrosControllerImpl(
                 new ParametrosMaestrosServiceImpl(parametrosRepository, auditoria));
+        this.agendaMedicaController = new AgendaMedicaControllerImpl(
+                new AgendaMedicaServiceImpl(agendaMedicaRepository, doctorRepository,
+                        citaRepository, auditoria));
         this.registroController = new RegistroRealizacionControllerImpl(
                 new RegistroRealizacionServiceImpl(registroRepository, incidenciaRepository,
                         citaRepository, solicitudRepository, auditoria));
@@ -288,6 +300,7 @@ public final class ServidorMain {
         ejecutarEtapa("CU-12 Gestión de pacientes", this::demoPacientes);
         ejecutarEtapa("CU-01/CU-02 Gestión de médicos", this::demoDoctores);
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
+        ejecutarEtapa("CU-14 Configuración de agendas médicas", this::demoAgendasMedicas);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
         ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
         ejecutarEtapa("CU-08 Estado de solicitudes y agendas", this::demoEstadoSolicitudes);
@@ -372,6 +385,40 @@ public final class ServidorMain {
         System.out.println("  Parámetro de prioridad configurado con id: " + parametro.getId());
         System.out.println("  Niveles de prioridad disponibles: "
                 + parametrosController.listarNivelesPrioridad(administrador));
+    }
+
+    private void demoAgendasMedicas() {
+        Doctor doctor = Objects.requireNonNull(doctorController.listarDoctores().stream().findFirst()
+                .orElse(null), "médico de demostración");
+        LocalDate fecha = LocalDate.now().plusDays(14);
+
+        AgendaMedica agenda = agendaMedicaController.crearAgenda(administrativo,
+                new AgendaMedica(null, doctor.getId(), fecha, LocalTime.of(9, 0),
+                        LocalTime.of(12, 0), 6, true));
+        System.out.println("  Agenda creada con id: " + agenda.getId() + " (" + agenda.getFecha()
+                + " de " + agenda.getHoraInicio() + " a " + agenda.getHoraFin()
+                + ", capacidad " + agenda.getCapacidad() + ")");
+
+        ExcepcionAgenda excepcion = agendaMedicaController.bloquearExcepcion(administrativo,
+                new ExcepcionAgenda(null, doctor.getId(), fecha, fecha, "Vacaciones demo"));
+        System.out.println("  Bloqueo por vacaciones con id: " + excepcion.getId());
+
+        System.out.println("  Agendas del médico: "
+                + agendaMedicaController.listarAgendas(administrativo, doctor.getId()).size());
+        System.out.println("  Excepciones del médico: "
+                + agendaMedicaController.listarExcepciones(administrativo, doctor.getId()).size());
+        System.out.println("  Franjas disponibles en el día bloqueado: "
+                + agendaMedicaController.consultarDisponibilidad(administrativo, doctor.getId(),
+                        fecha, fecha).size());
+
+        agendaMedicaController.eliminarExcepcion(administrativo, excepcion.getId());
+        List<HuecoAgenda> disponibilidad = agendaMedicaController.consultarDisponibilidad(
+                administrativo, doctor.getId(), fecha, fecha);
+        if (!disponibilidad.isEmpty()) {
+            HuecoAgenda hueco = disponibilidad.get(0);
+            System.out.println("  Tras retirar el bloqueo: " + hueco.getSlotsLibres()
+                    + " huecos libres de " + hueco.getSlotsTotales());
+        }
     }
 
     private void demoSolicitudes() {
