@@ -1,5 +1,6 @@
 package es.sescam.servidor;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -37,6 +38,8 @@ import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
 import es.sescam.servidor.controller.InformeOperativoController;
 import es.sescam.servidor.controller.InformeOperativoControllerImpl;
+import es.sescam.servidor.controller.IntegracionHospitalariaController;
+import es.sescam.servidor.controller.IntegracionHospitalariaControllerImpl;
 import es.sescam.servidor.controller.ListaEsperaController;
 import es.sescam.servidor.controller.ListaEsperaControllerImpl;
 import es.sescam.servidor.controller.NotificacionController;
@@ -53,6 +56,16 @@ import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
 import es.sescam.servidor.hce.ServicioHCEStub;
 import es.sescam.servidor.imagenes.ServicioImagenesStub;
+import es.sescam.servidor.integracion.AntecedenteClinico;
+import es.sescam.servidor.integracion.ConstructorMensajesIntegracion;
+import es.sescam.servidor.integracion.FalloIntegracionRepositoryMemoria;
+import es.sescam.servidor.integracion.MensajeIntegracion;
+import es.sescam.servidor.integracion.OperacionAdmision;
+import es.sescam.servidor.integracion.PoliticaReintentos;
+import es.sescam.servidor.integracion.ProveedorAntecedentesHCEStub;
+import es.sescam.servidor.integracion.ServicioIntegracionHospitalariaImpl;
+import es.sescam.servidor.integracion.ServicioSesionIntegracionSSO;
+import es.sescam.servidor.integracion.ValidadorEsquemaIntegracionCompuesto;
 import es.sescam.servidor.model.AgendaMedica;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
@@ -150,14 +163,23 @@ public final class ServidorMain {
 
     private static final String SEPARADOR = "------------------------------------------------------------";
     private static final String TOKEN_ADMIN = "token-u-admin";
+    private static final String TOKEN_MEDICO = "token-u-medico";
+    private static final String TOKEN_ADMINISTRATIVO = "token-u-admision";
 
     private final AuditoriaServiceImpl auditoria = new AuditoriaServiceImpl(
             new AuditoriaRepositoryMemoria(Duration.ofDays(90)));
     private final ControlAcceso controlAcceso;
     private final ServicioAutenticacionSSOMemoria sso = new ServicioAutenticacionSSOMemoria();
+    private final ServicioSesionIntegracionSSO sesionesIntegracion =
+            new ServicioSesionIntegracionSSO(sso);
     private final CatalogoPruebas catalogo = new CatalogoPruebasStub();
     private final ServicioHCEStub servicioHCE = new ServicioHCEStub();
     private final ServicioAdmisionStub servicioAdmision = new ServicioAdmisionStub();
+    private final ServicioImagenesStub servicioImagenes = new ServicioImagenesStub();
+    private final ProveedorAntecedentesHCEStub proveedorAntecedentes =
+            new ProveedorAntecedentesHCEStub();
+    private final FalloIntegracionRepositoryMemoria fallosIntegracion =
+            new FalloIntegracionRepositoryMemoria();
 
     private final AgendaMedicaRepositoryMemoria agendaMedicaRepository =
             new AgendaMedicaRepositoryMemoria();
@@ -199,6 +221,7 @@ public final class ServidorMain {
     private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
     private final InformeOperativoController informeOperativoController;
+    private final IntegracionHospitalariaController integracionController;
     private final ListaEsperaController listaEsperaController;
     private final NotificacionController notificacionController;
     private final PacienteController pacienteController;
@@ -246,7 +269,7 @@ public final class ServidorMain {
                         pacienteRepository, solicitudRepository, auditoria));
         this.informeController = new InformeClinicoControllerImpl(
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
-                        new ServicioImagenesStub(), servicioHCE,
+                        servicioImagenes, servicioHCE,
                         new ServicioAutorizacionClinicaStub(solicitudRepository), auditoria));
         this.informeOperativoController = new InformeOperativoControllerImpl(
                 new InformeOperativoServiceImpl(doctorRepository, citaRepository,
@@ -284,22 +307,30 @@ public final class ServidorMain {
         this.solicitudController = new SolicitudPruebaControllerImpl(
                 new SolicitudPruebaServiceImpl(solicitudRepository, pacienteRepository,
                         doctorRepository, catalogo, servicioHCE, auditoria));
+        this.integracionController = new IntegracionHospitalariaControllerImpl(
+                new ServicioIntegracionHospitalariaImpl(sesionesIntegracion,
+                        new ValidadorEsquemaIntegracionCompuesto(), servicioHCE,
+                        proveedorAntecedentes, servicioAdmision, servicioImagenes, auditoria,
+                        fallosIntegracion, PoliticaReintentos.porDefecto(), Clock.systemUTC()));
 
         this.administrador = new Usuario("u-admin", "admin.demo", "Administrador Demo",
                 EnumSet.of(Rol.ADMINISTRADOR_SISTEMA));
         usuarioRepository.save(administrador);
         sso.registrarSesion(TOKEN_ADMIN, administrador);
+        sesionesIntegracion.registrarIdentidad(TOKEN_ADMIN, administrador);
 
         this.medico = new Usuario("u-medico", "medico.demo", "Médico Demo",
                 "00000002B", EnumSet.of(Rol.MEDICO));
         usuarioRepository.save(medico);
-        sso.registrarSesion("token-u-medico", medico);
+        sso.registrarSesion(TOKEN_MEDICO, medico);
+        sesionesIntegracion.registrarIdentidad(TOKEN_MEDICO, medico);
         this.administrativo = registrarUsuario("u-admision", "admision.demo", "Admisión Demo",
                 Rol.ADMINISTRATIVO);
         this.usuarioPaciente = new Usuario("u-paciente", "paciente.demo", "Paciente Demo",
                 "00000001A", EnumSet.of(Rol.PACIENTE));
         usuarioRepository.save(usuarioPaciente);
         sso.registrarSesion("token-u-paciente", usuarioPaciente);
+        sesionesIntegracion.registrarIdentidad("token-u-paciente", usuarioPaciente);
     }
 
     /**
@@ -329,6 +360,8 @@ public final class ServidorMain {
         ejecutarEtapa("CU-03 Historial de pruebas diagnósticas", this::demoHistorialPruebas);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
+        ejecutarEtapa("CU-20 Integración con sistemas hospitalarios",
+                this::demoIntegracionHospitalaria);
 
         System.out.println(SEPARADOR);
         System.out.println("Pistas de auditoría registradas: "
@@ -830,11 +863,50 @@ public final class ServidorMain {
         System.out.println("  Política de retención aplicada: 90 días (configurada en el arranque)");
     }
 
+    private void demoIntegracionHospitalaria() {
+        List<AntecedenteClinico> antecedentes = integracionController.obtenerAntecedentes(medico,
+                TOKEN_MEDICO, 1L);
+        System.out.println("  Antecedentes recuperados de la HCE (stub): " + antecedentes.size());
+
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        if (solicitud != null) {
+            integracionController.enviarSolicitud(medico, TOKEN_MEDICO, solicitud);
+            System.out.println("  Solicitud " + solicitud.getId()
+                    + " enviada a la HCE como mensaje HL7 2.5.1");
+        }
+
+        InformeClinico informe = informeRepository.findAll().stream().findFirst().orElse(null);
+        if (informe != null) {
+            integracionController.enviarInforme(medico, TOKEN_MEDICO, informe);
+            System.out.println("  Informe " + informe.getId()
+                    + " enviado a la HCE como recurso FHIR R4");
+        }
+
+        Paciente paciente = pacienteController.buscarPacientePorDni(administrativo, "00000001A")
+                .orElse(null);
+        if (paciente != null) {
+            integracionController.sincronizarPaciente(administrativo, TOKEN_ADMINISTRATIVO,
+                    paciente, OperacionAdmision.MODIFICACION);
+            System.out.println("  Datos demográficos del paciente " + paciente.getId()
+                    + " sincronizados con Admisión");
+            MensajeIntegracion mensajeDicom = ConstructorMensajesIntegracion.estudioDICOM(
+                    "1.2.840.113619.2.55.3.604688.1", "1.2.840.113619.2.55.3.604688.1.1",
+                    "1.2.840.113619.2.55.3.604688.1.1.1", "RX");
+            System.out.println("  Imágenes del estudio en el RIS/PACS (stub): "
+                    + integracionController.listarImagenes(medico, TOKEN_MEDICO, mensajeDicom)
+                            .size());
+        }
+
+        System.out.println("  Fallos de integración registrados: "
+                + integracionController.consultarFallos(administrador, TOKEN_ADMIN).size());
+    }
+
     private Usuario registrarUsuario(String id, String nombreUsuario, String nombreCompleto, Rol rol) {
         Usuario usuario = Objects.requireNonNull(gestionUsuariosController.crearUsuario(
                 administrador, id, nombreUsuario, nombreCompleto, EnumSet.of(rol)),
                 "usuario de demostración");
         sso.registrarSesion("token-" + id, usuario);
+        sesionesIntegracion.registrarIdentidad("token-" + id, usuario);
         return usuario;
     }
 

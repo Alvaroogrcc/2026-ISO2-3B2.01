@@ -19,6 +19,25 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 - CU-21 (issue #40): estadísticas globales y reporte consolidado por módulo, rol,
   tipo de prueba y estado, con filtros, exportación CSV y acceso exclusivo del
   administrador.
+- CU-20 (issue #39): integración con sistemas hospitalarios mediante SSO
+  corporativo, HCE (HL7/FHIR), Admisión y RIS/PACS (DICOM), con validación de
+  esquemas antes de procesar, auditoría centralizada, registro de fallos y
+  reintentos automáticos.
+- Contratos de servidor `ServicioIntegracionHospitalaria`,
+  `ServicioSesionIntegracion`, `ValidadorEsquemaIntegracion`,
+  `FalloIntegracionRepository` e `IntegracionHospitalariaController`, con
+  implementaciones en memoria, validadores HL7/FHIR/DICOM y stubs de integración.
+- Contratos de cliente `IntegracionHospitalariaApiClient`,
+  `IntegracionHospitalariaController` e `IntegracionHospitalariaView`, DTOs de
+  integración y pestaña Swing «Integración hospitalaria».
+### Notes
+
+- Versiones del proyecto: se conservan las originales de `develop` (`1.14.0` en
+  `servidor` y `cliente`); la actualización de versión se hará al cerrar la
+  iteración.
+- La integración real con SSO, HCE, Admisión y RIS/PACS queda pendiente de la
+  Iteración 5: el repositorio solo contiene stubs y contratos, sin credenciales
+  ni extremos corporativos.
 
 ## [0.2.0] - 30/11/2026
 
