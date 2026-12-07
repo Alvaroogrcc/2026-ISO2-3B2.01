@@ -116,9 +116,10 @@ Fecha: 30/11/2026
 
 - Se aplica **Semantic Versioning**.
 - Cada caso de uso que modifique un módulo sube **+1 versión menor (MINOR)** de ese módulo. Como los CU afectan a cliente y servidor, ambos módulos avanzan en paralelo.
-- Las versiones son **simples**: no se usa `-SNAPSHOT` en ningún `pom`.
+- `develop` trabaja con versiones `-SNAPSHOT` (`0.3.0-SNAPSHOT` en el padre y `1.21.0-SNAPSHOT` en los módulos) para marcar que el código está en desarrollo.
 - El `pom` padre representa la versión del producto y sube una MINOR al cerrar cada iteración/release.
-- En cada release, el `pom` padre y los módulos quedan con la versión publicada, sin `-SNAPSHOT`.
+- En la rama `release/X.Y.Z` se elimina el sufijo `-SNAPSHOT`: el `pom` padre y los módulos quedan con la versión publicada.
+- Revisión (07/12/2026): se sustituye la regla anterior «sin `-SNAPSHOT` en ningún `pom`» por este flujo con snapshot en `develop`.
 
 ### 2. Plan de versiones
 
