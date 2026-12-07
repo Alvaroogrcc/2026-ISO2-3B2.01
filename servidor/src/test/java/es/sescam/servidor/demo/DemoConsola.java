@@ -368,6 +368,7 @@ public final class DemoConsola {
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
         ejecutarEtapa("CU-03 Historial de pruebas diagnósticas", this::demoHistorialPruebas);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
+        ejecutarEtapa("CU-04 Incidencias y encuestas", this::demoIncidenciasEncuestas);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
         ejecutarEtapa("CU-20 Integración con sistemas hospitalarios",
                 this::demoIntegracionHospitalaria);

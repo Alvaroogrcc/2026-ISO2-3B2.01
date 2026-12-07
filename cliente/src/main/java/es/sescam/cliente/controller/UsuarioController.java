@@ -2,7 +2,6 @@ package es.sescam.cliente.controller;
 
 import java.util.List;
 
-import es.sescam.cliente.model.UsuarioDTO;
 import es.sescam.cliente.service.auth.Solicitante;
 
 /**

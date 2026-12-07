@@ -6,7 +6,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.auth.RolSolicitante;

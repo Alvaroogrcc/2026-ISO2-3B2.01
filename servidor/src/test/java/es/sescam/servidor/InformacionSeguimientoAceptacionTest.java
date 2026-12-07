@@ -2,7 +2,6 @@ package es.sescam.servidor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.EnumSet;
@@ -20,7 +19,6 @@ import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.Periodicidad;
 import es.sescam.servidor.model.Prioridad;
-import es.sescam.servidor.model.Seguimiento;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;

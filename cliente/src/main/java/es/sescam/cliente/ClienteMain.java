@@ -6,19 +6,11 @@ import es.sescam.cliente.view.VistaTexto;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
-import java.awt.Insets;
-import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -31,9 +23,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
-import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 
 import es.sescam.cliente.controller.AgendaMedicaController;
@@ -78,43 +68,21 @@ import es.sescam.cliente.controller.SolicitudPruebaController;
 import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.controller.UsuarioController;
 import es.sescam.cliente.controller.UsuarioControllerImpl;
-import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.AgendaMedicaDTO;
-import es.sescam.cliente.model.CitaDTO;
 import es.sescam.cliente.model.ExcepcionAgendaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
-import es.sescam.cliente.model.DoctorDTO;
-import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
 import es.sescam.cliente.model.EncuestaSatisfaccionDTO;
 import es.sescam.cliente.model.IncidenciaPacienteDTO;
-import es.sescam.cliente.model.EstadisticasGlobalesDTO;
-import es.sescam.cliente.model.EstadisticasMedicoDTO;
 import es.sescam.cliente.model.EstadoSolicitud;
-import es.sescam.cliente.model.FilaEstadisticaDTO;
 import es.sescam.cliente.model.RolEstadistica;
-import es.sescam.cliente.model.HorarioAtencionDTO;
-import es.sescam.cliente.model.HuecoAgendaDTO;
-import es.sescam.cliente.model.SolicitudEstadoDTO;
-import es.sescam.cliente.model.AntecedenteClinicoDTO;
-import es.sescam.cliente.model.FalloIntegracionDTO;
-import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.IncidenciaDTO;
-import es.sescam.cliente.model.InformacionSeguimientoDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
-import es.sescam.cliente.model.InformeOperativoDTO;
-import es.sescam.cliente.model.ListaEsperaDTO;
 import es.sescam.cliente.model.MensajeIntegracionDTO;
-import es.sescam.cliente.model.NotificacionDTO;
 import es.sescam.cliente.model.OperacionAdmision;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.RegistroRealizacionDTO;
-import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PeriodicidadDTO;
-import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.PrioridadSolicitud;
-import es.sescam.cliente.model.ProtocoloDTO;
-import es.sescam.cliente.model.ReglaSeguimientoDTO;
-import es.sescam.cliente.model.SeguimientoDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoMensajeIntegracion;
 import es.sescam.cliente.model.TipoPruebaDTO;
@@ -143,27 +111,7 @@ import es.sescam.cliente.service.UsuarioApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Sesion;
 import es.sescam.cliente.service.auth.Solicitante;
-import es.sescam.cliente.view.AuditoriaView;
-import es.sescam.cliente.view.AgendaMedicaView;
-import es.sescam.cliente.view.CitaView;
-import es.sescam.cliente.view.DoctorView;
-import es.sescam.cliente.view.EstadisticaGlobalView;
-import es.sescam.cliente.view.EstadisticaMedicoView;
-import es.sescam.cliente.view.EstadoSolicitudesView;
-import es.sescam.cliente.view.HistorialPruebasView;
-import es.sescam.cliente.view.IncidenciaEncuestaView;
-import es.sescam.cliente.view.InformeClinicoView;
-import es.sescam.cliente.view.InformeOperativoView;
-import es.sescam.cliente.view.InformacionSeguimientoView;
-import es.sescam.cliente.view.IntegracionHospitalariaView;
-import es.sescam.cliente.view.ListaEsperaView;
 import es.sescam.cliente.view.LoginDialog;
-import es.sescam.cliente.view.NotificacionView;
-import es.sescam.cliente.view.PacienteView;
-import es.sescam.cliente.view.ParametrosMaestrosView;
-import es.sescam.cliente.view.RegistroRealizacionView;
-import es.sescam.cliente.view.SeguimientoView;
-import es.sescam.cliente.view.SolicitudPruebaView;
 
 /**
  * Punto de entrada de la aplicación de escritorio del SESCAM.
@@ -713,10 +661,6 @@ public final class ClienteMain {
         return sesion.rol() == RolSolicitante.ADMINISTRADOR;
     }
 
-    private boolean esMedico() {
-        return sesion.rol() == RolSolicitante.DOCTOR;
-    }
-
     private boolean esPaciente() {
         return sesion.rol() == RolSolicitante.PACIENTE;
     }
@@ -956,4 +900,3 @@ public final class ClienteMain {
      * Acción disponible en una pestaña del menú principal.
      */
 }
-
