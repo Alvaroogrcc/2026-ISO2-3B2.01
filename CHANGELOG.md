@@ -10,11 +10,14 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 - Refactorización de la suite de pruebas (issue #94): eliminado test vacío
   `ArranqueTest`, divididas las clases gigantes `NotificacionServiceImplTest`
-  (676 líneas → 6 clases) y `ListaEsperaServiceImplTest` (658 líneas → 4 clases),
-  extraídos dobles de prueba como clases independientes (`CitaRepositoryConNulo`,
+  (676 líneas → 6 clases), `ListaEsperaServiceImplTest` (658 líneas → 4 clases),
+  `EstadoSolicitudesServiceImplTest` (393 líneas → 4 clases) e
+  `InformacionSeguimientoServiceImplTest` (383 líneas → 3 clases), extraídos
+  dobles de prueba como clases independientes (`CitaRepositoryConNulo`,
   `CitaServiceEspia`, `ListaEsperaRepositoryFalso`), y parametrizadas las
-  validaciones repetidas con `@ParameterizedTest`. La suite pasa de 494 a 498
-  tests, todos en verde, sin eliminar ni relajar ninguna comprobación.
+  validaciones repetidas con `@ParameterizedTest` y `@ValueSource`. La suite
+  pasa de 494 a 500 tests, todos en verde, sin eliminar ni relajar ninguna
+  comprobación.
 
 ## [0.3.0] - 07/12/2026
 
