@@ -61,5 +61,3 @@ Se aclara que estos roles indican quién tiene más peso o la última palabra en
 Se acuerda continuar al día siguiente para empezar a trabajar con los casos de uso y la planificación.
 
 ---
-
-*Resumen elaborado a partir de una transcripción automática. Puede contener errores de reconocimiento de voz o de nombres.*

@@ -47,6 +47,7 @@ La demostración recorre los casos de uso implementados:
 | Registro de realización e incidencias de pruebas | CU-10 | `RegistroRealizacionController` |
 | Creación, firma, consulta e imágenes de informes | CU-09 | `InformeClinicoController` |
 | Consulta y filtrado de pistas de auditoría | CU-19 | `AuditoriaController` |
+| Integración con SSO, HCE, Admisión y RIS/PACS | CU-20 | `IntegracionHospitalariaController` |
 
 Al final se imprime el número de pistas de auditoría registradas. Cada etapa está
 aislada: si una falla, se muestra el mensaje y continúa la siguiente.
@@ -66,6 +67,7 @@ es.sescam.servidor
 ├── error/          AccesoDenegado, EntidadNoEncontrada, ValidacionIncorrecta
 ├── hce/            Historia clínica electrónica simulada
 ├── imagenes/       Servicio de imágenes simulado (RIS/PACS)
+├── integracion/    SSO, HCE, Admisión, RIS/PACS, validación y reintentos (CU-20)
 ├── model/          Entidades y enums del dominio (sin lógica)
 ├── repository/     Interfaces y implementaciones en memoria
 ├── seguridad/      Usuario, Rol, Permiso, ControlAcceso y SSO simulado
@@ -89,6 +91,10 @@ es.sescam.servidor
 - Los estados de cita se gestionan como cadenas (`PENDIENTE`, `CONFIRMADA`,
   `CANCELADA`, `REALIZADA`) para no alterar el modelo existente.
 - La persistencia es volátil: al terminar el proceso se pierden los datos.
+- La integración con SSO, HCE, Admisión y RIS/PACS es un stub de la Iteración 0:
+  los contratos, validadores y reintentos están preparados, pero los extremos y
+  credenciales corporativos se conectarán en la Iteración 5 y no se guardan en el
+  repositorio.
 
 ## Pruebas
 

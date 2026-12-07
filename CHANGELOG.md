@@ -6,6 +6,39 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.3.0] - 07/12/2026
+
+### Added
+
+- CU-03 (issue #22): historial de pruebas diagnósticas del paciente con consulta
+  de pruebas realizadas o informadas, detalle e informe asociado, acceso por DNI
+  del paciente y auditoría de cada consulta.
+- CU-08 (issue #27): consulta del estado de solicitudes y de la disponibilidad
+  de agendas del médico, con actualización del estado por admisión y auditoría
+  de cada consulta.
+- CU-16 (issue #35): informes operativos de ocupación de agendas, tiempos de
+  espera y cancelaciones, con exportación a CSV y auditoría de cada generación.
+- CU-21 (issue #40): estadísticas globales y reporte consolidado por módulo, rol,
+  tipo de prueba y estado, con filtros, exportación CSV y acceso exclusivo del
+  administrador.
+- CU-20 (issue #39): integración con sistemas hospitalarios mediante SSO
+  corporativo, HCE (HL7/FHIR), Admisión y RIS/PACS (DICOM), con validación de
+  esquemas antes de procesar, auditoría centralizada, registro de fallos y
+  reintentos automáticos.
+- Contratos de servidor `ServicioIntegracionHospitalaria`,
+  `ServicioSesionIntegracion`, `ValidadorEsquemaIntegracion`,
+  `FalloIntegracionRepository` e `IntegracionHospitalariaController`, con
+  implementaciones en memoria, validadores HL7/FHIR/DICOM y stubs de integración.
+- Contratos de cliente `IntegracionHospitalariaApiClient`,
+  `IntegracionHospitalariaController` e `IntegracionHospitalariaView`, DTOs de
+  integración y pestaña Swing «Integración hospitalaria».
+
+### Notes
+
+- La integración real con SSO, HCE, Admisión y RIS/PACS queda pendiente de la
+  Iteración 5: el repositorio solo contiene stubs y contratos, sin credenciales
+  ni extremos corporativos.
+
 ## [0.2.0] - 30/11/2026
 
 ### Added

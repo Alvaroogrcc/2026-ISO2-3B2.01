@@ -37,12 +37,19 @@ El menú *Funcionalidades* abre cada una de las pestañas:
 | Informes clínicos | CU-09 | `InformeClinicoController` |
 | Parámetros maestros | CU-17 | `ParametrosMaestrosController` |
 | Auditoría | CU-19 | `AuditoriaController` |
+| Integración hospitalaria | CU-20 | `IntegracionHospitalariaController` |
 
 En la parte superior se indica el **solicitante** (DNI y rol: `PACIENTE`, `DOCTOR`
 o `ADMINISTRADOR`). El rol cambia las operaciones permitidas por los contratos de
 la API. Cada pestaña tiene campos para los identificadores, botones para las
 operaciones del caso de uso y un área de resultados. Algunas operaciones incluyen
 datos de ejemplo ficticios para poder probarlas sin rellenar formularios largos.
+
+En la pestaña **Integración hospitalaria** el médico consulta antecedentes e
+imágenes y envía solicitudes (HL7) e informes (FHIR) a la HCE; el administrador
+sincroniza altas, modificaciones y bajas con Admisión y gestiona los fallos de
+integración con sus reintentos. La integración real se cableará en la Iteración 5;
+hasta entonces el cliente usa datos de demostración y valida los contratos.
 
 En la pestaña **Seguimientos** el médico programa con periodicidad
 (`DIARIA`, `SEMANAL`, `MENSUAL` o `TRIMESTRAL`), número de seguimientos y fecha de

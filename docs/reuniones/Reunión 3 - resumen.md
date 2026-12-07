@@ -77,4 +77,3 @@ Se acuerda llevar a la profesora las siguientes dudas:
 6. Dejar la planificación y la asignación de iteraciones para la siguiente reunión.
 ---
 
-*Resumen elaborado a partir de una transcripción automática. Puede contener errores de reconocimiento de voz o de nombres.*

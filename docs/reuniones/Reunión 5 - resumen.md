@@ -111,4 +111,3 @@ No se fija una reunión formal nueva. Se continuará en clase o en el laboratori
 
 ---
 
-*Resumen elaborado a partir de una transcripción automática. Puede contener errores de reconocimiento de voz o de nombres.*

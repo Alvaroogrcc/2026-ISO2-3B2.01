@@ -1,5 +1,6 @@
 package es.sescam.servidor;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
@@ -13,18 +14,34 @@ import es.sescam.servidor.admision.ServicioAdmisionStub;
 import es.sescam.servidor.autorizacion.ServicioAutorizacionClinicaStub;
 import es.sescam.servidor.catalogo.CatalogoPruebas;
 import es.sescam.servidor.catalogo.CatalogoPruebasStub;
+import es.sescam.servidor.controller.AgendaMedicaController;
+import es.sescam.servidor.controller.AgendaMedicaControllerImpl;
 import es.sescam.servidor.controller.AuditoriaController;
 import es.sescam.servidor.controller.AuditoriaControllerImpl;
 import es.sescam.servidor.controller.CitaController;
 import es.sescam.servidor.controller.CitaControllerImpl;
 import es.sescam.servidor.controller.DoctorController;
 import es.sescam.servidor.controller.DoctorControllerImpl;
+import es.sescam.servidor.controller.EstadisticaGlobalController;
+import es.sescam.servidor.controller.EstadisticaMedicoController;
+import es.sescam.servidor.controller.EstadisticaMedicoControllerImpl;
+import es.sescam.servidor.controller.EstadisticaGlobalControllerImpl;
+import es.sescam.servidor.controller.EstadoSolicitudesController;
+import es.sescam.servidor.controller.EstadoSolicitudesControllerImpl;
 import es.sescam.servidor.controller.GestionUsuariosController;
 import es.sescam.servidor.controller.GestionUsuariosControllerImpl;
+import es.sescam.servidor.controller.HistorialPruebasController;
+import es.sescam.servidor.controller.IncidenciaEncuestaController;
+import es.sescam.servidor.controller.IncidenciaEncuestaControllerImpl;
+import es.sescam.servidor.controller.HistorialPruebasControllerImpl;
 import es.sescam.servidor.controller.InformacionSeguimientoController;
 import es.sescam.servidor.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.servidor.controller.InformeClinicoController;
 import es.sescam.servidor.controller.InformeClinicoControllerImpl;
+import es.sescam.servidor.controller.InformeOperativoController;
+import es.sescam.servidor.controller.InformeOperativoControllerImpl;
+import es.sescam.servidor.controller.IntegracionHospitalariaController;
+import es.sescam.servidor.controller.IntegracionHospitalariaControllerImpl;
 import es.sescam.servidor.controller.ListaEsperaController;
 import es.sescam.servidor.controller.ListaEsperaControllerImpl;
 import es.sescam.servidor.controller.NotificacionController;
@@ -41,15 +58,35 @@ import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
 import es.sescam.servidor.hce.ServicioHCEStub;
 import es.sescam.servidor.imagenes.ServicioImagenesStub;
+import es.sescam.servidor.integracion.AntecedenteClinico;
+import es.sescam.servidor.integracion.ConstructorMensajesIntegracion;
+import es.sescam.servidor.integracion.FalloIntegracionRepositoryMemoria;
+import es.sescam.servidor.integracion.MensajeIntegracion;
+import es.sescam.servidor.integracion.OperacionAdmision;
+import es.sescam.servidor.integracion.PoliticaReintentos;
+import es.sescam.servidor.integracion.ProveedorAntecedentesHCEStub;
+import es.sescam.servidor.integracion.ServicioIntegracionHospitalariaImpl;
+import es.sescam.servidor.integracion.ServicioSesionIntegracionSSO;
+import es.sescam.servidor.integracion.ValidadorEsquemaIntegracionCompuesto;
+import es.sescam.servidor.model.AgendaMedica;
 import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
+import es.sescam.servidor.model.ExcepcionAgenda;
+import es.sescam.servidor.model.EncuestaSatisfaccion;
+import es.sescam.servidor.model.EntradaHistorialPrueba;
+import es.sescam.servidor.model.EstadisticasGlobales;
+import es.sescam.servidor.model.EstadisticasMedico;
+import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.RegistroAuditoria;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.EstadoSeguimiento;
+import es.sescam.servidor.model.IncidenciaPaciente;
 import es.sescam.servidor.model.HorarioAtencion;
+import es.sescam.servidor.model.HuecoAgenda;
 import es.sescam.servidor.model.Incidencia;
 import es.sescam.servidor.model.InformacionSeguimiento;
 import es.sescam.servidor.model.InformeClinico;
+import es.sescam.servidor.model.InformeOperativo;
 import es.sescam.servidor.model.ListaEspera;
 import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Notificacion;
@@ -62,12 +99,16 @@ import es.sescam.servidor.model.Protocolo;
 import es.sescam.servidor.model.RegistroRealizacion;
 import es.sescam.servidor.model.ReglaSeguimiento;
 import es.sescam.servidor.model.Seguimiento;
+import es.sescam.servidor.model.SolicitudEstado;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
 import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.repository.AgendaMedicaRepositoryMemoria;
 import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.DoctorRepositoryMemoria;
+import es.sescam.servidor.repository.EncuestaSatisfaccionRepositoryMemoria;
+import es.sescam.servidor.repository.IncidenciaPacienteRepositoryMemoria;
 import es.sescam.servidor.repository.IncidenciaRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
 import es.sescam.servidor.repository.ListaEsperaRepositoryMemoria;
@@ -85,14 +126,21 @@ import es.sescam.servidor.seguridad.ControlAccesoBasico;
 import es.sescam.servidor.seguridad.Rol;
 import es.sescam.servidor.seguridad.ServicioAutenticacionSSOMemoria;
 import es.sescam.servidor.seguridad.Usuario;
+import es.sescam.servidor.service.AgendaMedicaServiceImpl;
 import es.sescam.servidor.service.AuditoriaServiceImpl;
 import es.sescam.servidor.service.CitaService;
 import es.sescam.servidor.service.CitaServiceImpl;
 import es.sescam.servidor.service.DoctorServiceImpl;
 import es.sescam.servidor.service.FiltroAuditoria;
+import es.sescam.servidor.service.EstadisticaGlobalServiceImpl;
+import es.sescam.servidor.service.EstadisticaMedicoServiceImpl;
+import es.sescam.servidor.service.EstadoSolicitudesServiceImpl;
 import es.sescam.servidor.service.GestionUsuariosServiceImpl;
+import es.sescam.servidor.service.IncidenciaEncuestaServiceImpl;
+import es.sescam.servidor.service.HistorialPruebasServiceImpl;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 import es.sescam.servidor.service.InformeClinicoServiceImpl;
+import es.sescam.servidor.service.InformeOperativoServiceImpl;
 import es.sescam.servidor.service.ListaEsperaServiceImpl;
 import es.sescam.servidor.service.NotificacionServiceImpl;
 import es.sescam.servidor.service.PacienteServiceImpl;
@@ -119,19 +167,34 @@ public final class ServidorMain {
 
     private static final String SEPARADOR = "------------------------------------------------------------";
     private static final String TOKEN_ADMIN = "token-u-admin";
+    private static final String TOKEN_MEDICO = "token-u-medico";
+    private static final String TOKEN_ADMINISTRATIVO = "token-u-admision";
 
     private final AuditoriaServiceImpl auditoria = new AuditoriaServiceImpl(
             new AuditoriaRepositoryMemoria(Duration.ofDays(90)));
     private final ControlAcceso controlAcceso;
     private final ServicioAutenticacionSSOMemoria sso = new ServicioAutenticacionSSOMemoria();
+    private final ServicioSesionIntegracionSSO sesionesIntegracion =
+            new ServicioSesionIntegracionSSO(sso);
     private final CatalogoPruebas catalogo = new CatalogoPruebasStub();
     private final ServicioHCEStub servicioHCE = new ServicioHCEStub();
     private final ServicioAdmisionStub servicioAdmision = new ServicioAdmisionStub();
+    private final ServicioImagenesStub servicioImagenes = new ServicioImagenesStub();
+    private final ProveedorAntecedentesHCEStub proveedorAntecedentes =
+            new ProveedorAntecedentesHCEStub();
+    private final FalloIntegracionRepositoryMemoria fallosIntegracion =
+            new FalloIntegracionRepositoryMemoria();
 
+    private final AgendaMedicaRepositoryMemoria agendaMedicaRepository =
+            new AgendaMedicaRepositoryMemoria();
     private final CitaRepositoryMemoria citaRepository = new CitaRepositoryMemoria();
     private final DoctorRepositoryMemoria doctorRepository = new DoctorRepositoryMemoria();
     private final InformeClinicoRepositoryMemoria informeRepository = new InformeClinicoRepositoryMemoria();
     private final IncidenciaRepositoryMemoria incidenciaRepository = new IncidenciaRepositoryMemoria();
+    private final IncidenciaPacienteRepositoryMemoria incidenciaPacienteRepository =
+            new IncidenciaPacienteRepositoryMemoria();
+    private final EncuestaSatisfaccionRepositoryMemoria encuestaRepository =
+            new EncuestaSatisfaccionRepositoryMemoria();
     private final ListaEsperaRepositoryMemoria listaEsperaRepository = new ListaEsperaRepositoryMemoria();
     private final NotificacionRepositoryMemoria notificacionRepository = new NotificacionRepositoryMemoria();
     private final PacienteRepositoryMemoria pacienteRepository = new PacienteRepositoryMemoria();
@@ -150,12 +213,20 @@ public final class ServidorMain {
             new SolicitudPruebaRepositoryMemoria();
     private final UsuarioRepositoryMemoria usuarioRepository = new UsuarioRepositoryMemoria();
 
+    private final AgendaMedicaController agendaMedicaController;
     private final AuditoriaController auditoriaController;
     private final CitaController citaController;
     private final DoctorController doctorController;
+    private final EstadisticaGlobalController estadisticaGlobalController;
+    private final EstadisticaMedicoController estadisticaMedicoController;
+    private final EstadoSolicitudesController estadoSolicitudesController;
     private final GestionUsuariosController gestionUsuariosController;
+    private final HistorialPruebasController historialPruebasController;
+    private final IncidenciaEncuestaController incidenciaEncuestaController;
     private final InformacionSeguimientoController informacionSeguimientoController;
     private final InformeClinicoController informeController;
+    private final InformeOperativoController informeOperativoController;
+    private final IntegracionHospitalariaController integracionController;
     private final ListaEsperaController listaEsperaController;
     private final NotificacionController notificacionController;
     private final PacienteController pacienteController;
@@ -189,13 +260,33 @@ public final class ServidorMain {
         this.citaController = new CitaControllerImpl(citaService);
         this.doctorController = new DoctorControllerImpl(
                 new DoctorServiceImpl(doctorRepository));
+        this.estadoSolicitudesController = new EstadoSolicitudesControllerImpl(
+                new EstadoSolicitudesServiceImpl(solicitudRepository, doctorRepository,
+                        citaRepository, registroRepository, parametrosRepository, auditoria));
         this.gestionUsuariosController = new GestionUsuariosControllerImpl(
                 new GestionUsuariosServiceImpl(usuarioRepository, controlAcceso, auditoria),
                 controlAcceso);
+        this.historialPruebasController = new HistorialPruebasControllerImpl(
+                new HistorialPruebasServiceImpl(solicitudRepository, registroRepository,
+                        informeRepository, pacienteRepository, auditoria));
+        this.incidenciaEncuestaController = new IncidenciaEncuestaControllerImpl(
+                new IncidenciaEncuestaServiceImpl(incidenciaPacienteRepository, encuestaRepository,
+                        pacienteRepository, solicitudRepository, auditoria));
         this.informeController = new InformeClinicoControllerImpl(
                 new InformeClinicoServiceImpl(informeRepository, solicitudRepository,
-                        new ServicioImagenesStub(), servicioHCE,
+                        servicioImagenes, servicioHCE,
                         new ServicioAutorizacionClinicaStub(solicitudRepository), auditoria));
+        this.informeOperativoController = new InformeOperativoControllerImpl(
+                new InformeOperativoServiceImpl(doctorRepository, citaRepository,
+                        parametrosRepository, listaEsperaRepository, auditoria));
+        this.estadisticaGlobalController = new EstadisticaGlobalControllerImpl(
+                new EstadisticaGlobalServiceImpl(pacienteRepository, doctorRepository,
+                        usuarioRepository, solicitudRepository, citaRepository, informeRepository,
+                        notificacionRepository, listaEsperaRepository, seguimientoRepository,
+                        catalogo, auditoria));
+        this.estadisticaMedicoController = new EstadisticaMedicoControllerImpl(
+                new EstadisticaMedicoServiceImpl(doctorRepository, solicitudRepository,
+                        citaRepository, registroRepository, seguimientoRepository, auditoria));
         this.listaEsperaController = new ListaEsperaControllerImpl(
                 new ListaEsperaServiceImpl(listaEsperaRepository, solicitudRepository,
                         citaRepository, citaService, parametrosRepository, auditoria));
@@ -208,6 +299,9 @@ public final class ServidorMain {
                 new PacienteServiceImpl(pacienteRepository, auditoria, servicioAdmision));
         this.parametrosController = new ParametrosMaestrosControllerImpl(
                 new ParametrosMaestrosServiceImpl(parametrosRepository, auditoria));
+        this.agendaMedicaController = new AgendaMedicaControllerImpl(
+                new AgendaMedicaServiceImpl(agendaMedicaRepository, doctorRepository,
+                        citaRepository, auditoria));
         this.registroController = new RegistroRealizacionControllerImpl(
                 new RegistroRealizacionServiceImpl(registroRepository, incidenciaRepository,
                         citaRepository, solicitudRepository, auditoria));
@@ -221,19 +315,30 @@ public final class ServidorMain {
         this.solicitudController = new SolicitudPruebaControllerImpl(
                 new SolicitudPruebaServiceImpl(solicitudRepository, pacienteRepository,
                         doctorRepository, catalogo, servicioHCE, auditoria));
+        this.integracionController = new IntegracionHospitalariaControllerImpl(
+                new ServicioIntegracionHospitalariaImpl(sesionesIntegracion,
+                        new ValidadorEsquemaIntegracionCompuesto(), servicioHCE,
+                        proveedorAntecedentes, servicioAdmision, servicioImagenes, auditoria,
+                        fallosIntegracion, PoliticaReintentos.porDefecto(), Clock.systemUTC()));
 
         this.administrador = new Usuario("u-admin", "admin.demo", "Administrador Demo",
                 EnumSet.of(Rol.ADMINISTRADOR_SISTEMA));
         usuarioRepository.save(administrador);
         sso.registrarSesion(TOKEN_ADMIN, administrador);
+        sesionesIntegracion.registrarIdentidad(TOKEN_ADMIN, administrador);
 
-        this.medico = registrarUsuario("u-medico", "medico.demo", "Médico Demo", Rol.MEDICO);
+        this.medico = new Usuario("u-medico", "medico.demo", "Médico Demo",
+                "00000002B", EnumSet.of(Rol.MEDICO));
+        usuarioRepository.save(medico);
+        sso.registrarSesion(TOKEN_MEDICO, medico);
+        sesionesIntegracion.registrarIdentidad(TOKEN_MEDICO, medico);
         this.administrativo = registrarUsuario("u-admision", "admision.demo", "Admisión Demo",
                 Rol.ADMINISTRATIVO);
         this.usuarioPaciente = new Usuario("u-paciente", "paciente.demo", "Paciente Demo",
                 "00000001A", EnumSet.of(Rol.PACIENTE));
         usuarioRepository.save(usuarioPaciente);
         sso.registrarSesion("token-u-paciente", usuarioPaciente);
+        sesionesIntegracion.registrarIdentidad("token-u-paciente", usuarioPaciente);
     }
 
     /**
@@ -249,15 +354,23 @@ public final class ServidorMain {
         ejecutarEtapa("CU-12 Gestión de pacientes", this::demoPacientes);
         ejecutarEtapa("CU-01/CU-02 Gestión de médicos", this::demoDoctores);
         ejecutarEtapa("CU-17 Parámetros maestros", this::demoParametros);
+        ejecutarEtapa("CU-14 Configuración de agendas médicas", this::demoAgendasMedicas);
         ejecutarEtapa("CU-06 Prescripción de pruebas", this::demoSolicitudes);
         ejecutarEtapa("CU-01/CU-13 Gestión de citas", this::demoCitas);
+        ejecutarEtapa("CU-08 Estado de solicitudes y agendas", this::demoEstadoSolicitudes);
         ejecutarEtapa("CU-10 Registrar realización de la prueba", this::demoRealizacion);
         ejecutarEtapa("CU-15 Listas de espera", this::demoListasEspera);
+        ejecutarEtapa("CU-16 Informes operativos", this::demoInformesOperativos);
+        ejecutarEtapa("CU-21 Estadísticas globales y reportes", this::demoEstadisticasGlobales);
+        ejecutarEtapa("CU-11 Estadísticas del médico", this::demoEstadisticasMedico);
         ejecutarEtapa("CU-07 Programación de seguimientos", this::demoSeguimientos);
         ejecutarEtapa("CU-05 Información de seguimiento", this::demoInformacionSeguimiento);
         ejecutarEtapa("CU-09 Informes clínicos e imágenes", this::demoInformes);
+        ejecutarEtapa("CU-03 Historial de pruebas diagnósticas", this::demoHistorialPruebas);
         ejecutarEtapa("CU-02 Notificaciones y recordatorios", this::demoNotificaciones);
         ejecutarEtapa("CU-19 Auditoría de actividades y accesos", this::demoAuditoria);
+        ejecutarEtapa("CU-20 Integración con sistemas hospitalarios",
+                this::demoIntegracionHospitalaria);
 
         System.out.println(SEPARADOR);
         System.out.println("Pistas de auditoría registradas: "
@@ -329,6 +442,40 @@ public final class ServidorMain {
         System.out.println("  Parámetro de prioridad configurado con id: " + parametro.getId());
         System.out.println("  Niveles de prioridad disponibles: "
                 + parametrosController.listarNivelesPrioridad(administrador));
+    }
+
+    private void demoAgendasMedicas() {
+        Doctor doctor = Objects.requireNonNull(doctorController.listarDoctores().stream().findFirst()
+                .orElse(null), "médico de demostración");
+        LocalDate fecha = LocalDate.now().plusDays(14);
+
+        AgendaMedica agenda = agendaMedicaController.crearAgenda(administrativo,
+                new AgendaMedica(null, doctor.getId(), fecha, LocalTime.of(9, 0),
+                        LocalTime.of(12, 0), 6, true));
+        System.out.println("  Agenda creada con id: " + agenda.getId() + " (" + agenda.getFecha()
+                + " de " + agenda.getHoraInicio() + " a " + agenda.getHoraFin()
+                + ", capacidad " + agenda.getCapacidad() + ")");
+
+        ExcepcionAgenda excepcion = agendaMedicaController.bloquearExcepcion(administrativo,
+                new ExcepcionAgenda(null, doctor.getId(), fecha, fecha, "Vacaciones demo"));
+        System.out.println("  Bloqueo por vacaciones con id: " + excepcion.getId());
+
+        System.out.println("  Agendas del médico: "
+                + agendaMedicaController.listarAgendas(administrativo, doctor.getId()).size());
+        System.out.println("  Excepciones del médico: "
+                + agendaMedicaController.listarExcepciones(administrativo, doctor.getId()).size());
+        System.out.println("  Franjas disponibles en el día bloqueado: "
+                + agendaMedicaController.consultarDisponibilidad(administrativo, doctor.getId(),
+                        fecha, fecha).size());
+
+        agendaMedicaController.eliminarExcepcion(administrativo, excepcion.getId());
+        List<HuecoAgenda> disponibilidad = agendaMedicaController.consultarDisponibilidad(
+                administrativo, doctor.getId(), fecha, fecha);
+        if (!disponibilidad.isEmpty()) {
+            HuecoAgenda hueco = disponibilidad.get(0);
+            System.out.println("  Tras retirar el bloqueo: " + hueco.getSlotsLibres()
+                    + " huecos libres de " + hueco.getSlotsTotales());
+        }
     }
 
     private void demoSolicitudes() {
@@ -444,6 +591,80 @@ public final class ServidorMain {
         System.out.println("  Cita cancelada: " + cancelada.getEstado());
     }
 
+    private void demoEstadoSolicitudes() {
+        List<SolicitudEstado> solicitudes = estadoSolicitudesController
+                .listarMisSolicitudes(medico);
+        System.out.println("  Solicitudes del médico: " + solicitudes.size());
+        solicitudes.stream()
+                .filter(solicitud -> solicitud.getEstado() == EstadoSolicitud.PENDIENTE)
+                .findFirst()
+                .ifPresent(solicitud -> {
+                    SolicitudEstado actualizada = estadoSolicitudesController.actualizarEstado(
+                            administrativo, solicitud.getSolicitudId(), EstadoSolicitud.CITADA);
+                    System.out.println("  Estado actualizado: solicitud "
+                            + solicitud.getSolicitudId() + " -> " + actualizada.getEstado());
+                });
+        List<SolicitudEstado> actualizadas = estadoSolicitudesController
+                .listarMisSolicitudes(medico);
+        if (!actualizadas.isEmpty()) {
+            System.out.println("  Primera solicitud: "
+                    + actualizadas.get(0).getSolicitudId() + " ["
+                    + actualizadas.get(0).getEstado() + "]");
+        }
+        LocalDate lunes = LocalDate.of(2026, 11, 30);
+        List<HuecoAgenda> agenda = estadoSolicitudesController
+                .listarDisponibilidadAgenda(medico, lunes, lunes);
+        if (agenda.isEmpty()) {
+            System.out.println("  Sin agenda configurada para el periodo.");
+        } else {
+            HuecoAgenda hueco = agenda.get(0);
+            System.out.println("  Agenda " + hueco.getFecha() + ": " + hueco.getSlotsLibres()
+                    + " huecos libres de " + hueco.getSlotsTotales());
+        }
+    }
+
+    private void demoInformesOperativos() {
+        LocalDate hoy = LocalDate.now();
+        LocalDate desde = hoy.minusDays(7);
+        LocalDate hasta = hoy.plusDays(7);
+        InformeOperativo ocupacion = informeOperativoController.generarOcupacion(
+                administrativo, desde, hasta);
+        System.out.println("  Ocupación: " + ocupacion.getFilas().size() + " filas");
+        InformeOperativo espera = informeOperativoController.generarTiemposEspera(
+                administrativo, desde, hasta);
+        System.out.println("  Tiempos de espera: " + espera.getFilas().size() + " filas");
+        InformeOperativo cancelaciones = informeOperativoController.generarCancelaciones(
+                administrativo, desde, hasta);
+        System.out.println("  Cancelaciones: " + cancelaciones.getFilas().size() + " filas");
+        String csv = informeOperativoController.exportar(administrativo, ocupacion);
+        System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
+    }
+
+    private void demoEstadisticasMedico() {
+        LocalDate hoy = LocalDate.now();
+        EstadisticasMedico estadisticas = estadisticaMedicoController.obtenerEstadisticas(
+                medico, hoy.minusDays(30), hoy.plusDays(30));
+        System.out.println("  Médico: " + estadisticas.getDoctorNombre());
+        System.out.println("  Solicitudes: " + estadisticas.getTotalSolicitudes()
+                + " (espera media días: " + estadisticas.getTiempoEsperaMedioDias() + ")");
+        System.out.println("  Recursos analizados: " + estadisticas.getUsoRecursos().size());
+        System.out.println("  Adherencia seguimiento: " + estadisticas.getPorcentajeAdherencia()
+                + "% (" + estadisticas.getSeguimientosAdheridos() + "/"
+                + estadisticas.getTotalSeguimientos() + ")");
+    }
+
+    private void demoEstadisticasGlobales() {
+        LocalDate hoy = LocalDate.now();
+        EstadisticasGlobales globales = estadisticaGlobalController.obtenerEstadisticas(
+                administrador, hoy.minusDays(7), hoy.plusDays(7), null, null, null);
+        System.out.println("  Filas del reporte: " + globales.getFilas().size());
+        EstadisticasGlobales citas = estadisticaGlobalController.obtenerEstadisticas(
+                administrador, hoy.minusDays(7), hoy.plusDays(7), "CITAS", null, null);
+        System.out.println("  Filas de citas: " + citas.getFilas().size());
+        String csv = estadisticaGlobalController.exportar(administrador, globales);
+        System.out.println("  Exportación CSV: " + (csv.isBlank() ? "vacía" : "generada"));
+    }
+
     private void demoRealizacion() {
         SolicitudPrueba solicitud = Objects.requireNonNull(
                 solicitudController.listarPendientes(medico).stream().findFirst().orElse(null),
@@ -526,6 +747,65 @@ public final class ServidorMain {
                 + servicioHCE.getInformesEnviados().size());
     }
 
+    private void demoHistorialPruebas() {
+        Paciente paciente = Objects.requireNonNull(
+                pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
+                "paciente de demostración");
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream()
+                .filter(actual -> !informeRepository.findBySolicitudId(actual.getId()).isEmpty())
+                .findFirst()
+                .orElseGet(() -> solicitudRepository.findAll().stream().findFirst().orElse(null));
+        if (solicitud == null) {
+            System.out.println("  No hay solicitudes de demostración para el historial.");
+            return;
+        }
+        solicitud.setEstado(EstadoSolicitud.INFORMADA);
+        solicitudRepository.save(solicitud);
+        if (registroRepository.findBySolicitudId(solicitud.getId()).isEmpty()) {
+            registroRepository.save(new RegistroRealizacion(null, null, solicitud.getId(),
+                    paciente.getId(), "REALIZADA", Instant.now(), null));
+        }
+        List<EntradaHistorialPrueba> historial =
+                historialPruebasController.listarMisPruebas(usuarioPaciente);
+        System.out.println("  Pruebas en el historial: " + historial.size());
+        if (!historial.isEmpty()) {
+            EntradaHistorialPrueba primera = historial.get(0);
+            System.out.println("  Primera prueba: " + primera.getTipoPruebaNombre()
+                    + " (" + primera.getEstado() + ")");
+            EntradaHistorialPrueba detalle = historialPruebasController.obtenerDetalle(
+                    usuarioPaciente, primera.getSolicitudId());
+            System.out.println("  Informe disponible: "
+                    + (detalle.getInformeContenido() != null));
+        }
+    }
+
+    private void demoIncidenciasEncuestas() {
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        IncidenciaPaciente incidencia = new IncidenciaPaciente();
+        incidencia.setSolicitudId(solicitud == null ? null : solicitud.getId());
+        incidencia.setCategoria("Atenci?n");
+        incidencia.setDescripcion("Incidencia de demostraci?n registrada por el paciente");
+        IncidenciaPaciente registrada = incidenciaEncuestaController.registrarIncidencia(
+                usuarioPaciente, incidencia);
+        System.out.println("  Incidencia registrada con seguimiento: " + registrada.getId()
+                + " (" + registrada.getEstado() + ")");
+        System.out.println("  Incidencias visibles para administraci?n: "
+                + incidenciaEncuestaController.listarIncidencias(administrativo).size());
+        IncidenciaPaciente actualizada = incidenciaEncuestaController.cambiarEstadoIncidencia(
+                administrativo, registrada.getId(), es.sescam.servidor.model.EstadoIncidencia.EN_REVISION);
+        System.out.println("  Estado actualizado: " + actualizada.getEstado());
+
+        if (solicitud != null) {
+            EncuestaSatisfaccion encuesta = new EncuestaSatisfaccion();
+            encuesta.setSolicitudId(solicitud.getId());
+            encuesta.setPuntuacion(5);
+            encuesta.setComentario("Atenci?n correcta en la prueba de demostraci?n");
+            EncuestaSatisfaccion guardada = incidenciaEncuestaController.responderEncuesta(
+                    usuarioPaciente, encuesta);
+            System.out.println("  Encuesta registrada para solicitud " + guardada.getSolicitudId());
+        }
+    }
+
     private void demoNotificaciones() {
         Paciente paciente = Objects.requireNonNull(
                 pacienteController.buscarPacientePorDni(administrativo, "00000001A").orElse(null),
@@ -605,11 +885,50 @@ public final class ServidorMain {
         System.out.println("  Política de retención aplicada: 90 días (configurada en el arranque)");
     }
 
+    private void demoIntegracionHospitalaria() {
+        List<AntecedenteClinico> antecedentes = integracionController.obtenerAntecedentes(medico,
+                TOKEN_MEDICO, 1L);
+        System.out.println("  Antecedentes recuperados de la HCE (stub): " + antecedentes.size());
+
+        SolicitudPrueba solicitud = solicitudRepository.findAll().stream().findFirst().orElse(null);
+        if (solicitud != null) {
+            integracionController.enviarSolicitud(medico, TOKEN_MEDICO, solicitud);
+            System.out.println("  Solicitud " + solicitud.getId()
+                    + " enviada a la HCE como mensaje HL7 2.5.1");
+        }
+
+        InformeClinico informe = informeRepository.findAll().stream().findFirst().orElse(null);
+        if (informe != null) {
+            integracionController.enviarInforme(medico, TOKEN_MEDICO, informe);
+            System.out.println("  Informe " + informe.getId()
+                    + " enviado a la HCE como recurso FHIR R4");
+        }
+
+        Paciente paciente = pacienteController.buscarPacientePorDni(administrativo, "00000001A")
+                .orElse(null);
+        if (paciente != null) {
+            integracionController.sincronizarPaciente(administrativo, TOKEN_ADMINISTRATIVO,
+                    paciente, OperacionAdmision.MODIFICACION);
+            System.out.println("  Datos demográficos del paciente " + paciente.getId()
+                    + " sincronizados con Admisión");
+            MensajeIntegracion mensajeDicom = ConstructorMensajesIntegracion.estudioDICOM(
+                    "1.2.840.113619.2.55.3.604688.1", "1.2.840.113619.2.55.3.604688.1.1",
+                    "1.2.840.113619.2.55.3.604688.1.1.1", "RX");
+            System.out.println("  Imágenes del estudio en el RIS/PACS (stub): "
+                    + integracionController.listarImagenes(medico, TOKEN_MEDICO, mensajeDicom)
+                            .size());
+        }
+
+        System.out.println("  Fallos de integración registrados: "
+                + integracionController.consultarFallos(administrador, TOKEN_ADMIN).size());
+    }
+
     private Usuario registrarUsuario(String id, String nombreUsuario, String nombreCompleto, Rol rol) {
         Usuario usuario = Objects.requireNonNull(gestionUsuariosController.crearUsuario(
                 administrador, id, nombreUsuario, nombreCompleto, EnumSet.of(rol)),
                 "usuario de demostración");
         sso.registrarSesion("token-" + id, usuario);
+        sesionesIntegracion.registrarIdentidad("token-" + id, usuario);
         return usuario;
     }
 

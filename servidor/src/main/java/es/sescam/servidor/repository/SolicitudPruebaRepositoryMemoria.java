@@ -70,6 +70,20 @@ public class SolicitudPruebaRepositoryMemoria implements SolicitudPruebaReposito
     }
 
     @Override
+    public List<SolicitudPrueba> findByDoctorId(Long doctorId) {
+        List<SolicitudPrueba> encontradas = new ArrayList<>();
+        if (doctorId == null) {
+            return encontradas;
+        }
+        for (SolicitudPrueba solicitud : solicitudes.values()) {
+            if (solicitud.getDoctor() != null && doctorId.equals(solicitud.getDoctor().getId())) {
+                encontradas.add(solicitud);
+            }
+        }
+        return encontradas;
+    }
+
+    @Override
     public List<SolicitudPrueba> findByEstado(EstadoSolicitud estado) {
         List<SolicitudPrueba> encontradas = new ArrayList<>();
         if (estado == null) {

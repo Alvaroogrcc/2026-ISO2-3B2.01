@@ -198,12 +198,22 @@ ampliarán a medida que se cierren los issues de cada iteración.
 | RF-17 | CU-17 | `servidor`, `cliente` | `ParametrosMaestrosServiceTest`, `ParametrosMaestrosControllerTest`, `ParametrosMaestrosRepositoryMemoriaTest`, `ConfigurarParametrosMaestrosClienteTest`, `ConfigurarParametrosMaestrosCoberturaTest` |
 | RF-13 | CU-13 | `servidor`, `cliente` | `GestionCitasServiceTest`, `GestionCitasControllerTest`, `GestionCitasClienteTest`, `CitaControllerClienteTest` |
 | RF-10 | CU-10 | `servidor`, `cliente` | `RegistroRealizacionServiceTest`, `RegistroRealizacionControllerTest`, `RegistroRealizacionClienteTest` |
+| RF-20 | CU-20 | `servidor`, `cliente` | Pendiente de pruebas |
 
 La fila de **RF-10 → CU-10** verifica los criterios de aceptación de la issue
 #29: el médico registra la realización efectiva, documenta incidencias vinculadas
 a la prueba y al paciente, la cita pasa a `REALIZADA` y se conservan la fecha y
 hora de realización. También cubre el control de acceso por rol, las validaciones
 y la auditoría de todos los accesos a datos clínicos (RNF-SEG-01 y RNF-SEG-02).
+
+La fila de **RF-20 → CU-20** verifica los criterios de aceptación de la issue
+#39 sobre los stubs de la Iteración 0: autenticación SSO y propagación de
+identidad, intercambio de antecedentes, solicitudes e informes con la HCE
+(HL7/FHIR), sincronización demográfica y de altas/bajas con Admisión, acceso a
+estudios del RIS/PACS (DICOM), validación de esquemas antes de procesar, rechazo
+de mensajes no conformes sin datos parciales, auditoría de cada acceso clínico,
+registro de fallos con reintentos automáticos y rechazo de tokens caducados,
+revocados o de usuarios desactivados (RNF-FUN-02, RNF-SEG-02 y RNF-SEG-03).
 
 ## Convenciones de trabajo
 

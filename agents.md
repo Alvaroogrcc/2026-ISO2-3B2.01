@@ -156,7 +156,7 @@ Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcion
 - **Pull request:** a `develop`, con `Closes #NN` en la descripción y la etiqueta **`ai-assisted`** si has generado código.
 - **CI en verde obligatorio** antes de fusionar. Si falla, corrige; no desactives comprobaciones.
 - **Versionado (SemVer):** cada iteración sube la MINOR (v0.1.0, v0.2.0, v0.3.0); la **v1.0.0 es la entrega final** con interfaces congeladas. PATCH = corrección sin tocar interfaces; MINOR = añadir compatible; **MAJOR = romper algo que otros usan** (lo deciden Víctor y Abraham). Cada módulo Maven lleva su propia versión.
-- **Versiones simples:** no se usa `-SNAPSHOT`. Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release.
+- **Versiones con snapshot en desarrollo:** `develop` usa `-SNAPSHOT` (`0.3.0-SNAPSHOT` en el padre y `1.21.0-SNAPSHOT` en los módulos). Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release. La rama `release/X.Y.Z` elimina el sufijo `-SNAPSHOT` y fija la versión publicada.
 - **Hitos:** v0.1.0 (23/11), v0.2.0 (30/11), v0.3.0 (04/12), v1.0.0-rc.1 (09/12), v1.0.0 (15/12).
 - Cada tag anotado en `main` publica `MODULES.md` con las versiones de cada artefacto y el `CHANGELOG.md` (*Keep a Changelog*).
 
