@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.PacienteDTO;
-import es.sescam.cliente.service.PacienteApiClient;
+import es.sescam.cliente.service.api.PacienteApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.PacienteView;
+import es.sescam.cliente.view.contratos.PacienteView;
 
 /**
  * Implementación del controlador de presentación de pacientes.

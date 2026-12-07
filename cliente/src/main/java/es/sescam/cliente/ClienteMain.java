@@ -1,8 +1,8 @@
 package es.sescam.cliente;
 
-import es.sescam.cliente.view.PanelFuncionalidad;
-import es.sescam.cliente.view.PanelFuncionalidad.Accion;
-import es.sescam.cliente.view.VistaTexto;
+import es.sescam.cliente.view.componentes.PanelFuncionalidad;
+import es.sescam.cliente.view.componentes.PanelFuncionalidad.Accion;
+import es.sescam.cliente.view.componentes.VistaTexto;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
@@ -87,31 +87,31 @@ import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoMensajeIntegracion;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.http.ApiClienteProxy;
-import es.sescam.cliente.service.AuditoriaApiClient;
-import es.sescam.cliente.service.AgendaMedicaApiClient;
-import es.sescam.cliente.service.CitaApiClient;
-import es.sescam.cliente.service.DoctorApiClient;
-import es.sescam.cliente.service.EstadisticaGlobalApiClient;
-import es.sescam.cliente.service.EstadisticaMedicoApiClient;
-import es.sescam.cliente.service.EstadoSolicitudesApiClient;
-import es.sescam.cliente.service.HistorialPruebasApiClient;
-import es.sescam.cliente.service.IncidenciaEncuestaApiClient;
-import es.sescam.cliente.service.InformeClinicoApiClient;
-import es.sescam.cliente.service.InformeOperativoApiClient;
-import es.sescam.cliente.service.InformacionSeguimientoApiClient;
-import es.sescam.cliente.service.IntegracionHospitalariaApiClient;
-import es.sescam.cliente.service.ListaEsperaApiClient;
-import es.sescam.cliente.service.NotificacionApiClient;
-import es.sescam.cliente.service.PacienteApiClient;
-import es.sescam.cliente.service.ParametrosMaestrosApiClient;
-import es.sescam.cliente.service.RegistroRealizacionApiClient;
-import es.sescam.cliente.service.SeguimientoApiClient;
-import es.sescam.cliente.service.SolicitudPruebaApiClient;
-import es.sescam.cliente.service.UsuarioApiClient;
+import es.sescam.cliente.service.api.AuditoriaApiClient;
+import es.sescam.cliente.service.api.AgendaMedicaApiClient;
+import es.sescam.cliente.service.api.CitaApiClient;
+import es.sescam.cliente.service.api.DoctorApiClient;
+import es.sescam.cliente.service.api.EstadisticaGlobalApiClient;
+import es.sescam.cliente.service.api.EstadisticaMedicoApiClient;
+import es.sescam.cliente.service.api.EstadoSolicitudesApiClient;
+import es.sescam.cliente.service.api.HistorialPruebasApiClient;
+import es.sescam.cliente.service.api.IncidenciaEncuestaApiClient;
+import es.sescam.cliente.service.api.InformeClinicoApiClient;
+import es.sescam.cliente.service.api.InformeOperativoApiClient;
+import es.sescam.cliente.service.api.InformacionSeguimientoApiClient;
+import es.sescam.cliente.service.api.IntegracionHospitalariaApiClient;
+import es.sescam.cliente.service.api.ListaEsperaApiClient;
+import es.sescam.cliente.service.api.NotificacionApiClient;
+import es.sescam.cliente.service.api.PacienteApiClient;
+import es.sescam.cliente.service.api.ParametrosMaestrosApiClient;
+import es.sescam.cliente.service.api.RegistroRealizacionApiClient;
+import es.sescam.cliente.service.api.SeguimientoApiClient;
+import es.sescam.cliente.service.api.SolicitudPruebaApiClient;
+import es.sescam.cliente.service.api.UsuarioApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Sesion;
 import es.sescam.cliente.service.auth.Solicitante;
-import es.sescam.cliente.view.LoginDialog;
+import es.sescam.cliente.view.componentes.LoginDialog;
 
 /**
  * Punto de entrada de la aplicación de escritorio del SESCAM.

@@ -8,8 +8,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
-import es.sescam.servidor.admision.ServicioAdmisionStub;
-import es.sescam.servidor.autorizacion.ServicioAutorizacionClinicaStub;
+import es.sescam.servidor.integracion.stubs.admision.ServicioAdmisionStub;
+import es.sescam.servidor.seguridad.autorizacion.ServicioAutorizacionClinicaStub;
 import es.sescam.servidor.catalogo.CatalogoPruebas;
 import es.sescam.servidor.catalogo.CatalogoPruebasStub;
 import es.sescam.servidor.controller.AgendaMedicaController;
@@ -54,8 +54,8 @@ import es.sescam.servidor.controller.SeguimientoController;
 import es.sescam.servidor.controller.SeguimientoControllerImpl;
 import es.sescam.servidor.controller.SolicitudPruebaController;
 import es.sescam.servidor.controller.SolicitudPruebaControllerImpl;
-import es.sescam.servidor.hce.ServicioHCEStub;
-import es.sescam.servidor.imagenes.ServicioImagenesStub;
+import es.sescam.servidor.integracion.stubs.hce.ServicioHCEStub;
+import es.sescam.servidor.integracion.stubs.imagenes.ServicioImagenesStub;
 import es.sescam.servidor.integracion.FalloIntegracionRepositoryMemoria;
 import es.sescam.servidor.integracion.PoliticaReintentos;
 import es.sescam.servidor.integracion.ProveedorAntecedentesHCEStub;
@@ -77,7 +77,7 @@ import es.sescam.servidor.model.Prioridad;
 import es.sescam.servidor.model.Protocolo;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
-import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificacionesStub;
 import es.sescam.servidor.repository.AgendaMedicaRepositoryMemoria;
 import es.sescam.servidor.repository.AuditoriaRepositoryMemoria;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
@@ -217,7 +217,6 @@ public class ConfiguracionServidor {
     public final Doctor medicoDemo;
     public final TipoPrueba tipoPruebaDemo;
     public final SolicitudPrueba solicitudDemo;
-    public final SolicitudPrueba solicitudPendienteDemo;
     public final Cita citaDemo;
     public final InformeClinico informeDemo;
 
@@ -372,7 +371,7 @@ public class ConfiguracionServidor {
         pendiente.setIndicacionClinica("Revisión pendiente de demostración");
         pendiente.setJustificacion("Datos ficticios de demostración");
         pendiente.setConsentimientoInformadoAceptado(false);
-        this.solicitudPendienteDemo = solicitudController.prescribir(medico, pendiente);
+        solicitudController.prescribir(medico, pendiente);
 
         this.citaDemo = citaController.crearCita(new Cita(null, manana, LocalTime.of(10, 0),
                 "PENDIENTE", pacienteDemo, medicoDemo));

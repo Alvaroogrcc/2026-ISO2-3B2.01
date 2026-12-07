@@ -19,9 +19,9 @@ import org.junit.jupiter.api.Test;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 
-import es.sescam.cliente.service.CitaApiClient;
-import es.sescam.cliente.service.ListaEsperaApiClient;
-import es.sescam.cliente.service.PacienteApiClient;
+import es.sescam.cliente.service.api.CitaApiClient;
+import es.sescam.cliente.service.api.ListaEsperaApiClient;
+import es.sescam.cliente.service.api.PacienteApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

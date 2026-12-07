@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.EstadoSeguimiento;
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
-import es.sescam.cliente.service.InformacionSeguimientoApiClient;
-import es.sescam.cliente.service.InformacionSeguimientoApiClientDemo;
+import es.sescam.cliente.service.api.InformacionSeguimientoApiClient;
+import es.sescam.cliente.soporte.InformacionSeguimientoApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

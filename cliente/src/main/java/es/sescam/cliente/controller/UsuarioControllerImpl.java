@@ -4,10 +4,10 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.UsuarioDTO;
-import es.sescam.cliente.service.UsuarioApiClient;
+import es.sescam.cliente.service.api.UsuarioApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.UsuarioView;
+import es.sescam.cliente.view.contratos.UsuarioView;
 
 /**
  * Implementación del controlador de usuarios, roles y permisos (CU-18).

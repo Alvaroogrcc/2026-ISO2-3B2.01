@@ -5,10 +5,10 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.NotificacionDTO;
-import es.sescam.cliente.service.NotificacionApiClient;
+import es.sescam.cliente.service.api.NotificacionApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.NotificacionView;
+import es.sescam.cliente.view.contratos.NotificacionView;
 
 /**
  * Implementación del controlador de presentación de notificaciones (CU-02).

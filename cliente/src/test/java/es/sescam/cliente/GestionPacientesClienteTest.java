@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.model.PacienteDTO;
-import es.sescam.cliente.service.PacienteApiClient;
-import es.sescam.cliente.service.PacienteApiClientDemo;
+import es.sescam.cliente.service.api.PacienteApiClient;
+import es.sescam.cliente.soporte.PacienteApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.PacienteView;
+import es.sescam.cliente.view.contratos.PacienteView;
 
 class GestionPacientesClienteTest {
 

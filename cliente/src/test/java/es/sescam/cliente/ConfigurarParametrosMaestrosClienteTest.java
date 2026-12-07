@@ -18,13 +18,13 @@ import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
-import es.sescam.cliente.service.ParametrosMaestrosApiClient;
-import es.sescam.cliente.service.ParametrosMaestrosApiClientDemo;
+import es.sescam.cliente.service.api.ParametrosMaestrosApiClient;
+import es.sescam.cliente.soporte.ParametrosMaestrosApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.ParametrosMaestrosView;
+import es.sescam.cliente.view.contratos.ParametrosMaestrosView;
 
 /**
  * Pruebas de aceptación del cliente para RF-17 → CU-17 → módulo cliente v0.1.0 (issue #36).

@@ -16,13 +16,13 @@ import es.sescam.cliente.controller.RegistroRealizacionController;
 import es.sescam.cliente.controller.RegistroRealizacionControllerImpl;
 import es.sescam.cliente.model.IncidenciaDTO;
 import es.sescam.cliente.model.RegistroRealizacionDTO;
-import es.sescam.cliente.service.RegistroRealizacionApiClient;
-import es.sescam.cliente.service.RegistroRealizacionApiClientDemo;
+import es.sescam.cliente.service.api.RegistroRealizacionApiClient;
+import es.sescam.cliente.soporte.RegistroRealizacionApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.RegistroRealizacionView;
+import es.sescam.cliente.view.contratos.RegistroRealizacionView;
 
 /**
  * Pruebas del CU-10 en la capa cliente, usando dobles de la API y de la vista.

@@ -36,7 +36,7 @@ import es.sescam.servidor.model.Prioridad;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoNotificacion;
 import es.sescam.servidor.model.TipoPrueba;
-import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificacionesStub;
 import es.sescam.servidor.repository.CitaRepository;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;

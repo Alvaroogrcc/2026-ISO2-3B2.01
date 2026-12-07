@@ -13,12 +13,12 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.HistorialPruebasController;
 import es.sescam.cliente.controller.HistorialPruebasControllerImpl;
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
-import es.sescam.cliente.service.HistorialPruebasApiClient;
+import es.sescam.cliente.service.api.HistorialPruebasApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.HistorialPruebasView;
+import es.sescam.cliente.view.contratos.HistorialPruebasView;
 
 class HistorialPruebasControllerTest {
 

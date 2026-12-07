@@ -5,10 +5,10 @@ import java.util.Objects;
 
 import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
-import es.sescam.cliente.service.AuditoriaApiClient;
+import es.sescam.cliente.service.api.AuditoriaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.AuditoriaView;
+import es.sescam.cliente.view.contratos.AuditoriaView;
 
 /**
  * Implementación del controlador de presentación de la auditoría (CU-19).

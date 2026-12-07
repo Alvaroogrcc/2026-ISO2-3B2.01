@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
 import es.sescam.cliente.model.RolEstadistica;
-import es.sescam.cliente.service.EstadisticaGlobalApiClient;
-import es.sescam.cliente.service.EstadisticaGlobalApiClientDemo;
+import es.sescam.cliente.service.api.EstadisticaGlobalApiClient;
+import es.sescam.cliente.soporte.EstadisticaGlobalApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

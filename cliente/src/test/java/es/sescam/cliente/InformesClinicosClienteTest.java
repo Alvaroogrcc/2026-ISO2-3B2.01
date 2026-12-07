@@ -13,13 +13,13 @@ import es.sescam.cliente.controller.InformeClinicoController;
 import es.sescam.cliente.controller.InformeClinicoControllerImpl;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
-import es.sescam.cliente.service.InformeClinicoApiClient;
-import es.sescam.cliente.service.InformeClinicoApiClientDemo;
+import es.sescam.cliente.service.api.InformeClinicoApiClient;
+import es.sescam.cliente.soporte.InformeClinicoApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformeClinicoView;
+import es.sescam.cliente.view.contratos.InformeClinicoView;
 
 class InformesClinicosClienteTest {
 

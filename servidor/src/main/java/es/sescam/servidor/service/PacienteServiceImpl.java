@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import es.sescam.servidor.admision.ServicioAdmision;
+import es.sescam.servidor.integracion.stubs.admision.ServicioAdmision;
 import es.sescam.servidor.auditoria.Auditoria;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;

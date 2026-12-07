@@ -30,11 +30,11 @@ es.sescam.servidor
 ├── repository/     interfaces + implementaciones en memoria
 ├── service/        reglas de negocio
 ├── controller/     puerta de entrada de los servicios
-├── seguridad/      SSO simulado, roles y permisos
+├── seguridad/      SSO simulado, roles, permisos y autorización clínica
 ├── auditoria/      pistas de auditoría
-├── integracion/    stubs HCE/HL7/FHIR/DICOM y reintentos
+├── integracion/    contratos, validadores y stubs (SSO, HCE, Admisión, RIS/PACS)
 ├── config/         ConfiguracionServidor (grafo de dependencias y datos demo)
-└── http/           ServidorHttp, Router y contrato JSON
+└── http/           ServidorHttp, enrutador y contrato JSON
 ```
 
 `ConfiguracionServidor` es el punto de composición que comparten la demo y el

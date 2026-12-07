@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
-import es.sescam.cliente.service.HistorialPruebasApiClient;
+import es.sescam.cliente.service.api.HistorialPruebasApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.HistorialPruebasView;
+import es.sescam.cliente.view.contratos.HistorialPruebasView;
 
 /**
  * Implementación del controlador de presentación del historial de pruebas

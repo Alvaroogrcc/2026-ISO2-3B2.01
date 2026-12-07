@@ -13,9 +13,6 @@ import es.sescam.servidor.config.ConfiguracionServidor;
  */
 public final class ServidorHttpMain {
 
-    private ServidorHttpMain() {
-    }
-
     /**
      * Arranca el servidor y espera hasta que se detiene el proceso.
      *

@@ -6,10 +6,10 @@ import java.util.Objects;
 
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
-import es.sescam.cliente.service.InformeClinicoApiClient;
+import es.sescam.cliente.service.api.InformeClinicoApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformeClinicoView;
+import es.sescam.cliente.view.contratos.InformeClinicoView;
 
 /**
  * Implementación del controlador de presentación de informes clínicos.

@@ -7,10 +7,10 @@ import java.util.Objects;
 import java.util.function.Supplier;
 
 import es.sescam.cliente.model.CitaDTO;
-import es.sescam.cliente.service.CitaApiClient;
+import es.sescam.cliente.service.api.CitaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.CitaView;
+import es.sescam.cliente.view.contratos.CitaView;
 
 public class CitaControllerImpl implements CitaController {
 

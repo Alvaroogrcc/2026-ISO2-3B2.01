@@ -8,10 +8,10 @@ import java.util.function.Supplier;
 import es.sescam.cliente.model.PeriodicidadDTO;
 import es.sescam.cliente.model.ReglaSeguimientoDTO;
 import es.sescam.cliente.model.SeguimientoDTO;
-import es.sescam.cliente.service.SeguimientoApiClient;
+import es.sescam.cliente.service.api.SeguimientoApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.SeguimientoView;
+import es.sescam.cliente.view.contratos.SeguimientoView;
 
 /**
  * Implementación del controlador de seguimientos del cliente (CU-07).

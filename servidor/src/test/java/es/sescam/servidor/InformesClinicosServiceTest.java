@@ -12,12 +12,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.servidor.auditoria.AuditoriaStub;
-import es.sescam.servidor.autorizacion.ServicioAutorizacionClinicaStub;
+import es.sescam.servidor.seguridad.autorizacion.ServicioAutorizacionClinicaStub;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
 import es.sescam.servidor.error.ValidacionIncorrecta;
-import es.sescam.servidor.hce.ServicioHCEStub;
-import es.sescam.servidor.imagenes.ServicioImagenesStub;
+import es.sescam.servidor.integracion.stubs.hce.ServicioHCEStub;
+import es.sescam.servidor.integracion.stubs.imagenes.ServicioImagenesStub;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.InformeClinico;

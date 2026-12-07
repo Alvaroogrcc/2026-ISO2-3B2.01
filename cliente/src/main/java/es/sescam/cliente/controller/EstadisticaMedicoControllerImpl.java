@@ -3,10 +3,10 @@ package es.sescam.cliente.controller;
 import java.time.LocalDate;
 import java.util.Objects;
 
-import es.sescam.cliente.service.EstadisticaMedicoApiClient;
+import es.sescam.cliente.service.api.EstadisticaMedicoApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.EstadisticaMedicoView;
+import es.sescam.cliente.view.contratos.EstadisticaMedicoView;
 
 /**
  * Implementación del controlador de presentación de estadísticas del médico (CU-11).

@@ -9,8 +9,8 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.InformeOperativoDTO;
-import es.sescam.cliente.service.InformeOperativoApiClient;
-import es.sescam.cliente.service.InformeOperativoApiClientDemo;
+import es.sescam.cliente.service.api.InformeOperativoApiClient;
+import es.sescam.cliente.soporte.InformeOperativoApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

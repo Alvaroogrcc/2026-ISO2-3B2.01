@@ -24,9 +24,6 @@ public final class ConstructorMensajesIntegracion {
     private static final String VERSION_FHIR = "R4";
     private static final String VERSION_DICOM = "2024e";
 
-    private ConstructorMensajesIntegracion() {
-    }
-
     /**
      * Construye un mensaje HL7 ORM de solicitud de prueba.
      *

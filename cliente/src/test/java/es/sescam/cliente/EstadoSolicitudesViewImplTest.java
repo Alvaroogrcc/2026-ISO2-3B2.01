@@ -10,8 +10,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.HuecoAgendaDTO;
 import es.sescam.cliente.model.SolicitudEstadoDTO;
-import es.sescam.cliente.view.EstadoSolicitudesView;
-import es.sescam.cliente.view.EstadoSolicitudesViewImpl;
+import es.sescam.cliente.view.contratos.EstadoSolicitudesView;
+import es.sescam.cliente.soporte.EstadoSolicitudesViewImpl;
 
 class EstadoSolicitudesViewImplTest {
 

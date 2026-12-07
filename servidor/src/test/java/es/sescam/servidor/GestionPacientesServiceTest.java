@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import es.sescam.servidor.admision.ServicioAdmisionStub;
+import es.sescam.servidor.integracion.stubs.admision.ServicioAdmisionStub;
 import es.sescam.servidor.auditoria.AuditoriaStub;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;

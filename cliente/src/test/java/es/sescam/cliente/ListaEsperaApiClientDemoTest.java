@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.ListaEsperaDTO;
 import es.sescam.cliente.model.PrioridadSolicitud;
-import es.sescam.cliente.service.ListaEsperaApiClient;
-import es.sescam.cliente.service.ListaEsperaApiClientDemo;
+import es.sescam.cliente.service.api.ListaEsperaApiClient;
+import es.sescam.cliente.soporte.ListaEsperaApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

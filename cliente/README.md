@@ -21,12 +21,19 @@ es.sescam.cliente
 ├── ClienteMain.java  ventana principal y cableado
 ├── controller/       controladores de presentación
 ├── model/            DTO del contrato JSON
-├── service/          interfaces *ApiClient y clientes HTTP
+├── service/
+│   ├── api/          interfaces *ApiClient
 │   ├── auth/         Solicitante, Sesion y RolSolicitante
 │   ├── error/        ApiError y ApiException
 │   └── http/         ApiClienteProxy y SesionCliente
-└── view/             LoginDialog, PanelFuncionalidad, TablaResultados y *View
+└── view/
+    ├── contratos/    interfaces *View
+    └── componentes/  LoginDialog, PanelFuncionalidad,
+                       TablaResultados y VistaTexto
 ```
+
+Los dobles de prueba (`*ApiClientDemo`, `*ViewImpl`, `*ViewSwing`) están en
+`cliente/src/test/java/es/sescam/cliente/soporte/`.
 
 El cliente **no** importa clases del servidor: intercambia DTO por JSON. El token
 SSO viaja en `Authorization: Bearer <token>`.

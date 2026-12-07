@@ -14,13 +14,13 @@ import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
-import es.sescam.cliente.service.SolicitudPruebaApiClient;
-import es.sescam.cliente.service.SolicitudPruebaApiClientDemo;
+import es.sescam.cliente.service.api.SolicitudPruebaApiClient;
+import es.sescam.cliente.soporte.SolicitudPruebaApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.SolicitudPruebaView;
+import es.sescam.cliente.view.contratos.SolicitudPruebaView;
 
 class PrescribirPruebasClienteTest {
 

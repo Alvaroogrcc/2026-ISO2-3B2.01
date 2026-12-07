@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
-import es.sescam.cliente.service.AuditoriaApiClient;
-import es.sescam.cliente.service.AuditoriaApiClientDemo;
+import es.sescam.cliente.service.api.AuditoriaApiClient;
+import es.sescam.cliente.soporte.AuditoriaApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;

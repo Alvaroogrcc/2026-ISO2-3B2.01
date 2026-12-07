@@ -8,8 +8,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
-import es.sescam.cliente.service.HistorialPruebasApiClient;
-import es.sescam.cliente.service.HistorialPruebasApiClientDemo;
+import es.sescam.cliente.service.api.HistorialPruebasApiClient;
+import es.sescam.cliente.soporte.HistorialPruebasApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
