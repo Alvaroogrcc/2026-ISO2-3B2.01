@@ -1,7 +1,7 @@
 # 2026-ISO2-3B2.01
 
 <p align="center">
-  <img src="docs/img/logo_v2.jpg" alt="SESCAM Logo" width="200" style="border-radius: 20px;" />
+  <img src="docs/img/logo.jpg" alt="SESCAM Logo" width="200" style="border-radius: 20px;" />
 </p>
 
 <p align="center">
@@ -10,15 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="#-sistema-integral-de-gestión-de-radiodiagnóstico-e-imagen-médica-sescam">🏥 Sistema</a> ·
-  <a href="#-equipo">👥 Equipo</a> ·
-  <a href="#-tipos-de-usuario">👤 Usuarios</a> ·
-  <a href="#-catálogo-de-tipos-de-prueba">🧪 Catálogo</a> ·
-  <a href="#-metodología-proceso-unificado-de-desarrollo-pud">📋 Metodología</a> ·
-  <a href="#-gestión-de-configuración-git-flow">🌿 Git Flow</a> ·
-  <a href="#-entregables">📦 Entregables</a> ·
-  <a href="#-documentación-del-proyecto">📄 Docs</a> ·
-  <a href="#-reglas-de-contribución">🔒 Contribución</a>
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki">🏥 Sistema</a> ·
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki/Equipo-y-roles">👥 Equipo</a> ·
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki/Requisitos-y-casos-de-uso">👤 Usuarios</a> ·
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki/Calidad">🧪 Calidad</a> ·
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki/Decisiones">📋 Decisiones</a> ·
+  <a href="https://github.com/Alvaroogrcc/2026-ISO2-3B2.01/wiki/Planificaci%C3%B3n">🌿 Planificación</a> 
 </p>
 
 ---
