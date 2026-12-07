@@ -2,123 +2,29 @@ package es.sescam.servidor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.Instant;
 import java.time.LocalDate;
-import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import es.sescam.servidor.auditoria.AuditoriaStub;
-import es.sescam.servidor.catalogo.CatalogoPruebas;
-import es.sescam.servidor.catalogo.CatalogoPruebasStub;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
 import es.sescam.servidor.error.ValidacionIncorrecta;
-import es.sescam.servidor.model.EstadoReglaSeguimiento;
 import es.sescam.servidor.model.EstadoSeguimiento;
 import es.sescam.servidor.model.InformacionSeguimiento;
-import es.sescam.servidor.model.Paciente;
-import es.sescam.servidor.model.Periodicidad;
-import es.sescam.servidor.model.Protocolo;
-import es.sescam.servidor.model.ReglaSeguimiento;
-import es.sescam.servidor.model.Seguimiento;
-import es.sescam.servidor.repository.PacienteRepositoryMemoria;
-import es.sescam.servidor.repository.ParametrosMaestrosRepositoryMemoria;
-import es.sescam.servidor.repository.ReglaSeguimientoRepositoryMemoria;
-import es.sescam.servidor.repository.SeguimientoRepositoryMemoria;
 import es.sescam.servidor.seguridad.Rol;
 import es.sescam.servidor.seguridad.Usuario;
-import es.sescam.servidor.service.InformacionSeguimientoService;
 import es.sescam.servidor.service.InformacionSeguimientoServiceImpl;
 
 /**
- * Pruebas unitarias del servicio de información de seguimiento (CU-05).
+ * Pruebas de listado, detalle, control de acceso, revisiones programadas,
+ * auditoría y constructor del servicio de información de seguimiento (CU-05).
  */
-class InformacionSeguimientoServiceImplTest {
-
-    private static final LocalDate INICIO = LocalDate.of(2026, 12, 1);
-    private static final String RECOMENDACION_GENERICA =
-            "Consulte con su médico para conocer las recomendaciones de esta prueba.";
-
-    private SeguimientoRepositoryMemoria seguimientoRepository;
-    private ReglaSeguimientoRepositoryMemoria reglaRepository;
-    private PacienteRepositoryMemoria pacienteRepository;
-    private ParametrosMaestrosRepositoryMemoria parametrosRepository;
-    private CatalogoPruebas catalogo;
-    private AuditoriaStub auditoria;
-    private InformacionSeguimientoService servicio;
-
-    private Paciente pacienteAna;
-    private Paciente pacienteLuis;
-    private ReglaSeguimiento reglaAna;
-    private Seguimiento seguimientoAna1;
-    private Seguimiento seguimientoAna2;
-    private Seguimiento seguimientoAna3;
-    private Seguimiento seguimientoLuis;
-
-    private Usuario usuarioAna;
-    private Usuario usuarioLuis;
-    private Usuario medico;
-    private Usuario administrativo;
-    private Usuario administrador;
-    private Usuario sinRol;
-
-    @BeforeEach
-    void setUp() {
-        seguimientoRepository = new SeguimientoRepositoryMemoria();
-        reglaRepository = new ReglaSeguimientoRepositoryMemoria();
-        pacienteRepository = new PacienteRepositoryMemoria();
-        parametrosRepository = new ParametrosMaestrosRepositoryMemoria();
-        catalogo = new CatalogoPruebasStub();
-        auditoria = new AuditoriaStub();
-        servicio = new InformacionSeguimientoServiceImpl(seguimientoRepository, reglaRepository,
-                pacienteRepository, catalogo, parametrosRepository, auditoria);
-
-        pacienteAna = pacienteRepository.save(new Paciente(null, "Ana", "Lopez", "11111111H",
-                LocalDate.of(1980, 1, 15), "600000001", "ana@example.invalid",
-                "Calle Ficticia, 1", "HC-DEMO-0001"));
-        pacienteLuis = pacienteRepository.save(new Paciente(null, "Luis", "Perez", "22222222J",
-                LocalDate.of(1975, 5, 20), "600000002", "luis@example.invalid",
-                "Calle Ficticia, 2", "HC-DEMO-0002"));
-
-        parametrosRepository.saveProtocolo(new Protocolo(null, 1L, "Protocolo RX",
-                "Descripción del protocolo", "1. Paso uno; 2. Paso dos", true));
-
-        reglaAna = reglaRepository.save(new ReglaSeguimiento(null, 1L, pacienteAna.getId(), 1L, 1L,
-                Periodicidad.MENSUAL, 3, INICIO, EstadoReglaSeguimiento.ACTIVA, "u-medico",
-                Instant.now()));
-        seguimientoAna1 = guardar(reglaAna.getId(), 11L, pacienteAna.getId(), 2,
-                INICIO.plusDays(30), EstadoSeguimiento.PENDIENTE);
-        seguimientoAna2 = guardar(reglaAna.getId(), 12L, pacienteAna.getId(), 1,
-                INICIO, EstadoSeguimiento.PENDIENTE);
-        seguimientoAna3 = guardar(reglaAna.getId(), 13L, pacienteAna.getId(), 3,
-                INICIO.plusDays(60), EstadoSeguimiento.CANCELADO);
-
-        ReglaSeguimiento reglaLuis = reglaRepository.save(new ReglaSeguimiento(null, 2L,
-                pacienteLuis.getId(), 1L, 1L, Periodicidad.MENSUAL, 1, INICIO,
-                EstadoReglaSeguimiento.ACTIVA, "u-medico", Instant.now()));
-        seguimientoLuis = guardar(reglaLuis.getId(), 21L, pacienteLuis.getId(), 1, INICIO,
-                EstadoSeguimiento.PENDIENTE);
-
-        usuarioAna = new Usuario("u-ana", "ana.demo", "Ana Demo", "11111111H",
-                EnumSet.of(Rol.PACIENTE));
-        usuarioLuis = new Usuario("u-luis", "luis.demo", "Luis Demo", "22222222J",
-                EnumSet.of(Rol.PACIENTE));
-        medico = new Usuario("u-medico", "medico.demo", "Médico Demo",
-                EnumSet.of(Rol.MEDICO));
-        administrativo = new Usuario("u-admision", "admision.demo", "Admisión Demo",
-                EnumSet.of(Rol.ADMINISTRATIVO));
-        administrador = new Usuario("u-admin", "admin.demo", "Administrador Demo",
-                EnumSet.of(Rol.ADMINISTRADOR_SISTEMA));
-        sinRol = new Usuario("u-sin-rol", "sin.rol", "Sin Rol", Collections.emptySet());
-    }
+class InformacionSeguimientoListadoTest extends InformacionSeguimientoServiceTestBase {
 
     @Test
     void elPacienteConsultaSusSeguimientosOrdenadosPorFecha() {
@@ -232,77 +138,6 @@ class InformacionSeguimientoServiceImplTest {
     }
 
     @Test
-    void usaElProtocoloCuandoExisteParaConstruirLasRecomendaciones() {
-        InformacionSeguimiento informacion =
-                servicio.obtenerDetalle(usuarioAna, seguimientoAna2.getId());
-
-        assertEquals("Descripción del protocolo 1. Paso uno; 2. Paso dos",
-                informacion.getRecomendaciones());
-    }
-
-    @Test
-    void usaLosDatosDelCatalogoCuandoNoHayProtocolo() {
-        Seguimiento seguimiento = guardarConRegla(pacienteAna.getId(), 2L, 2L,
-                INICIO.plusDays(90), EstadoSeguimiento.PENDIENTE);
-
-        InformacionSeguimiento informacion =
-                servicio.obtenerDetalle(usuarioAna, seguimiento.getId());
-
-        assertEquals("TAC abdominal con contraste", informacion.getTipoPruebaNombre());
-        assertEquals("Ayuno de 6 horas y analítica renal reciente. "
-                + "Comprobar función renal y alergias al contraste",
-                informacion.getRecomendaciones());
-        assertEquals("Ayuno de 6 horas y analítica renal reciente.",
-                informacion.getPreparacionPrevia());
-        assertEquals("Comprobar función renal y alergias al contraste",
-                informacion.getRequisitosSeguridad());
-    }
-
-    @Test
-    void usaUnTextoGenericoCuandoNoHayDatosSuficientes() {
-        Seguimiento sinCatalogo = guardarConRegla(pacienteAna.getId(), 99L, 3L,
-                INICIO.plusDays(120), EstadoSeguimiento.PENDIENTE);
-        InformacionSeguimiento informacionSinCatalogo =
-                servicio.obtenerDetalle(usuarioAna, sinCatalogo.getId());
-        assertEquals(RECOMENDACION_GENERICA, informacionSinCatalogo.getRecomendaciones());
-        assertNull(informacionSinCatalogo.getTipoPruebaNombre());
-        assertNull(informacionSinCatalogo.getPreparacionPrevia());
-        assertNull(informacionSinCatalogo.getRequisitosSeguridad());
-
-        Seguimiento sinTipo = guardarConRegla(pacienteAna.getId(), null, 3L,
-                INICIO.plusDays(150), EstadoSeguimiento.PENDIENTE);
-        assertEquals(RECOMENDACION_GENERICA,
-                servicio.obtenerDetalle(usuarioAna, sinTipo.getId()).getRecomendaciones());
-
-        Seguimiento sinRegla = guardar(999L, null, pacienteAna.getId(), 1,
-                INICIO.plusDays(180), EstadoSeguimiento.PENDIENTE);
-        InformacionSeguimiento informacionSinRegla =
-                servicio.obtenerDetalle(usuarioAna, sinRegla.getId());
-        assertEquals(RECOMENDACION_GENERICA, informacionSinRegla.getRecomendaciones());
-        assertNull(informacionSinRegla.getTipoPruebaId());
-        assertNull(informacionSinRegla.getTipoPruebaNombre());
-
-        Seguimiento sinReglaId = guardar(null, null, pacienteAna.getId(), 1,
-                INICIO.plusDays(240), EstadoSeguimiento.PENDIENTE);
-        assertEquals(RECOMENDACION_GENERICA,
-                servicio.obtenerDetalle(usuarioAna, sinReglaId.getId()).getRecomendaciones());
-    }
-
-    @Test
-    void unProtocoloSinTextoUsaElTextoGenerico() {
-        parametrosRepository.saveProtocolo(new Protocolo(null, 3L, "Protocolo vacío", null,
-                "   ", true));
-        Seguimiento seguimiento = guardarConRegla(pacienteAna.getId(), 3L, 3L,
-                INICIO.plusDays(210), EstadoSeguimiento.PENDIENTE);
-
-        InformacionSeguimiento informacion =
-                servicio.obtenerDetalle(usuarioAna, seguimiento.getId());
-
-        assertEquals(RECOMENDACION_GENERICA, informacion.getRecomendaciones());
-        assertEquals("Resonancia magnética lumbar", informacion.getTipoPruebaNombre());
-    }
-
-    @Test
     void losDatosSeRefrescanTrasReprogramarUnSeguimiento() {
         LocalDate nuevaFecha = LocalDate.of(2030, 1, 10);
         seguimientoAna2.setFechaPrevista(nuevaFecha);
@@ -365,19 +200,5 @@ class InformacionSeguimientoServiceImplTest {
         assertThrows(NullPointerException.class, () -> new InformacionSeguimientoServiceImpl(
                 seguimientoRepository, reglaRepository, pacienteRepository, catalogo,
                 parametrosRepository, null));
-    }
-
-    private Seguimiento guardar(Long reglaId, Long citaId, Long pacienteId, int orden,
-            LocalDate fecha, EstadoSeguimiento estado) {
-        return seguimientoRepository.save(new Seguimiento(null, reglaId, citaId, pacienteId,
-                orden, fecha, estado));
-    }
-
-    private Seguimiento guardarConRegla(Long pacienteId, Long tipoPruebaId, Long solicitudId,
-            LocalDate fecha, EstadoSeguimiento estado) {
-        ReglaSeguimiento regla = reglaRepository.save(new ReglaSeguimiento(null, solicitudId,
-                pacienteId, 1L, tipoPruebaId, Periodicidad.MENSUAL, 1, fecha,
-                EstadoReglaSeguimiento.ACTIVA, "u-medico", Instant.now()));
-        return guardar(regla.getId(), null, pacienteId, 1, fecha, estado);
     }
 }
