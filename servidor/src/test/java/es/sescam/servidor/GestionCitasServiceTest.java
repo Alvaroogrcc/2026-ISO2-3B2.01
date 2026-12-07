@@ -178,6 +178,45 @@ class GestionCitasServiceTest {
                 () -> servicio.cancelarCita(1L, null));
     }
 
+    @Test
+    void pacienteConfirmaSuPropiaCita() {
+        Cita pendiente = repositorio.save(citaPendiente());
+        Usuario paciente = new Usuario("p-1", "pac", "Pac", "123", EnumSet.of(Rol.PACIENTE));
+
+        Cita confirmada = servicio.confirmarCita(pendiente.getId(), paciente);
+
+        assertEquals("CONFIRMADA", confirmada.getEstado());
+        assertTrue(auditoria.getEventos().get(0).contains("CONFIRMAR"));
+    }
+
+    @Test
+    void pacienteSolicitaCambioDeSuCita() {
+        Cita confirmada = repositorio.save(citaConEstado("CONFIRMADA"));
+        Usuario paciente = new Usuario("p-1", "pac", "Pac", "123", EnumSet.of(Rol.PACIENTE));
+        LocalDate nuevaFecha = FECHA.plusDays(3);
+        LocalTime nuevaHora = HORA.plusHours(2);
+
+        Cita cambio = servicio.solicitarCambioCita(confirmada.getId(), nuevaFecha, nuevaHora,
+                "Me viene mejor otro día", paciente);
+
+        assertEquals("CAMBIO_SOLICITADO", cambio.getEstado());
+        assertEquals(nuevaFecha, cambio.getFechaSolicitada());
+        assertEquals(nuevaHora, cambio.getHoraSolicitada());
+        assertEquals("Me viene mejor otro día", cambio.getMotivoCambio());
+        assertTrue(auditoria.getEventos().stream().anyMatch(e -> e.contains("SOLICITAR_CAMBIO")));
+    }
+
+    @Test
+    void pacienteNoPuedeOperarSobreCitaAjena() {
+        Cita pendiente = repositorio.save(citaPendiente());
+        Usuario otroPaciente = new Usuario("p-2", "otro", "Otro", "999", EnumSet.of(Rol.PACIENTE));
+
+        assertThrows(AccesoDenegado.class,
+                () -> servicio.confirmarCita(pendiente.getId(), otroPaciente));
+        assertThrows(AccesoDenegado.class,
+                () -> servicio.cancelarCita(pendiente.getId(), otroPaciente));
+    }
+
     private Cita citaPendiente() {
         return citaConEstado("PENDIENTE");
     }

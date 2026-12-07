@@ -9,8 +9,8 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.ListaEsperaDTO;
-import es.sescam.cliente.view.ListaEsperaView;
-import es.sescam.cliente.view.ListaEsperaViewImpl;
+import es.sescam.cliente.view.contratos.ListaEsperaView;
+import es.sescam.cliente.soporte.ListaEsperaViewImpl;
 
 /**
  * Pruebas de la vista de listas de espera sin interfaz gráfica (CU-15).

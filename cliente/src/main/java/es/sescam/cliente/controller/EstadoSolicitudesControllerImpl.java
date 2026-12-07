@@ -7,10 +7,10 @@ import java.util.Objects;
 import es.sescam.cliente.model.EstadoSolicitud;
 import es.sescam.cliente.model.HuecoAgendaDTO;
 import es.sescam.cliente.model.SolicitudEstadoDTO;
-import es.sescam.cliente.service.EstadoSolicitudesApiClient;
+import es.sescam.cliente.service.api.EstadoSolicitudesApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.EstadoSolicitudesView;
+import es.sescam.cliente.view.contratos.EstadoSolicitudesView;
 
 /**
  * Implementación del controlador de presentación del estado de solicitudes y

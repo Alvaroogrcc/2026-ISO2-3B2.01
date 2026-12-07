@@ -13,12 +13,12 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.InformeOperativoController;
 import es.sescam.cliente.controller.InformeOperativoControllerImpl;
 import es.sescam.cliente.model.InformeOperativoDTO;
-import es.sescam.cliente.service.InformeOperativoApiClient;
+import es.sescam.cliente.service.api.InformeOperativoApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformeOperativoView;
+import es.sescam.cliente.view.contratos.InformeOperativoView;
 
 class InformeOperativoControllerTest {
 

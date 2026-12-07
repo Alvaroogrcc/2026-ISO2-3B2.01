@@ -15,12 +15,12 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.NotificacionController;
 import es.sescam.cliente.controller.NotificacionControllerImpl;
 import es.sescam.cliente.model.NotificacionDTO;
-import es.sescam.cliente.service.NotificacionApiClient;
+import es.sescam.cliente.service.api.NotificacionApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.NotificacionView;
+import es.sescam.cliente.view.contratos.NotificacionView;
 
 /**
  * Pruebas del controlador de presentación de notificaciones (CU-02).

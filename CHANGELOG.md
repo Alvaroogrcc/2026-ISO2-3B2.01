@@ -6,6 +6,34 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Added
+
+- Servidor HTTP/JSON real sobre `com.sun.net.httpserver`, con autenticación por
+  token SSO, contrato de errores 400/401/403/404/500 y endpoints por recurso
+  (`POST /api/v1/{recurso}/{operacion}`).
+- DTO restaurados en `cliente/model`; el servidor construye el JSON en su
+  frontera sin depender de clases del cliente y sin módulo `comun`.
+- Clientes API reales en el cliente mediante `ApiClienteProxy` sobre
+  `java.net.http.HttpClient`; los antiguos stubs quedan como `*ApiClientDemo`
+  para pruebas sin red.
+- Datos de demostración en el arranque del servidor (paciente, médico, catálogo,
+  agenda, cita, solicitudes e informe).
+- Pestaña «Incidencias y encuestas» (CU-04) en el cliente y valores de
+  demostración por defecto en los formularios.
+- Pruebas de integración HTTP del servidor y del proxy cliente.
+- Login con tres usuarios demo agrupados por rol y pestañas filtradas.
+- Tabla de resultados y pestaña de detalle en todos los paneles.
+- CU-01 paciente: confirmar cita, solicitar cambio y cancelar.
+- CU-13: aceptar o rechazar solicitudes de cambio de cita.
+- CU-18: pestaña de usuarios, roles y permisos.
+- Admisión asumida por el Administrador en la demo.
+
+### Changed
+
+- El cliente ya no simula las respuestas: las peticiones viajan al servidor por
+  HTTP y el token del panel de identidad se envía en `Authorization`.
+- Versión del producto `0.3.1` y de los módulos `1.22.0`.
+
 ## [0.3.0] - 07/12/2026
 
 ### Added

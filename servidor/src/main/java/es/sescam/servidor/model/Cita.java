@@ -11,6 +11,9 @@ public class Cita {
     private String estado;
     private Paciente paciente;
     private Doctor doctor;
+    private LocalDate fechaSolicitada;
+    private LocalTime horaSolicitada;
+    private String motivoCambio;
 
     public Cita() {
     }
@@ -70,5 +73,29 @@ public class Cita {
 
     public void setDoctor(Doctor doctor) {
         this.doctor = doctor;
+    }
+
+    public LocalDate getFechaSolicitada() {
+        return fechaSolicitada;
+    }
+
+    public void setFechaSolicitada(LocalDate fechaSolicitada) {
+        this.fechaSolicitada = fechaSolicitada;
+    }
+
+    public LocalTime getHoraSolicitada() {
+        return horaSolicitada;
+    }
+
+    public void setHoraSolicitada(LocalTime horaSolicitada) {
+        this.horaSolicitada = horaSolicitada;
+    }
+
+    public String getMotivoCambio() {
+        return motivoCambio;
+    }
+
+    public void setMotivoCambio(String motivoCambio) {
+        this.motivoCambio = motivoCambio;
     }
 }

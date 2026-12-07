@@ -16,13 +16,13 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.model.CitaDTO;
-import es.sescam.cliente.service.CitaApiClient;
-import es.sescam.cliente.service.CitaApiClientRest;
+import es.sescam.cliente.service.api.CitaApiClient;
+import es.sescam.cliente.soporte.CitaApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.CitaView;
+import es.sescam.cliente.view.contratos.CitaView;
 
 /**
  * Pruebas del CU-13 en la capa cliente, usando dobles de la API y de la vista.
@@ -81,7 +81,7 @@ class GestionCitasClienteTest {
 
     @Test
     void apiRestValidaRolYDatosAntesDeLaLlamadaRemota() {
-        CitaApiClient api = new CitaApiClientRest("http://localhost");
+        CitaApiClient api = new CitaApiClientDemo("http://localhost");
         Solicitante doctor = new Solicitante("12345678B", RolSolicitante.DOCTOR);
 
         ApiException sinRol = assertThrows(ApiException.class,
@@ -100,7 +100,7 @@ class GestionCitasClienteTest {
 
     @Test
     void apiRestConfirmaQueAsignarYReprogramarQuedanPendientesDeHttp() {
-        CitaApiClient api = new CitaApiClientRest("http://localhost");
+        CitaApiClient api = new CitaApiClientDemo("http://localhost");
 
         assertEquals(501, assertThrows(ApiException.class,
                 () -> api.asignarCita(administrativo, 9L, FECHA, HORA)).getError().getStatus());
@@ -110,7 +110,7 @@ class GestionCitasClienteTest {
 
     @Test
     void apiRestValidaRolYDatosDeCancelacion() {
-        CitaApiClient api = new CitaApiClientRest("http://localhost");
+        CitaApiClient api = new CitaApiClientDemo("http://localhost");
         Solicitante doctor = new Solicitante("12345678B", RolSolicitante.DOCTOR);
 
         assertEquals(403, assertThrows(ApiException.class,
@@ -125,7 +125,7 @@ class GestionCitasClienteTest {
 
     @Test
     void apiRestValidaIdentidadYConsultas() {
-        CitaApiClient api = new CitaApiClientRest("http://localhost");
+        CitaApiClient api = new CitaApiClientDemo("http://localhost");
         Solicitante paciente = new Solicitante("12345678C", RolSolicitante.PACIENTE);
 
         assertEquals(401, assertThrows(ApiException.class,

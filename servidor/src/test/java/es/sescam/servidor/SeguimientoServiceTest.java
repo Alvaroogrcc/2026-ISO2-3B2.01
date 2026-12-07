@@ -17,7 +17,6 @@ import es.sescam.servidor.auditoria.AuditoriaStub;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
 import es.sescam.servidor.error.ValidacionIncorrecta;
-import es.sescam.servidor.model.Cita;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EstadoReglaSeguimiento;
 import es.sescam.servidor.model.EstadoSeguimiento;

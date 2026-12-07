@@ -14,12 +14,12 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.InformacionSeguimientoController;
 import es.sescam.cliente.controller.InformacionSeguimientoControllerImpl;
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
-import es.sescam.cliente.service.InformacionSeguimientoApiClient;
+import es.sescam.cliente.service.api.InformacionSeguimientoApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformacionSeguimientoView;
+import es.sescam.cliente.view.contratos.InformacionSeguimientoView;
 
 /**
  * Pruebas del controlador de presentación de información de seguimiento (CU-05).

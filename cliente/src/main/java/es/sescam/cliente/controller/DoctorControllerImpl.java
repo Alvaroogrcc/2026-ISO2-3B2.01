@@ -4,9 +4,9 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.DoctorDTO;
-import es.sescam.cliente.service.DoctorApiClient;
+import es.sescam.cliente.service.api.DoctorApiClient;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.DoctorView;
+import es.sescam.cliente.view.contratos.DoctorView;
 
 public class DoctorControllerImpl implements DoctorController {
 

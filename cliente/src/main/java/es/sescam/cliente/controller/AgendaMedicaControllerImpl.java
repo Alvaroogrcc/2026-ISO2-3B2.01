@@ -7,10 +7,10 @@ import java.util.Objects;
 import es.sescam.cliente.model.AgendaMedicaDTO;
 import es.sescam.cliente.model.ExcepcionAgendaDTO;
 import es.sescam.cliente.model.HuecoAgendaDTO;
-import es.sescam.cliente.service.AgendaMedicaApiClient;
+import es.sescam.cliente.service.api.AgendaMedicaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.AgendaMedicaView;
+import es.sescam.cliente.view.contratos.AgendaMedicaView;
 
 /**
  * Implementación del controlador de presentación del CU-14: delega en la API y

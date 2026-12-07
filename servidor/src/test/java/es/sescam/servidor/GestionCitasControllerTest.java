@@ -112,5 +112,26 @@ class GestionCitasControllerTest {
         public Cita cancelarCita(Long citaId, Usuario usuario) {
             return registrar("CANCELAR", citaId, ultimaFecha, ultimaHora, usuario);
         }
+
+        @Override
+        public Cita confirmarCita(Long citaId, Usuario usuario) {
+            return registrar("CONFIRMAR", citaId, ultimaFecha, ultimaHora, usuario);
+        }
+
+        @Override
+        public Cita solicitarCambioCita(Long citaId, LocalDate fecha, LocalTime hora, String motivo,
+                                        Usuario usuario) {
+            return registrar("SOLICITAR_CAMBIO", citaId, fecha, hora, usuario);
+        }
+
+        @Override
+        public Cita aceptarCambioCita(Long citaId, Usuario usuario) {
+            return registrar("ACEPTAR_CAMBIO", citaId, ultimaFecha, ultimaHora, usuario);
+        }
+
+        @Override
+        public Cita rechazarCambioCita(Long citaId, Usuario usuario) {
+            return registrar("RECHAZAR_CAMBIO", citaId, ultimaFecha, ultimaHora, usuario);
+        }
     }
 }

@@ -12,7 +12,7 @@ import es.sescam.servidor.model.InformeClinico;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoPrueba;
-import es.sescam.servidor.notificaciones.PlantillasNotificacion;
+import es.sescam.servidor.integracion.stubs.notificaciones.PlantillasNotificacion;
 
 /**
  * Pruebas de las plantillas de texto de las notificaciones (CU-02).

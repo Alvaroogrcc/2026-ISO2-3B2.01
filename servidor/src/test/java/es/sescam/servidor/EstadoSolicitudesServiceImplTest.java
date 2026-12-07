@@ -60,7 +60,6 @@ class EstadoSolicitudesServiceImplTest {
     private SolicitudPrueba sinPaciente;
     private SolicitudPrueba paraCancelar;
     private Usuario medico;
-    private Usuario otroMedico;
     private Usuario medicoTercero;
     private Usuario medicoSinDni;
     private Usuario administrativo;
@@ -123,7 +122,6 @@ class EstadoSolicitudesServiceImplTest {
         parametros.saveHorario(new HorarioAtencion(null, DayOfWeek.WEDNESDAY,
                 LocalTime.of(9, 0), LocalTime.of(11, 0), 30, true));
         medico = usuario("u-medico", "00000002B", Rol.MEDICO);
-        otroMedico = usuario("u-otro", "00000003C", Rol.MEDICO);
         medicoTercero = usuario("u-tercero", "00000006F", Rol.MEDICO);
         medicoSinDni = usuario("u-sin", null, Rol.MEDICO);
         administrativo = usuario("u-adm", "00000004D", Rol.ADMINISTRATIVO);

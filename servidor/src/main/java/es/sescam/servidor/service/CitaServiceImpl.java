@@ -25,6 +25,7 @@ public class CitaServiceImpl implements CitaService {
     private static final String PENDIENTE = "PENDIENTE";
     private static final String CONFIRMADA = "CONFIRMADA";
     private static final String CANCELADA = "CANCELADA";
+    private static final String CAMBIO_SOLICITADO = "CAMBIO_SOLICITADO";
 
     private final CitaRepository citaRepository;
     private final Auditoria auditoria;
@@ -81,15 +82,102 @@ public class CitaServiceImpl implements CitaService {
 
     @Override
     public Cita cancelarCita(Long citaId, Usuario usuario) {
-        exigirRolAdministrativo(usuario);
+        if (usuario == null) {
+            throw new AccesoDenegado("Se requiere un usuario autenticado");
+        }
         Cita cita = obtenerCitaExistente(citaId);
-        if (!PENDIENTE.equals(cita.getEstado()) && !CONFIRMADA.equals(cita.getEstado())) {
+        exigirPropietarioOAdministrativo(cita, usuario);
+        if (!PENDIENTE.equals(cita.getEstado()) && !CONFIRMADA.equals(cita.getEstado())
+                && !CAMBIO_SOLICITADO.equals(cita.getEstado())) {
             throw new ValidacionIncorrecta("La cita no está pendiente ni confirmada");
         }
         cita.setEstado(CANCELADA);
         Cita guardada = citaRepository.save(cita);
         auditar(guardada, usuario, "CANCELAR");
         return guardada;
+    }
+
+    @Override
+    public Cita confirmarCita(Long citaId, Usuario usuario) {
+        if (usuario == null) {
+            throw new AccesoDenegado("Se requiere un usuario autenticado");
+        }
+        Cita cita = obtenerCitaExistente(citaId);
+        exigirPropietarioOAdministrativo(cita, usuario);
+        if (!PENDIENTE.equals(cita.getEstado()) && !CONFIRMADA.equals(cita.getEstado())) {
+            throw new ValidacionIncorrecta("La cita no se puede confirmar en su estado actual");
+        }
+        cita.setEstado(CONFIRMADA);
+        Cita guardada = citaRepository.save(cita);
+        auditar(guardada, usuario, "CONFIRMAR");
+        return guardada;
+    }
+
+    @Override
+    public Cita solicitarCambioCita(Long citaId, LocalDate fecha, LocalTime hora, String motivo,
+                                    Usuario usuario) {
+        if (usuario == null) {
+            throw new AccesoDenegado("Se requiere un usuario autenticado");
+        }
+        Cita cita = obtenerCitaExistente(citaId);
+        exigirPropietarioOAdministrativo(cita, usuario);
+        validarFechaHora(fecha, hora);
+        if (motivo == null || motivo.isBlank()) {
+            throw new ValidacionIncorrecta("El motivo del cambio es obligatorio");
+        }
+        if (!PENDIENTE.equals(cita.getEstado()) && !CONFIRMADA.equals(cita.getEstado())) {
+            throw new ValidacionIncorrecta(
+                    "La cita no admite solicitud de cambio en su estado actual");
+        }
+        cita.setFechaSolicitada(fecha);
+        cita.setHoraSolicitada(hora);
+        cita.setMotivoCambio(motivo);
+        cita.setEstado(CAMBIO_SOLICITADO);
+        Cita guardada = citaRepository.save(cita);
+        auditar(guardada, usuario, "SOLICITAR_CAMBIO");
+        auditoria.registrarEvento("CAMBIO_CITA", "Solicitud de cambio de cita/"
+                + cita.getId() + ": " + fecha + " " + hora + " motivo=" + motivo, Instant.now());
+        return guardada;
+    }
+
+    @Override
+    public Cita aceptarCambioCita(Long citaId, Usuario usuario) {
+        exigirRolAdministrativo(usuario);
+        Cita cita = obtenerCitaExistente(citaId);
+        if (!CAMBIO_SOLICITADO.equals(cita.getEstado())) {
+            throw new ValidacionIncorrecta("La cita no tiene una solicitud de cambio pendiente");
+        }
+        if (cita.getFechaSolicitada() == null || cita.getHoraSolicitada() == null) {
+            throw new ValidacionIncorrecta("La solicitud de cambio no tiene fecha y hora");
+        }
+        comprobarSolape(cita, cita.getFechaSolicitada(), cita.getHoraSolicitada());
+        cita.setFecha(cita.getFechaSolicitada());
+        cita.setHora(cita.getHoraSolicitada());
+        limpiarSolicitudCambio(cita);
+        cita.setEstado(CONFIRMADA);
+        Cita guardada = citaRepository.save(cita);
+        auditar(guardada, usuario, "ACEPTAR_CAMBIO");
+        return guardada;
+    }
+
+    @Override
+    public Cita rechazarCambioCita(Long citaId, Usuario usuario) {
+        exigirRolAdministrativo(usuario);
+        Cita cita = obtenerCitaExistente(citaId);
+        if (!CAMBIO_SOLICITADO.equals(cita.getEstado())) {
+            throw new ValidacionIncorrecta("La cita no tiene una solicitud de cambio pendiente");
+        }
+        limpiarSolicitudCambio(cita);
+        cita.setEstado(CONFIRMADA);
+        Cita guardada = citaRepository.save(cita);
+        auditar(guardada, usuario, "RECHAZAR_CAMBIO");
+        return guardada;
+    }
+
+    private void limpiarSolicitudCambio(Cita cita) {
+        cita.setFechaSolicitada(null);
+        cita.setHoraSolicitada(null);
+        cita.setMotivoCambio(null);
     }
 
     private Cita moverCita(Cita cita, LocalDate fecha, LocalTime hora, String estado,
@@ -104,9 +192,27 @@ public class CitaServiceImpl implements CitaService {
     }
 
     private void exigirRolAdministrativo(Usuario usuario) {
-        if (usuario == null || !usuario.tieneRol(Rol.ADMINISTRATIVO)) {
+        if (usuario == null || (!usuario.tieneRol(Rol.ADMINISTRATIVO)
+                && !usuario.tieneRol(Rol.ADMINISTRADOR_SISTEMA))) {
             throw new AccesoDenegado("Solo el personal administrativo puede gestionar citas");
         }
+    }
+
+    private void exigirPropietarioOAdministrativo(Cita cita, Usuario usuario) {
+        if (usuario == null) {
+            throw new AccesoDenegado("Se requiere un usuario autenticado");
+        }
+        if (usuario.tieneRol(Rol.ADMINISTRATIVO)
+                || usuario.tieneRol(Rol.ADMINISTRADOR_SISTEMA)) {
+            return;
+        }
+        if (usuario.tieneRol(Rol.PACIENTE) && cita.getPaciente() != null
+                && usuario.getDni() != null
+                && usuario.getDni().equals(cita.getPaciente().getDni())) {
+            return;
+        }
+        throw new AccesoDenegado(
+                "Solo el paciente propietario o el personal administrativo puede realizar esta operación");
     }
 
     private Cita obtenerCitaExistente(Long citaId) {

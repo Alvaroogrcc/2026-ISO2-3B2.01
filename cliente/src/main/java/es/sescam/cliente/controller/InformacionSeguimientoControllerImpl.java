@@ -4,10 +4,10 @@ import java.util.List;
 import java.util.Objects;
 
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
-import es.sescam.cliente.service.InformacionSeguimientoApiClient;
+import es.sescam.cliente.service.api.InformacionSeguimientoApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformacionSeguimientoView;
+import es.sescam.cliente.view.contratos.InformacionSeguimientoView;
 
 /**
  * Implementación del controlador de presentación de información de seguimiento

@@ -11,6 +11,9 @@ public class CitaDTO {
     private String estado;
     private Long pacienteId;
     private Long doctorId;
+    private LocalDate fechaSolicitada;
+    private LocalTime horaSolicitada;
+    private String motivoCambio;
 
     public CitaDTO() {
     }
@@ -36,4 +39,10 @@ public class CitaDTO {
     public void setPacienteId(Long pacienteId) { this.pacienteId = pacienteId; }
     public Long getDoctorId() { return doctorId; }
     public void setDoctorId(Long doctorId) { this.doctorId = doctorId; }
+    public LocalDate getFechaSolicitada() { return fechaSolicitada; }
+    public void setFechaSolicitada(LocalDate fechaSolicitada) { this.fechaSolicitada = fechaSolicitada; }
+    public LocalTime getHoraSolicitada() { return horaSolicitada; }
+    public void setHoraSolicitada(LocalTime horaSolicitada) { this.horaSolicitada = horaSolicitada; }
+    public String getMotivoCambio() { return motivoCambio; }
+    public void setMotivoCambio(String motivoCambio) { this.motivoCambio = motivoCambio; }
 }

@@ -2,16 +2,15 @@ package es.sescam.cliente.controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Supplier;
 
 import es.sescam.cliente.model.CitaDTO;
-import es.sescam.cliente.service.CitaApiClient;
+import es.sescam.cliente.service.api.CitaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.CitaView;
+import es.sescam.cliente.view.contratos.CitaView;
 
 public class CitaControllerImpl implements CitaController {
 
@@ -74,6 +73,30 @@ public class CitaControllerImpl implements CitaController {
     @Override
     public void cancelarCita(Solicitante solicitante, Long citaId) {
         gestionar(() -> citaApiClient.cancelarCita(solicitante, citaId), "Cita cancelada");
+    }
+
+    @Override
+    public void confirmarCita(Solicitante solicitante, Long citaId) {
+        gestionar(() -> citaApiClient.confirmarCita(solicitante, citaId), "Cita confirmada");
+    }
+
+    @Override
+    public void solicitarCambioCita(Solicitante solicitante, Long citaId, LocalDate fecha,
+                                    LocalTime hora, String motivo) {
+        gestionar(() -> citaApiClient.solicitarCambioCita(solicitante, citaId, fecha, hora, motivo),
+                "Solicitud de cambio registrada");
+    }
+
+    @Override
+    public void aceptarCambioCita(Solicitante solicitante, Long citaId) {
+        gestionar(() -> citaApiClient.aceptarCambioCita(solicitante, citaId),
+                "Cambio de cita aceptado");
+    }
+
+    @Override
+    public void rechazarCambioCita(Solicitante solicitante, Long citaId) {
+        gestionar(() -> citaApiClient.rechazarCambioCita(solicitante, citaId),
+                "Cambio de cita rechazado");
     }
 
     private void gestionar(Supplier<CitaDTO> operacion, String mensaje) {
