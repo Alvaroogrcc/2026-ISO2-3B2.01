@@ -6,6 +6,8 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [0.3.0] - 07/12/2026
+
 ### Added
 
 - CU-03 (issue #22): historial de pruebas diagnósticas del paciente con consulta
@@ -30,11 +32,9 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 - Contratos de cliente `IntegracionHospitalariaApiClient`,
   `IntegracionHospitalariaController` e `IntegracionHospitalariaView`, DTOs de
   integración y pestaña Swing «Integración hospitalaria».
+
 ### Notes
 
-- Versiones del proyecto: se conservan las originales de `develop` (`1.14.0` en
-  `servidor` y `cliente`); la actualización de versión se hará al cerrar la
-  iteración.
 - La integración real con SSO, HCE, Admisión y RIS/PACS queda pendiente de la
   Iteración 5: el repositorio solo contiene stubs y contratos, sin credenciales
   ni extremos corporativos.
