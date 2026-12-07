@@ -128,11 +128,11 @@ mvn clean verify
 
 # Servidor HTTP (por defecto en el puerto 8080)
 mvn -pl servidor -am package
-java -jar servidor/target/servidor-1.22.0.jar --port=8080
+java -jar servidor/target/servidor-1.22.0-SNAPSHOT.jar --port=8080
 
 # Cliente de escritorio
 mvn -pl cliente -am package
-java -jar cliente/target/cliente-1.22.0.jar http://localhost:8080
+java -jar cliente/target/cliente-1.22.0-SNAPSHOT.jar http://localhost:8080
 ```
 
 La API expone `POST /api/v1/{recurso}/{operacion}` con cuerpo

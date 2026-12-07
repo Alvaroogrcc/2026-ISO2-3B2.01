@@ -100,7 +100,7 @@ public final class ServidorHttp implements AutoCloseable {
     }
 
     private void version(HttpExchange intercambio) throws IOException {
-        responder(intercambio, 200, "{\"version\":\"0.3.1\"}");
+        responder(intercambio, 200, "{\"version\":\"0.3.1-SNAPSHOT\"}");
     }
 
     private void sesiones(HttpExchange intercambio) throws IOException {
