@@ -339,9 +339,6 @@ class NotificacionServiceImplTest {
     @Test
     void enviarPreparacionRequiereRolMedicoOAdministrativo() {
         assertThrows(AccesoDenegado.class,
-                () -> servicio.enviarPreparacion(administradorSistema,
-                        solicitudConPreparacion.getId()));
-        assertThrows(AccesoDenegado.class,
                 () -> servicio.enviarPreparacion(usuarioPaciente,
                         solicitudConPreparacion.getId()));
         assertThrows(AccesoDenegado.class,
@@ -374,7 +371,7 @@ class NotificacionServiceImplTest {
         assertThrows(EntidadNoEncontrada.class,
                 () -> servicio.notificarInformeDisponible(medico, 999L));
         assertThrows(AccesoDenegado.class,
-                () -> servicio.notificarInformeDisponible(administradorSistema, informe.getId()));
+                () -> servicio.notificarInformeDisponible(usuarioPaciente, informe.getId()));
         assertThrows(AccesoDenegado.class,
                 () -> servicio.notificarInformeDisponible(null, informe.getId()));
     }

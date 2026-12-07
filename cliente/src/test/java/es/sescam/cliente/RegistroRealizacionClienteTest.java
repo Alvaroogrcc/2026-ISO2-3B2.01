@@ -17,7 +17,7 @@ import es.sescam.cliente.controller.RegistroRealizacionControllerImpl;
 import es.sescam.cliente.model.IncidenciaDTO;
 import es.sescam.cliente.model.RegistroRealizacionDTO;
 import es.sescam.cliente.service.RegistroRealizacionApiClient;
-import es.sescam.cliente.service.RegistroRealizacionApiClientRest;
+import es.sescam.cliente.service.RegistroRealizacionApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
@@ -83,7 +83,7 @@ class RegistroRealizacionClienteTest {
 
     @Test
     void apiRestValidaIdentidadRolYDatos() {
-        RegistroRealizacionApiClient api = new RegistroRealizacionApiClientRest("http://localhost");
+        RegistroRealizacionApiClient api = new RegistroRealizacionApiClientDemo("http://localhost");
 
         assertEquals(401, assertThrows(ApiException.class,
                 () -> api.registrar(null, datos(1L, 2L, "Incidencia"))).getError().getStatus());
@@ -109,7 +109,7 @@ class RegistroRealizacionClienteTest {
 
     @Test
     void apiRestDevuelveDatosDeDemostracionParaElMedico() {
-        RegistroRealizacionApiClient api = new RegistroRealizacionApiClientRest("http://localhost");
+        RegistroRealizacionApiClient api = new RegistroRealizacionApiClientDemo("http://localhost");
 
         RegistroRealizacionDTO guardado = api.registrar(medico, datos(1L, 2L, "  Incidencia  "));
 

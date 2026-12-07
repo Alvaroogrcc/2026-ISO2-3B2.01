@@ -53,4 +53,56 @@ public interface CitaApiClient {
      * @throws ApiException si la identidad, el rol o la cita no son válidos
      */
     CitaDTO cancelarCita(Solicitante solicitante, Long citaId);
+
+    /**
+     * Confirma la asistencia a una cita.
+     *
+     * @param solicitante paciente propietario o administrador
+     * @param citaId identificador de la cita
+     * @return la cita confirmada
+     * @throws ApiException si la identidad, el rol o la cita no son válidos
+     */
+    default CitaDTO confirmarCita(Solicitante solicitante, Long citaId) {
+        throw new UnsupportedOperationException("confirmarCita no implementado");
+    }
+
+    /**
+     * Solicita un cambio de fecha y hora de una cita.
+     *
+     * @param solicitante paciente propietario o administrador
+     * @param citaId identificador de la cita
+     * @param fecha fecha solicitada
+     * @param hora hora solicitada
+     * @param motivo motivo del cambio
+     * @return la cita con la solicitud registrada
+     * @throws ApiException si la identidad, el rol o los datos no son válidos
+     */
+    default CitaDTO solicitarCambioCita(Solicitante solicitante, Long citaId, LocalDate fecha,
+                                        LocalTime hora, String motivo) {
+        throw new UnsupportedOperationException("solicitarCambioCita no implementado");
+    }
+
+    /**
+     * Acepta una solicitud de cambio.
+     *
+     * @param solicitante administrador que resuelve la solicitud
+     * @param citaId identificador de la cita
+     * @return la cita reprogramada
+     * @throws ApiException si la identidad, el rol o la cita no son válidos
+     */
+    default CitaDTO aceptarCambioCita(Solicitante solicitante, Long citaId) {
+        throw new UnsupportedOperationException("aceptarCambioCita no implementado");
+    }
+
+    /**
+     * Rechaza una solicitud de cambio.
+     *
+     * @param solicitante administrador que resuelve la solicitud
+     * @param citaId identificador de la cita
+     * @return la cita original confirmada
+     * @throws ApiException si la identidad, el rol o la cita no son válidos
+     */
+    default CitaDTO rechazarCambioCita(Solicitante solicitante, Long citaId) {
+        throw new UnsupportedOperationException("rechazarCambioCita no implementado");
+    }
 }

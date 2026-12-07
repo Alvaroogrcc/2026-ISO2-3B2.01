@@ -3,6 +3,20 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Servidor HTTP",
+      "request": "launch",
+      "mainClass": "es.sescam.servidor.http.ServidorHttpMain",
+      "projectName": "servidor"
+    },
+    {
+      "type": "java",
+      "name": "Cliente",
+      "request": "launch",
+      "mainClass": "es.sescam.cliente.ClienteMain",
+      "projectName": "cliente"
+    },
+    {
+      "type": "java",
       "name": "Depurar clase Java (actual)",
       "request": "launch",
       "mainClass": "${file}",
@@ -11,19 +25,9 @@
     },
     {
       "type": "java",
-      "name": "Depurar clase Java (seleccionar paquete)",
-      "request": "launch",
-      "mainClass": "com.escam.radiodiagnostico",
-      "projectName": "radiodiagnostico-nucleo",
-      "console": "internalConsole",
-      "stopAtEntry": false
-    },
-    {
-      "type": "java",
       "name": "Depurar pruebas JUnit (clase actual)",
       "request": "launch",
       "mainClass": "${file}",
-      "projectName": "radiodiagnostico-nucleo",
       "testClass": "${fileClassname}",
       "console": "internalConsole",
       "stopAtEntry": false

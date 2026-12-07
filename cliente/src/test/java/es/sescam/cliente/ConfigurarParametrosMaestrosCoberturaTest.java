@@ -19,7 +19,7 @@ import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.ParametrosMaestrosApiClient;
-import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
+import es.sescam.cliente.service.ParametrosMaestrosApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
@@ -33,7 +33,7 @@ import es.sescam.cliente.view.ParametrosMaestrosViewImpl;
 class ConfigurarParametrosMaestrosCoberturaTest {
 
     private final Solicitante administrador = new Solicitante("12345678Z", RolSolicitante.ADMINISTRADOR);
-    private final ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientRest("http://localhost");
+    private final ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientDemo("http://localhost");
 
     @Test
     void apiRestExponeTodasLasOperacionesParaElAdministrador() {

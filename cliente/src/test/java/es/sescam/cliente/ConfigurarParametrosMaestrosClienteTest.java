@@ -19,7 +19,7 @@ import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
 import es.sescam.cliente.service.ParametrosMaestrosApiClient;
-import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
+import es.sescam.cliente.service.ParametrosMaestrosApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
@@ -103,7 +103,7 @@ class ConfigurarParametrosMaestrosClienteTest {
 
     @Test
     void apiRestRechazaSolicitanteQueNoEsAdministrador() {
-        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientRest("http://localhost");
+        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientDemo("http://localhost");
         Solicitante doctor = new Solicitante("87654321A", RolSolicitante.DOCTOR);
 
         ApiException excepcion = assertThrows(ApiException.class,
@@ -115,7 +115,7 @@ class ConfigurarParametrosMaestrosClienteTest {
 
     @Test
     void apiRestValidaDatosDeEntrada() {
-        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientRest("http://localhost");
+        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientDemo("http://localhost");
 
         ApiException sinDto = assertThrows(ApiException.class,
                 () -> api.crearProtocolo(administrador, null));
@@ -128,7 +128,7 @@ class ConfigurarParametrosMaestrosClienteTest {
 
     @Test
     void apiRestAdministradorPuedeConsultarCatalogo() {
-        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientRest("http://localhost");
+        ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientDemo("http://localhost");
 
         assertEquals("http://localhost", api.getBaseUrl());
         assertEquals(4, api.listarNivelesPrioridad(administrador).size());

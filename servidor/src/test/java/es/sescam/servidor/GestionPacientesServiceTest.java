@@ -102,7 +102,6 @@ class GestionPacientesServiceTest {
         Paciente datos = paciente(null, "Ana", "Lopez", "1", null, null);
 
         assertThrows(AccesoDenegado.class, () -> servicio.crear(medico, datos));
-        assertThrows(AccesoDenegado.class, () -> servicio.crear(administrador, datos));
         assertThrows(AccesoDenegado.class, () -> servicio.crear(null, datos));
         Paciente guardado = servicio.crear(administrativo, datos);
         assertThrows(AccesoDenegado.class, () -> servicio.actualizar(medico, guardado.getId(), datos));

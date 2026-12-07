@@ -14,7 +14,7 @@ import es.sescam.cliente.controller.InformeClinicoControllerImpl;
 import es.sescam.cliente.model.ImagenMedicaDTO;
 import es.sescam.cliente.model.InformeClinicoDTO;
 import es.sescam.cliente.service.InformeClinicoApiClient;
-import es.sescam.cliente.service.InformeClinicoApiClientRest;
+import es.sescam.cliente.service.InformeClinicoApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
@@ -29,7 +29,7 @@ class InformesClinicosClienteTest {
 
     @Test
     void apiCreaInformeYAplicaValores() {
-        InformeClinicoApiClient api = new InformeClinicoApiClientRest("http://localhost");
+        InformeClinicoApiClient api = new InformeClinicoApiClientDemo("http://localhost");
         InformeClinicoDTO datos = informe("  Sin hallazgos  ", "  Normal  ");
 
         InformeClinicoDTO creado = api.crear(doctor, datos);
@@ -46,7 +46,7 @@ class InformesClinicosClienteTest {
 
     @Test
     void apiValidaCreacionYRoles() {
-        InformeClinicoApiClient api = new InformeClinicoApiClientRest("http://localhost");
+        InformeClinicoApiClient api = new InformeClinicoApiClientDemo("http://localhost");
 
         assertEquals(401, error(() -> api.crear(null, informe("Contenido", null))));
         assertEquals(403, error(() -> api.crear(administrativo, informe("Contenido", null))));
@@ -59,7 +59,7 @@ class InformesClinicosClienteTest {
 
     @Test
     void apiActualizarYFirmarValidanRolEIdentificador() {
-        InformeClinicoApiClient api = new InformeClinicoApiClientRest("http://localhost");
+        InformeClinicoApiClient api = new InformeClinicoApiClientDemo("http://localhost");
         InformeClinicoDTO datos = informe("Contenido", null);
 
         assertEquals(401, error(() -> api.actualizar(null, 1L, datos)));
@@ -74,7 +74,7 @@ class InformesClinicosClienteTest {
 
     @Test
     void apiConsultasValidadRolEIdentificador() {
-        InformeClinicoApiClient api = new InformeClinicoApiClientRest("http://localhost");
+        InformeClinicoApiClient api = new InformeClinicoApiClientDemo("http://localhost");
 
         assertEquals(401, error(() -> api.obtenerPorId(null, 1L)));
         assertEquals(403, error(() -> api.obtenerPorId(paciente, 1L)));
@@ -88,7 +88,7 @@ class InformesClinicosClienteTest {
 
     @Test
     void apiListaImagenesDelEstudio() {
-        InformeClinicoApiClient api = new InformeClinicoApiClientRest("http://localhost");
+        InformeClinicoApiClient api = new InformeClinicoApiClientDemo("http://localhost");
 
         List<ImagenMedicaDTO> imagenes = api.listarImagenes(doctor, 7L);
         assertEquals(3, imagenes.size());

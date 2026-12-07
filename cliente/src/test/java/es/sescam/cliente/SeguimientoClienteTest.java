@@ -14,7 +14,7 @@ import es.sescam.cliente.controller.SeguimientoControllerImpl;
 import es.sescam.cliente.model.PeriodicidadDTO;
 import es.sescam.cliente.model.ReglaSeguimientoDTO;
 import es.sescam.cliente.model.SeguimientoDTO;
-import es.sescam.cliente.service.SeguimientoApiClientRest;
+import es.sescam.cliente.service.SeguimientoApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.view.SeguimientoView;
@@ -59,7 +59,7 @@ class SeguimientoClienteTest {
     void medicoProgramaYPacienteConsultaSeguimientos() {
         VistaFalsa vista = new VistaFalsa();
         SeguimientoController controlador = new SeguimientoControllerImpl(
-                new SeguimientoApiClientRest("http://localhost:8080"), vista);
+                new SeguimientoApiClientDemo("http://localhost:8080"), vista);
         Solicitante medico = new Solicitante("00000002B", RolSolicitante.DOCTOR);
         Solicitante paciente = new Solicitante("00000001A", RolSolicitante.PACIENTE);
         LocalDate inicio = LocalDate.of(2026, 12, 14);
@@ -81,7 +81,7 @@ class SeguimientoClienteTest {
     void cancelacionPermiteReprogramarYRestringeRoles() {
         VistaFalsa vista = new VistaFalsa();
         SeguimientoController controlador = new SeguimientoControllerImpl(
-                new SeguimientoApiClientRest("http://localhost:8080"), vista);
+                new SeguimientoApiClientDemo("http://localhost:8080"), vista);
         Solicitante medico = new Solicitante("00000002B", RolSolicitante.DOCTOR);
         Solicitante paciente = new Solicitante("00000001A", RolSolicitante.PACIENTE);
 

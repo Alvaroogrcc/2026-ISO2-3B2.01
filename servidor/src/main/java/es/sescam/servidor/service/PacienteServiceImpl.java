@@ -113,7 +113,8 @@ public class PacienteServiceImpl implements PacienteService {
     }
 
     private void exigirRolEscritura(Usuario usuario) {
-        if (usuario == null || !usuario.tieneRol(Rol.ADMINISTRATIVO)) {
+        if (usuario == null || (!usuario.tieneRol(Rol.ADMINISTRATIVO)
+                && !usuario.tieneRol(Rol.ADMINISTRADOR_SISTEMA))) {
             throw new AccesoDenegado(
                     "Solo el personal administrativo puede dar de alta, modificar o dar de baja pacientes");
         }
