@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Radiodiagnóstico SESCAM</title>
+  <desc id="descripcion">Icono vectorial: visor de imagen médica con retícula de exploración y silueta torácica con caja torácica.</desc>
+
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1E2A"/>
+      <stop offset="1" stop-color="#121218"/>
+    </linearGradient>
+
+    <radialGradient id="halo" cx="0.5" cy="0.52" r="0.55">
+      <stop offset="0" stop-color="#00C8A0" stop-opacity="0.16"/>
+      <stop offset="0.65" stop-color="#00C8A0" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#00C8A0" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="torax" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D6DEEC"/>
+      <stop offset="0.6" stop-color="#8A94A8"/>
+      <stop offset="1" stop-color="#5A6174"/>
+    </linearGradient>
+
+    <linearGradient id="barrido" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00D7AC" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#00D7AC" stop-opacity="1"/>
+      <stop offset="1" stop-color="#00D7AC" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Lienzo redondeado -->
+  <rect x="16" y="16" width="480" height="480" rx="106" fill="url(#fondo)"/>
+  <rect x="16" y="16" width="480" height="480" rx="106" fill="url(#halo)"/>
+  <rect x="17" y="17" width="478" height="478" rx="105" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Contenido del icono -->
+  <g transform="translate(256 256) scale(1.1) translate(-256 -256)">
+
+    <!-- Retícula circular de exploración -->
+    <circle cx="256" cy="286" r="128" fill="none" stroke="#00C8A0" stroke-opacity="0.25" stroke-width="3" stroke-dasharray="2 13"/>
+    <g stroke="#00C8A0" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round">
+      <line x1="256" y1="158" x2="256" y2="146"/>
+      <line x1="256" y1="414" x2="256" y2="426"/>
+      <line x1="128" y1="286" x2="116" y2="286"/>
+      <line x1="384" y1="286" x2="396" y2="286"/>
+    </g>
+
+    <!-- Silueta torácica -->
+    <g>
+      <path d="M236 196
+               C244 203 250 205 256 205
+               C262 205 268 203 276 196
+               L282 206
+               C300 210 326 214 344 226
+               C362 238 368 256 366 280
+               C364 308 356 344 344 366
+               C336 382 316 392 256 396
+               C196 392 176 382 168 366
+               C156 344 148 308 146 280
+               C144 256 150 238 168 226
+               C186 214 212 210 230 206
+               Z"
+            fill="url(#torax)"
+            stroke="#EEF2F8" stroke-opacity="0.45" stroke-width="4"/>
+
+      <!-- Columna vertebral -->
+      <rect x="252" y="204" width="8" height="178" rx="4" fill="#F2F6FC" fill-opacity="0.9"/>
+      <g stroke="#3A4254" stroke-opacity="0.5" stroke-width="2">
+        <line x1="252" y1="222" x2="260" y2="222"/>
+        <line x1="252" y1="240" x2="260" y2="240"/>
+        <line x1="252" y1="258" x2="260" y2="258"/>
+        <line x1="252" y1="276" x2="260" y2="276"/>
+        <line x1="252" y1="294" x2="260" y2="294"/>
+        <line x1="252" y1="312" x2="260" y2="312"/>
+        <line x1="252" y1="330" x2="260" y2="330"/>
+        <line x1="252" y1="348" x2="260" y2="348"/>
+        <line x1="252" y1="366" x2="260" y2="366"/>
+      </g>
+
+      <!-- Costillas -->
+      <g fill="none" stroke="#F2F6FC" stroke-opacity="0.75" stroke-width="5" stroke-linecap="round">
+        <path d="M252 234 C228 238 202 244 184 256"/>
+        <path d="M252 262 C226 266 200 274 178 288"/>
+        <path d="M252 290 C228 294 202 302 180 318"/>
+        <path d="M252 318 C230 322 208 330 190 344"/>
+        <path d="M252 344 C234 348 216 354 202 364"/>
+        <g transform="translate(512 0) scale(-1 1)">
+          <path d="M252 234 C228 238 202 244 184 256"/>
+          <path d="M252 262 C226 266 200 274 178 288"/>
+          <path d="M252 290 C228 294 202 302 180 318"/>
+          <path d="M252 318 C230 322 208 330 190 344"/>
+          <path d="M252 344 C234 348 216 354 202 364"/>
+        </g>
+      </g>
+
+      <!-- Clavículas -->
+      <g fill="none" stroke="#F2F6FC" stroke-opacity="0.6" stroke-width="5" stroke-linecap="round">
+        <path d="M202 216 C222 207 241 208 250 216"/>
+        <path d="M202 216 C222 207 241 208 250 216" transform="translate(512 0) scale(-1 1)"/>
+      </g>
+    </g>
+
+    <!-- Línea de barrido -->
+    <line x1="96" y1="300" x2="416" y2="300" stroke="#00C8A0" stroke-opacity="0.12" stroke-width="18" stroke-linecap="round"/>
+    <line x1="96" y1="300" x2="416" y2="300" stroke="url(#barrido)" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Esquinas del visor -->
+    <g fill="none" stroke="#00C8A0" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M88 150 L88 106 Q88 88 106 88 L150 88"/>
+      <path d="M362 88 L406 88 Q424 88 424 106 L424 150"/>
+      <path d="M424 362 L424 406 Q424 424 406 424 L362 424"/>
+      <path d="M150 424 L106 424 Q88 424 88 406 L88 362"/>
+    </g>
+  </g>
+</svg>
