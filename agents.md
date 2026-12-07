@@ -1,3 +1,4 @@
+
 # AGENTS.md · Instrucciones para agentes de IA
 
 Proyecto: **Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM)**
@@ -28,8 +29,11 @@ Si algo de este fichero entra en conflicto con lo que te pide una persona en un 
 ## 3. Contexto del dominio
 
 Usuarios: **Pacientes**, **Médicos**, **Personal administrativo/Admisión**, **Administradores del sistema**.
+
 Proceso central: el médico **prescribe** una prueba → administración **cita** → se **realiza** la prueba → se emite el **informe**.
+
 Integraciones previstas (simuladas con stubs en esta práctica): SSO corporativo, HCE, gestión de pacientes/admisión, RIS/PACS (DICOM, HL7, FHIR).
+
 Clientes previstos: escritorio, móvil y web (por eso las vistas son interfaces).
 
 ### Casos de uso por iteración (1 RF : 1 CU : 1 iteración)
@@ -84,6 +88,7 @@ Clientes previstos: escritorio, móvil y web (por eso las vistas son interfaces)
 ### Modelo base (compartido por varios CU)
 
 `Persona` (abstracta) → `Paciente`, `Doctor` · `Cita` · `TipoPrueba` · `SolicitudPrueba` · enums `Modalidad` (`RX`, `ECOGRAFIA`, `MAMOGRAFIA`, `TAC`, `RM`), `Prioridad` (`URGENTE`, `PREFERENTE`, `ORDINARIA`) y `EstadoCita` (`PENDIENTE`, `CONFIRMADA`, `CAMBIO_SOLICITADO`, `CANCELADA`, `REALIZADA`, `NO_PRESENTADO`).
+
 Son clases de datos **sin lógica**. Las transiciones válidas de estado y las validaciones van en el servicio.
 
 ### Decisiones pendientes de ratificar (no las asumas)
@@ -156,7 +161,7 @@ Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcion
 - **Pull request:** a `develop`, con `Closes #NN` en la descripción y la etiqueta **`ai-assisted`** si has generado código.
 - **CI en verde obligatorio** antes de fusionar. Si falla, corrige; no desactives comprobaciones.
 - **Versionado (SemVer):** cada iteración sube la MINOR (v0.1.0, v0.2.0, v0.3.0); la **v1.0.0 es la entrega final** con interfaces congeladas. PATCH = corrección sin tocar interfaces; MINOR = añadir compatible; **MAJOR = romper algo que otros usan** (lo deciden Víctor y Abraham). Cada módulo Maven lleva su propia versión.
-- **Versiones con snapshot en desarrollo:** `develop` usa `-SNAPSHOT` (`0.3.0-SNAPSHOT` en el padre y `1.21.0-SNAPSHOT` en los módulos). Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release. La rama `release/X.Y.Z` elimina el sufijo `-SNAPSHOT` y fija la versión publicada.
+- **Versiones simples:** no se usa `-SNAPSHOT`. Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release.
 - **Hitos:** v0.1.0 (23/11), v0.2.0 (30/11), v0.3.0 (04/12), v1.0.0-rc.1 (09/12), v1.0.0 (15/12).
 - Cada tag anotado en `main` publica `MODULES.md` con las versiones de cada artefacto y el `CHANGELOG.md` (*Keep a Changelog*).
 
@@ -207,3 +212,170 @@ Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcion
 - `PLAN.md`: planificación, iteraciones, hitos y costes.
 - `CONTEXT.md`: contexto del software para el desarrollo guiado por especificación.
 - `README.md` y la wiki: enunciado resumido, actas y guía de lectura.
+
+## 12. Diseño y documentación de pruebas (Tema 04)
+
+Esta sección **complementa** la subsección «Pruebas» de la sección 5 y la definition of done: no las sustituye. Se aplica a **todo test** que escribas (unitario, integración, aceptación) y se basa en el temario de *Gestión de Pruebas* de la asignatura (T.04). **No escribas ningún test sin haber elaborado antes su ficha de diseño (12.7).**
+
+> **Reparto de papeles (enunciado):** las personas **diseñan** los casos de prueba unitarios y de integración; tú **implementas y ejecutas** esas pruebas. Por eso el diseño que generes es una **PROPUESTA**: debe **validarla una persona** (Raúl Arroyo, responsable de calidad) antes de cerrar el CU. Si algo no está claro en un criterio de aceptación, **pregunta; no lo interpretes por tu cuenta**.
+
+### 12.1 Principios (T.04.01)
+
+- **El objetivo de las pruebas es encontrar fallos, no demostrar que el programa funciona.** Actúa con mentalidad destructiva: un caso es bueno si es probable que descubra un defecto. Asume siempre que hay defectos.
+- **MINIMAX:** máxima eficacia (más defectos detectados) con el mínimo número de casos. Prohibido generar casos "por volumen", repetidos o aleatorios sin criterio.
+- **Terminología:** *error* (de la persona) → *defecto* (en el software) → *fallo* (desviación observable del comportamiento requerido).
+- **Caso de prueba** = valores de entrada + precondiciones + resultado esperado + postcondiciones + objetivo. **Conjunto de pruebas (test suite)** = casos con un propósito común ejecutados juntos (una clase de test por componente o CU).
+- **Oráculo:** el resultado esperado se obtiene del **requisito o criterio de aceptación**, **nunca ejecutando el código y copiando lo que devuelve**. El veredicto (pasa/falla) compara lo esperado con lo obtenido. Las salidas incluyen: valor devuelto, **excepciones**, estado resultante (repositorio) y efectos laterales (auditoría registrada, notificación enviada).
+- **Metodología (T.04.07):** siempre que sea viable, ciclo **TDD** (escribir el test que falla → implementación mínima → refactor), con el commit `test:` antes del `feat:`. Los criterios de aceptación se redactan en **Given-When-Then** (BDD/ABDD): son la definición del cliente y de ellos salen las pruebas de aceptación.
+
+### 12.2 Niveles de prueba aplicados a nuestra arquitectura (T.04.02)
+
+| Nivel | Caja | Qué se prueba | Colaboradores | Dónde |
+|---|---|---|---|---|
+| **Unitaria** | Blanca (estructural) | Una clase o método: `*ServiceImpl`, `*RepositoryMemoria`, `*ControllerImpl`, modelo, controladores y `*ApiClient` del cliente | **Dobles** de las interfaces vecinas: repositorio falso, `Auditoria` espía, `*ApiClient` falso, `*View` espía | `*/src/test/java`, clase `<Componente>Test` |
+| **Integración** | Negra (a veces blanca para ver el flujo entre capas) | Varias unidades juntas: Controller → Service → Repository en memoria; en el cliente, Controller → ApiClient → View | Implementaciones reales en memoria; **stubs** solo para integraciones externas (SSO, HCE, RIS/PACS) | Clase `<Caso>IntegracionTest` |
+| **Sistema** | Negra | Rendimiento (RNF-EF-01, p95 < 2 s), seguridad (RNF-SEG-*), resistencia (estrés), recuperación y contratos HL7/FHIR/DICOM (RNF-FUN-02) | Aplicación completa con stubs externos | It. 2 e It. N |
+| **Aceptación** | Negra | **Un test por criterio de aceptación** de la issue, redactado en Given-When-Then | Pila completa en memoria a través del controlador | Clase `<Caso>AceptacionTest`; la valida Raúl. No sustituye la aceptación real del cliente |
+
+### 12.3 Procedimiento obligatorio (antes de escribir el código del test)
+
+Para **cada operación pública** del CU bajo prueba:
+
+1. **Identifica la unidad** y su firma (parámetros, retorno, excepciones).
+2. **Enumera todas las entradas, incluido el estado:** los parámetros del método **y el estado de `this` y de los colaboradores** (contenido del repositorio, rol del `Usuario`, estado de la `Cita`, fecha actual). El estado influye en el escenario igual que los argumentos.
+3. **Clases de equivalencia** por entrada: divide su dominio en conjuntos **disjuntos** (válidos e inválidos). Se asume que el programa se comporta igual para cualquier valor de la clase.
+4. **Valores concretos** de cada clase: un representante, los **valores límite** y los de **conjetura de errores** (12.5).
+   - Límite **ligera** (por defecto): los límites de cada clase y los valores adyacentes de las clases vecinas.
+   - Límite **pesada** (CU prioritarios y reglas críticas: fechas/horas, solapes de agenda, consentimiento, permisos): además el valor inmediatamente inferior al límite dentro de la clase.
+5. **Aplica las mismas técnicas a la salida:** cada clase de salida, **incluidas las excepciones** (`EntidadNoEncontrada`, `ValidacionIncorrecta`, `AccesoDenegado`), debe producirse en al menos un caso.
+6. **Elige la estrategia de combinación** (12.4) y **justifícala por escrito**.
+7. **Genera los casos** combinando los valores y completa precondiciones y resultado esperado de cada uno.
+8. **Decisiones compuestas:** si una regla tiene ≥ 3 condiciones (por ejemplo `a && (b || c)`), documenta su tabla de verdad y aplica MC/DC (12.6).
+9. **Pide validación** a una persona (campo *Estado* de la ficha); después implementa los tests tal cual y ejecútalos.
+10. **Mide la cobertura.** Si no se alcanza el umbral, añade casos sobre lo no cubierto y vuelve a medir (bucle de T.04.03).
+
+### 12.4 Estrategia de combinación de valores (T.04.05)
+
+Los valores de cada entrada hay que **combinarlos** en casos de prueba. Elige la **menos costosa que cubra el riesgo** (MINIMAX):
+
+| Estrategia | Qué garantiza | Nº de casos | Úsala cuando |
+|---|---|---|---|
+| **Cada uso** (*each use* / *each choice*) | Cada valor seleccionado aparece en **al menos un** caso | Mínimo = tamaño de la lista de valores más larga | CU de prioridad Media/Baja; entradas independientes entre sí |
+| **Todos los pares** (*pairwise*) | **Todo par** de valores de dos entradas cualesquiera aparece al menos una vez | Al menos el producto de las dos listas más largas | **Por defecto en CU Prioritarios y Altos** con ≥ 3 entradas que interactúan |
+| **Todas las combinaciones** (*n-wise*: todas las tuplas de n elementos; con n = nº de entradas es el producto cartesiano) | **Todas** las combinaciones | Producto de todas las listas | Solo si el producto es pequeño (**≤ 16**) o la regla es crítica (permisos RNF-SEG-01, consentimiento RNF-FUN-03, solapes de agenda) |
+
+Reglas:
+
+- **Valores inválidos: uno por caso**, con el resto de entradas válidas, para saber qué validación se está probando. Combina entre sí **solo los valores válidos**. Documenta aparte el **orden de validación** si importa (qué error se lanza primero).
+- Excluye **explícitamente** las combinaciones imposibles (como hace PROW con restricciones) y deja constancia en la ficha.
+- Si usas *pairwise*, **comprueba y anota que todos los pares quedan cubiertos** (tabla de pares o script reproducible).
+- Existen otras estrategias (AETG, PROW, aleatoria, antirandom). **No las uses** salvo que se apruebe. Los umbrales de esta tabla (≤ 16, prioridad → estrategia) son criterio del equipo y los ajusta Raúl.
+
+### 12.5 Catálogo de conjeturas de error del proyecto (error guessing)
+
+Incluye siempre los que apliquen a la operación:
+
+- **Identificadores:** `null`, `0`, negativo, inexistente, ya borrado.
+- **Cadenas:** vacía, solo espacios, > 255 caracteres, acentos y `ñ`. **DNI:** en blanco, mal formado, duplicado.
+- **Fechas y horas:** fecha pasada, hoy, 29/02 en año bisiesto, cambio de mes y de año; `00:00`, `23:59`, fuera de jornada.
+- **Agenda:** misma hora, hora adyacente (fin de una = inicio de otra), solape parcial, cita contenida en otra, citas en otro día o de otro doctor.
+- **Repetición y estado:** guardar o cancelar dos veces, reprogramar una cita cancelada, transición de estado imposible.
+- **Seguridad:** usuario `null`, sin rol, rol insuficiente, varios roles.
+- **Colecciones:** vacía, un elemento, muchas.
+- **Concurrencia:** dos asignaciones simultáneas al mismo hueco.
+- **Auditoría y mensajes:** la auditoría registra usuario, acción y fecha; los mensajes de error **no revelan datos clínicos**.
+
+### 12.6 Cobertura (T.04.03)
+
+- **Métrica principal: cobertura de sentencias** (la más usada). Umbrales de C.2: **≥ 80 %** en CU prioritarios y **≥ 60 %** en el resto.
+- En reglas de negocio con `if`: además **cobertura de decisiones** (cada decisión evaluada a `true` y a `false`) y de **condiciones**. Una no implica la otra.
+- Decisiones compuestas: **MC/DC** (cada condición determina por sí sola el resultado al menos una vez): tabla de verdad con la **condición dominante** y el mínimo número de casos.
+- **La cobertura no demuestra ausencia de errores.** Prohibido escribir tests sin aserciones significativas solo para subir el porcentaje.
+- **Medición:** JaCoCo ya está en el `pom` raíz (informe de cada módulo en `target/site/jacoco/` tras `mvn test`). Sus **líneas/instrucciones** equivalen a la cobertura de sentencias y sus **ramas (*branch*)** a la de decisiones. No hay regla `check` que haga fallar el build: **tú** debes comprobar el umbral y anotar el resultado en la ficha. La cobertura de **condiciones** y MC/DC no la mide JaCoCo: justifícala **por análisis** (qué caso cubre cada condición). No añadas ni cambies herramientas ni reglas del `pom` sin aprobación.
+- **Autocomprobación de mutantes** (T.04.06) en los servicios de CU prioritarios: lista 3-5 mutaciones plausibles (cambiar `<` por `<=`, quitar la llamada a `Auditoria`, invertir una condición, devolver otro estado) y comprueba que **al menos un test falla** con cada una. Anota el resultado en la ficha. No añadas herramientas de mutación sin aprobación (son costosas).
+
+### 12.7 Dónde se registra todo: la ficha de diseño de pruebas
+
+El enunciado exige que toda la documentación esté enlazada desde la wiki, y RNF-FUN-01 exige trazabilidad RF → CU → módulo → prueba. Por eso **todo lo que elijas queda registrado por escrito**:
+
+- **Una ficha por CU:** `docs/pruebas/CU-NN-diseno-pruebas.md`, enlazada desde la wiki (sección Pruebas).
+- **Matriz de trazabilidad:** `docs/pruebas/MATRIZ-TRAZABILIDAD.md` con *RF → CU → módulo → criterio de aceptación → ID del caso → clase y método de test*. Se actualiza al cerrar la issue.
+- **Cada test se enlaza con su caso:** ID `TC-<CU>-<nn>` en `@DisplayName("TC-13-04 · ...")` y Javadoc con la ruta de la ficha. **Un test = un caso** (un solo motivo de fallo). Usa `@ParameterizedTest` cuando varios casos solo cambian los valores (por ejemplo los límites), conservando un ID por fila.
+- La ficha es parte del PR. Se etiqueta `ai-assisted` si la has generado tú.
+
+Plantilla (copia esta estructura):
+
+````markdown
+# CU-NN · <nombre> — Diseño de pruebas
+
+Estado: PROPUESTA (IA) | VALIDADA por <persona> el <fecha>
+Autoría: <persona> con agente <modelo> · ai-assisted
+Trazabilidad: RF-NN · CU-NN · RNF-... · criterios de aceptación CA-1..CA-n
+
+## 1. Unidades bajo prueba
+| Unidad | Firma | Nivel | Caja |
+|---|---|---|---|
+
+## 2. Entradas, clases de equivalencia y valores (una tabla por operación)
+| Entrada (parámetro o estado) | Clases de equivalencia | Valores seleccionados | Técnica |
+|---|---|---|---|
+| ... | EQ1 ... · EQ2 ... | ... | EQ · LÍM-ligera · LÍM-pesada · CONJ |
+
+| Clase de salida | Resultado esperado (valor, excepción, estado, efecto) |
+|---|---|
+
+## 3. Estrategia de combinación
+Estrategia: each use | pairwise | n-wise · Justificación: ...
+Combinaciones posibles: X · Casos generados: Y · Combinaciones excluidas y motivo: ...
+(Si pairwise: tabla de pares cubiertos)
+
+## 4. Casos de prueba
+| ID | Criterio / RNF | Nombre | Objetivo | Precondiciones | Acciones | Datos de entrada | Resultado esperado (oráculo) | Postcondiciones |
+|---|---|---|---|---|---|---|---|---|
+
+## 5. Decisiones compuestas (MC/DC)
+Tabla de verdad y condición dominante, o «No aplica».
+
+## 6. Cobertura
+Objetivo (≥ 80 % / ≥ 60 %) y ramas o condiciones cubiertas por cada caso.
+
+## 7. Mutantes (CU prioritarios)
+| Mutación | Test que la detecta |
+|---|---|
+
+## 8. Registro de ejecución
+Fecha · resultado · defectos encontrados.
+````
+
+### 12.8 Ejemplo ilustrativo (extracto, valores por validar)
+
+Operación `CitaService.asignarCita(Long citaId, LocalDate fecha, LocalTime hora, Usuario usuario)` · nivel unitario, caja blanca, con `CitaRepositoryMemoria` y `AuditoriaStub`.
+
+| Entrada | Clases de equivalencia | Valores seleccionados | Técnica |
+|---|---|---|---|
+| `usuario` | EQ1 nulo · EQ2 sin rol ADMINISTRATIVO · EQ3 con rol ADMINISTRATIVO | `null`; usuario PACIENTE; usuario ADMINISTRATIVO | EQ · CONJ (nulo) |
+| `citaId` | EQ1 nulo · EQ2 no existe · EQ3 existe y PENDIENTE · EQ4 existe y no PENDIENTE | `null`; `999L`; id de cita PENDIENTE; id de cita CONFIRMADA | EQ · CONJ |
+| `fecha` | EQ1 nula · EQ2 válida | `null`; `2026-11-23` | EQ · CONJ |
+| `hora` | EQ1 nula · EQ2 válida | `null`; `10:00` | EQ · CONJ |
+| Agenda del doctor (estado del colaborador) | EQ1 sin citas confirmadas ese día · EQ2 con cita confirmada a otra hora · EQ3 con cita confirmada a la misma hora | vacía; confirmada a `09:00`; confirmada a `10:00` | EQ · LÍM (igual / distinta) |
+
+Salidas: cita asignada con estado `CONFIRMADA` y **un** evento de auditoría con usuario y acción `ASIGNAR` · `AccesoDenegado` · `ValidacionIncorrecta` (id nulo, fecha u hora nulas, cita no pendiente, hora ocupada) · `EntidadNoEncontrada`.
+
+**Combinación:** 3 × 4 × 2 × 2 × 3 = **144** combinaciones posibles. Se usa **cada uso** sobre las clases válidas más **un valor inválido por caso**: 2 casos positivos (agenda vacía / con otra hora) + 8 negativos = **10 casos**.
+
+| ID | Criterio | Nombre | Precondiciones | Datos de entrada | Resultado esperado |
+|---|---|---|---|---|---|
+| TC-13-01 | CA-1 | Asigna cita pendiente con agenda vacía | Cita PENDIENTE; agenda vacía | ADMINISTRATIVO, id pendiente, `2026-11-23`, `10:00` | Estado `CONFIRMADA`; 1 evento de auditoría (`ASIGNAR`) |
+| TC-13-03 | RNF-SEG-01 | Rechaza usuario sin rol administrativo | Cita PENDIENTE | PACIENTE, id pendiente, fecha y hora válidas | `AccesoDenegado`; cita sin cambios; sin evento de auditoría |
+| TC-13-07 | CA-1 | Rechaza cita no pendiente | Cita CONFIRMADA | ADMINISTRATIVO, id confirmada, fecha y hora válidas | `ValidacionIncorrecta` |
+| TC-13-10 | CA-4 | Rechaza hora ocupada | Otra cita CONFIRMADA del doctor el mismo día a `10:00` | ADMINISTRATIVO, id pendiente, `2026-11-23`, `10:00` | `ValidacionIncorrecta` |
+
+**Aviso de oráculo:** el criterio *«el sistema impide solapar citas en la misma agenda»* no dice si "solapar" es la **misma hora de inicio** o el **intervalo según la duración de la prueba**. El valor límite `10:01` debe aceptarse o rechazarse según la interpretación. **Si el criterio es ambiguo, pregunta; no decidas el resultado esperado mirando lo que hace el código.**
+
+### 12.9 Prohibiciones y cierre al probar
+
+- **No escribas un test sin su ficha de diseño**, ni con valores elegidos al azar o "los que pasan".
+- **No calcules el resultado esperado ejecutando el código** y copiando su salida: el oráculo sale del criterio de aceptación.
+- **No generes más casos de los necesarios** (combinación cartesiana indiscriminada) **ni tests sin aserciones** solo para subir la cobertura.
+- **No marques la ficha como VALIDADA:** eso lo hace una persona.
+- **Complemento a la definition of done:** además de lo indicado en la sección 5, la issue solo se cierra con la ficha `docs/pruebas/CU-NN-diseno-pruebas.md` validada por una persona y la matriz de trazabilidad actualizada.
