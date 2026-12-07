@@ -6,12 +6,12 @@ import java.util.Objects;
 import java.util.Optional;
 
 import es.sescam.servidor.auditoria.Auditoria;
-import es.sescam.servidor.autorizacion.ServicioAutorizacionClinica;
+import es.sescam.servidor.seguridad.autorizacion.ServicioAutorizacionClinica;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
 import es.sescam.servidor.error.ValidacionIncorrecta;
-import es.sescam.servidor.hce.ServicioHCE;
-import es.sescam.servidor.imagenes.ServicioImagenes;
+import es.sescam.servidor.integracion.stubs.hce.ServicioHCE;
+import es.sescam.servidor.integracion.stubs.imagenes.ServicioImagenes;
 import es.sescam.servidor.model.EstadoInforme;
 import es.sescam.servidor.model.ImagenMedica;
 import es.sescam.servidor.model.InformeClinico;

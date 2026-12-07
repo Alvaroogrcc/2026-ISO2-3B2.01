@@ -14,12 +14,12 @@ import es.sescam.cliente.controller.EstadisticaGlobalController;
 import es.sescam.cliente.controller.EstadisticaGlobalControllerImpl;
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
 import es.sescam.cliente.model.RolEstadistica;
-import es.sescam.cliente.service.EstadisticaGlobalApiClient;
+import es.sescam.cliente.service.api.EstadisticaGlobalApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.EstadisticaGlobalView;
+import es.sescam.cliente.view.contratos.EstadisticaGlobalView;
 
 class EstadisticaGlobalControllerTest {
 

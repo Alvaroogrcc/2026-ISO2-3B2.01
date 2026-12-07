@@ -14,12 +14,12 @@ import es.sescam.cliente.controller.AuditoriaController;
 import es.sescam.cliente.controller.AuditoriaControllerImpl;
 import es.sescam.cliente.model.AuditoriaDTO;
 import es.sescam.cliente.model.FiltroAuditoriaDTO;
-import es.sescam.cliente.service.AuditoriaApiClient;
+import es.sescam.cliente.service.api.AuditoriaApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.AuditoriaView;
+import es.sescam.cliente.view.contratos.AuditoriaView;
 
 /**
  * Pruebas del controlador de presentación de auditoría (CU-19).

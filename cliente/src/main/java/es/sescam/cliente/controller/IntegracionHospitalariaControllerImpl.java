@@ -11,10 +11,10 @@ import es.sescam.cliente.model.MensajeIntegracionDTO;
 import es.sescam.cliente.model.OperacionAdmision;
 import es.sescam.cliente.model.PacienteDTO;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
-import es.sescam.cliente.service.IntegracionHospitalariaApiClient;
+import es.sescam.cliente.service.api.IntegracionHospitalariaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.IntegracionHospitalariaView;
+import es.sescam.cliente.view.contratos.IntegracionHospitalariaView;
 
 /**
  * Implementación del controlador de presentación de la integración hospitalaria

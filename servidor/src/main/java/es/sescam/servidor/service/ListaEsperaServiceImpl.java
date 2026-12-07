@@ -305,7 +305,8 @@ public class ListaEsperaServiceImpl implements ListaEsperaService {
     }
 
     private void exigirRolAdministrativo(Usuario usuario) {
-        if (usuario == null || !usuario.tieneRol(Rol.ADMINISTRATIVO)) {
+        if (usuario == null || (!usuario.tieneRol(Rol.ADMINISTRATIVO)
+                && !usuario.tieneRol(Rol.ADMINISTRADOR_SISTEMA))) {
             throw new AccesoDenegado("Solo el personal administrativo puede gestionar listas de espera");
         }
     }

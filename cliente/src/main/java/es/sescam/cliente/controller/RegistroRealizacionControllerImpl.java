@@ -6,10 +6,10 @@ import java.util.function.Supplier;
 
 import es.sescam.cliente.model.IncidenciaDTO;
 import es.sescam.cliente.model.RegistroRealizacionDTO;
-import es.sescam.cliente.service.RegistroRealizacionApiClient;
+import es.sescam.cliente.service.api.RegistroRealizacionApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.RegistroRealizacionView;
+import es.sescam.cliente.view.contratos.RegistroRealizacionView;
 
 /**
  * Implementación del controlador de presentación del CU-10.

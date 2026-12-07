@@ -5,10 +5,10 @@ import java.util.Objects;
 
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
 import es.sescam.cliente.model.RolEstadistica;
-import es.sescam.cliente.service.EstadisticaGlobalApiClient;
+import es.sescam.cliente.service.api.EstadisticaGlobalApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.EstadisticaGlobalView;
+import es.sescam.cliente.view.contratos.EstadisticaGlobalView;
 
 /**
  * Implementación del controlador de presentación de estadísticas globales

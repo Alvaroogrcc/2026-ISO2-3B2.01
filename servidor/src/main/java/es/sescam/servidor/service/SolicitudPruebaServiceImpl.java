@@ -10,7 +10,7 @@ import es.sescam.servidor.catalogo.CatalogoPruebas;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
 import es.sescam.servidor.error.ValidacionIncorrecta;
-import es.sescam.servidor.hce.ServicioHCE;
+import es.sescam.servidor.integracion.stubs.hce.ServicioHCE;
 import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EstadoSolicitud;
 import es.sescam.servidor.model.Paciente;

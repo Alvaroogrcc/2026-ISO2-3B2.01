@@ -13,12 +13,12 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.CitaController;
 import es.sescam.cliente.controller.CitaControllerImpl;
 import es.sescam.cliente.model.CitaDTO;
-import es.sescam.cliente.service.CitaApiClient;
+import es.sescam.cliente.service.api.CitaApiClient;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.CitaView;
+import es.sescam.cliente.view.contratos.CitaView;
 
 class ConsultarCitasClienteTest {
 

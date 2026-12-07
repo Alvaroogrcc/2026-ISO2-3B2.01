@@ -136,6 +136,53 @@ fuerza de ejecución controlada, no el sustituto de esas decisiones.
 - **Git** con estrategia de ramificación **Git Flow**
 - Agentes de soporte al desarrollo (IA): VS Code + OpenCode como LLM principal y Copilot como soporte.
 
+### Ejecución
+
+Requisitos: JDK 21+ y Maven 3.9+.
+
+```bash
+# Compilar y pasar toda la suite
+mvn clean verify
+
+# Servidor HTTP (por defecto en el puerto 8080)
+mvn -pl servidor -am package
+java -jar servidor/target/servidor-1.22.0-SNAPSHOT.jar --port=8080
+
+# Cliente de escritorio
+mvn -pl cliente -am package
+java -jar cliente/target/cliente-1.22.0-SNAPSHOT.jar http://localhost:8080
+```
+
+La API expone `POST /api/v1/{recurso}/{operacion}` con cuerpo
+`{"args":[...]}` y autenticación `Authorization: Bearer <token>`. El endpoint de
+salud es `GET /health`.
+
+Tokens de demostración:
+
+| Rol | Token |
+| --- | --- |
+| Administrador del sistema | `token-u-admin` |
+| Médico | `token-u-medico` |
+| Admisión | `token-u-admision` |
+| Paciente | `token-u-paciente` |
+
+Datos sembrados al arrancar: paciente `1` (Ana García Demo), médico `1`, tipo de
+prueba `1`, agenda `1`, cita `1`, solicitud `1` informada y solicitud `2`
+pendiente. El cliente rellena los identificadores de demostración por defecto.
+
+### Roles e interfaz
+
+| Rol | Usuario | Token | Pestañas |
+| --- | --- | --- | --- |
+| Administrador | `admin / admin` | `token-u-admin` | Todas, incluidas Admisión, usuarios y auditoría |
+| Médico | `medico / medico` | `token-u-medico` | Pacientes, citas, solicitudes, informes, seguimientos y estadísticas |
+| Paciente | `paciente / paciente` | `token-u-paciente` | Citas, historial, seguimiento, notificaciones e incidencias |
+
+**Admisión** no tiene login propio: sus CU (12–16) los asume el Administrador.
+
+Los listados se muestran en una **tabla** con columnas por tipo de dato; la pestaña
+**Detalle** conserva el texto, los mensajes y los errores.
+
 ---
 
 ## 🌿 Gestión de configuración: Git Flow

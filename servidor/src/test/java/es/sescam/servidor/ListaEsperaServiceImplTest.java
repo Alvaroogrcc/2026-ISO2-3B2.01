@@ -654,5 +654,26 @@ class ListaEsperaServiceImplTest {
         public Cita cancelarCita(Long citaId, Usuario usuario) {
             return null;
         }
+
+        @Override
+        public Cita confirmarCita(Long citaId, Usuario usuario) {
+            return null;
+        }
+
+        @Override
+        public Cita solicitarCambioCita(Long citaId, LocalDate fecha, LocalTime hora, String motivo,
+                                        Usuario usuario) {
+            return null;
+        }
+
+        @Override
+        public Cita aceptarCambioCita(Long citaId, Usuario usuario) {
+            return null;
+        }
+
+        @Override
+        public Cita rechazarCambioCita(Long citaId, Usuario usuario) {
+            return null;
+        }
     }
 }

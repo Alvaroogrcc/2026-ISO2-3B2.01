@@ -3,10 +3,10 @@ package es.sescam.cliente.controller;
 import java.util.Objects;
 
 import es.sescam.cliente.model.SolicitudPruebaDTO;
-import es.sescam.cliente.service.SolicitudPruebaApiClient;
+import es.sescam.cliente.service.api.SolicitudPruebaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.SolicitudPruebaView;
+import es.sescam.cliente.view.contratos.SolicitudPruebaView;
 
 /**
  * Implementación del controlador de presentación de solicitudes de prueba.

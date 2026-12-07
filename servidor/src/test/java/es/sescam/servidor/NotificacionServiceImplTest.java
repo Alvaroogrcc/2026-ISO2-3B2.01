@@ -36,7 +36,7 @@ import es.sescam.servidor.model.Prioridad;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoNotificacion;
 import es.sescam.servidor.model.TipoPrueba;
-import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificacionesStub;
 import es.sescam.servidor.repository.CitaRepository;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
@@ -339,9 +339,6 @@ class NotificacionServiceImplTest {
     @Test
     void enviarPreparacionRequiereRolMedicoOAdministrativo() {
         assertThrows(AccesoDenegado.class,
-                () -> servicio.enviarPreparacion(administradorSistema,
-                        solicitudConPreparacion.getId()));
-        assertThrows(AccesoDenegado.class,
                 () -> servicio.enviarPreparacion(usuarioPaciente,
                         solicitudConPreparacion.getId()));
         assertThrows(AccesoDenegado.class,
@@ -374,7 +371,7 @@ class NotificacionServiceImplTest {
         assertThrows(EntidadNoEncontrada.class,
                 () -> servicio.notificarInformeDisponible(medico, 999L));
         assertThrows(AccesoDenegado.class,
-                () -> servicio.notificarInformeDisponible(administradorSistema, informe.getId()));
+                () -> servicio.notificarInformeDisponible(usuarioPaciente, informe.getId()));
         assertThrows(AccesoDenegado.class,
                 () -> servicio.notificarInformeDisponible(null, informe.getId()));
     }

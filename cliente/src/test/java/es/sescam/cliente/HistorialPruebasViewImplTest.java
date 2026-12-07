@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.EntradaHistorialPruebaDTO;
 import es.sescam.cliente.model.EstadoSolicitud;
-import es.sescam.cliente.view.HistorialPruebasView;
-import es.sescam.cliente.view.HistorialPruebasViewImpl;
+import es.sescam.cliente.view.contratos.HistorialPruebasView;
+import es.sescam.cliente.soporte.HistorialPruebasViewImpl;
 
 class HistorialPruebasViewImplTest {
 

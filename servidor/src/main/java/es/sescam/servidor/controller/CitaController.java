@@ -32,4 +32,25 @@ public interface CitaController {
      * Puerta de entrada para cancelar una cita y liberar su hueco.
      */
     Cita cancelarCita(Long citaId, Usuario usuario);
+
+    /**
+     * Puerta de entrada para confirmar la asistencia del paciente.
+     */
+    Cita confirmarCita(Long citaId, Usuario usuario);
+
+    /**
+     * Puerta de entrada para solicitar un cambio de fecha y hora.
+     */
+    Cita solicitarCambioCita(Long citaId, LocalDate fecha, LocalTime hora, String motivo,
+                             Usuario usuario);
+
+    /**
+     * Puerta de entrada para aceptar una solicitud de cambio.
+     */
+    Cita aceptarCambioCita(Long citaId, Usuario usuario);
+
+    /**
+     * Puerta de entrada para rechazar una solicitud de cambio.
+     */
+    Cita rechazarCambioCita(Long citaId, Usuario usuario);
 }

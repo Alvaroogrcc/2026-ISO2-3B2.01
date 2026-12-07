@@ -5,12 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.EnumSet;
-import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,7 +28,6 @@ import es.sescam.servidor.model.EstadisticasGlobales;
 import es.sescam.servidor.model.FilaEstadistica;
 import es.sescam.servidor.model.InformeClinico;
 import es.sescam.servidor.model.ListaEspera;
-import es.sescam.servidor.model.Modalidad;
 import es.sescam.servidor.model.Notificacion;
 import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.Prioridad;

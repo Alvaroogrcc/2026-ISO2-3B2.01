@@ -7,8 +7,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.NotificacionDTO;
-import es.sescam.cliente.view.NotificacionView;
-import es.sescam.cliente.view.NotificacionViewImpl;
+import es.sescam.cliente.view.contratos.NotificacionView;
+import es.sescam.cliente.soporte.NotificacionViewImpl;
 
 /**
  * Pruebas de la vista de notificaciones sin interfaz gráfica (CU-02).

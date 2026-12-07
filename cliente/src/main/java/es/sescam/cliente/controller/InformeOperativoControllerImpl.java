@@ -4,10 +4,10 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 import es.sescam.cliente.model.InformeOperativoDTO;
-import es.sescam.cliente.service.InformeOperativoApiClient;
+import es.sescam.cliente.service.api.InformeOperativoApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.InformeOperativoView;
+import es.sescam.cliente.view.contratos.InformeOperativoView;
 
 /**
  * Implementación del controlador de presentación de informes operativos (CU-16).

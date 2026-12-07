@@ -182,3 +182,83 @@ La etiqueta `v.0.1.1` se creó el 29/11/2026 sobre el merge `48f4dd1` de `develo
 - El nombre correcto es `vX.Y.Z`, sin punto después de la `v`.
 - `main` no recibe merges directos de `develop`; solo de `release/*` o `hotfix/*`.
 - El `pom` padre y los módulos quedan sin `-SNAPSHOT` en la release.
+
+## D-006 · SERVIDOR HTTP REAL Y CONTRATOS COMPARTIDOS
+
+Fecha: 07/12/2026
+
+### 1. Contexto
+
+La suite estaba en verde y la demo por consola recorría los 20 CU, pero no
+existía un borde HTTP: los clientes del cliente simulaban las respuestas y el
+servidor no escuchaba en ningún puerto. La issue #97 pidió convertir el
+prototipo en una aplicación cliente-servidor ejecutable.
+
+### 2. Decisión
+
+- **Stack HTTP:** `com.sun.net.httpserver` del JDK, sin servidor de aplicaciones
+  ni dependencias extra de transporte. Se añade **Jackson** (`jackson-databind`,
+  `jackson-datatype-jsr310`, `jackson-datatype-jdk8` y
+  `jackson-module-parameter-names`) para JSON.
+- **Contratos:** sin módulo común. Los DTO siguen en `cliente/model` y el
+  servidor construye el JSON en su frontera (`Mapeador` con mapas y
+  `JsonNode`); el servidor no importa clases del cliente.
+- **API:** punto de entrada actual `POST /api/v1/{recurso}/{operacion}` con
+  cuerpo `{"args":[...]}` como puente. La migración a REST por recursos
+  (`GET/POST/PUT/DELETE`) se hará CU a CU. Se añaden `GET /health` y
+  `GET /version`.
+- **Autenticación:** cabecera `Authorization: Bearer <token>` validada por
+  `ServicioAutenticacionSSOMemoria`. Los permisos de negocio siguen en los
+  servicios y controladores del dominio.
+- **Errores:** contrato único `{"codigo","mensaje","estado"}` con 400, 401, 403,
+  404, 500 y 502 para fallos de integración. `Optional.empty()` se traduce en 404
+  salvo en operaciones de búsqueda que admiten vacío (`buscarHueco`).
+- **Cliente:** `ApiClienteProxy` implementa cada interfaz `*ApiClient` con un
+  proxy dinámico sobre `java.net.http.HttpClient`. Los stubs de prueba se
+  conservan como `*ApiClientDemo` solo cuando los tests los usan.
+- **Versionado:** la rama `hotfix/v0.3.1` usa las versiones de release
+  `0.3.1` / `1.22.0` para `main`; en `develop` se mantienen con `-SNAPSHOT`
+  (`0.3.1-SNAPSHOT` / `1.22.0-SNAPSHOT`). Aunque la rama es un hotfix, el
+  cambio es aditivo (nuevos endpoints y contratos), por lo que los módulos suben
+  una MINOR; se documenta aquí la excepción.
+
+### 3. Consecuencias
+
+- No existe el módulo `comun`; el proyecto vuelve a dos módulos Maven.
+- El servidor arranca con `java -jar servidor/target/servidor-1.22.0.jar`.
+- El cliente arranca con `java -jar cliente/target/cliente-1.22.0.jar` y necesita
+  el servidor y un token SSO.
+- Los tests de integración HTTP usan puerto efímero (`0`) y no dejan puertos
+  abiertos.
+- Los stubs de HCE, SSO, Admisión, RIS/PACS y notificaciones se mantienen.
+
+## D-007 · INTERFAZ POR ROL, TABLAS Y ADMISIÓN ASUMIDA POR EL ADMINISTRADOR
+
+Fecha: 08/12/2026
+
+### 1. Decisión
+
+- El cliente arranca con un **login modal** y tres usuarios de prueba agrupados
+  por rol: Administrador, Médico y Paciente.
+- **Admisión no tiene login propio** en esta simulación: el Administrador asume
+  los CU 12, 13, 14, 15 y 16.
+- Las pestañas y las acciones visibles se filtran por rol.
+- Los listados se presentan en una **tabla** (`TablaResultados`) con columnas por
+  tipo de dato; la pestaña **Detalle** conserva textos, mensajes y errores.
+- El paciente solo puede consultar y modificar sus propios datos: el borde HTTP
+  comprueba la propiedad en citas, notificaciones, informes y seguimientos.
+
+### 2. Motivos
+
+- La tabla hace legibles los listados sin tener que leer líneas de texto.
+- El filtrado por rol evita que un paciente vea acciones de admisión o
+  administración.
+- Asumir Admisión con el Administrador simplifica el login de la demo sin perder
+  los CU operativos.
+
+### 3. Consecuencias
+
+- Los tests de servicios que esperaban que `ADMINISTRADOR_SISTEMA` no pudiera
+  realizar tareas de admisión se han ajustado: ahora sí puede.
+- El cliente necesita el servidor para autenticarse; sin él muestra un error de
+  conexión en el login.
