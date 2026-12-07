@@ -182,3 +182,110 @@ La etiqueta `v.0.1.1` se creó el 29/11/2026 sobre el merge `48f4dd1` de `develo
 - El nombre correcto es `vX.Y.Z`, sin punto después de la `v`.
 - `main` no recibe merges directos de `develop`; solo de `release/*` o `hotfix/*`.
 - El `pom` padre y los módulos quedan sin `-SNAPSHOT` en la release.
+
+## D-006 · REFACTORIZACIÓN DE PRUEBAS (ISSUE #94)
+
+Fecha: 07/12/2026
+
+### 1. Contexto
+
+La suite de pruebas había crecido hasta 494 tests con problemas de mantenibilidad:
+- Clases de prueba gigantes (>300 líneas) que mezclaban múltiples responsabilidades
+- Test vacío `ArranqueTest` en paquete por defecto
+- Validaciones repetidas sin parametrizar
+- 36 clases de dobles con nombres similares (`ApiEspia`, `VistaEspia`, `ServicioEspia`)
+
+### 2. Decisiones tomadas
+
+#### 2.1. División de clases grandes
+
+Se dividieron las clases de prueba más grandes en múltiples clases más pequeñas, cada una enfocada en una responsabilidad específica:
+
+- **NotificacionServiceImplTest** (676 líneas) → 6 clases:
+  - `NotificacionServiceTestBase` (setup común)
+  - `NotificacionRecordatoriosTest` (12 tests)
+  - `NotificacionPreparacionTest` (6 tests)
+  - `NotificacionInformeDisponibleTest` (5 tests)
+  - `NotificacionListarPorPacienteTest` (4 tests)
+  - `NotificacionReintentosTest` (10 tests)
+
+- **ListaEsperaServiceImplTest** (658 líneas) → 4 clases:
+  - `ListaEsperaServiceTestBase` (setup común)
+  - `ListaEsperaAgregarTest` (13 tests)
+  - `ListaEsperaListarYReordenarTest` (9 tests)
+  - `ListaEsperaHuecosYAsignacionTest` (13 tests)
+
+- **EstadoSolicitudesServiceImplTest** (393 líneas) → 4 clases:
+  - `EstadoSolicitudesServiceTestBase` (setup común)
+  - `EstadoSolicitudesListadoTest` (6 tests)
+  - `EstadoSolicitudesAgendaTest` (8 tests, 1 parametrizado)
+  - `EstadoSolicitudesActualizacionTest` (3 tests)
+
+- **InformacionSeguimientoServiceImplTest** (383 líneas) → 3 clases:
+  - `InformacionSeguimientoServiceTestBase` (setup común)
+  - `InformacionSeguimientoListadoTest` (9 tests)
+  - `InformacionSeguimientoRecomendacionesTest` (4 tests)
+
+**Justificación:** mejora la legibilidad, facilita el mantenimiento y permite identificar rápidamente qué funcionalidad falló. Cada clase tiene ahora <200 líneas.
+
+#### 2.2. Extracción de dobles independientes
+
+Se extrajeron como clases independientes los dobles que se usaban en múltiples tests:
+
+- `CitaRepositoryConNulo` (servidor)
+- `CitaServiceEspia` (servidor)
+- `ListaEsperaRepositoryFalso` (servidor)
+
+**Justificación:** evita la duplicación de código y centraliza el mantenimiento.
+
+#### 2.3. Parametrización de tests
+
+Se parametrizaron las validaciones repetidas usando `@ParameterizedTest` con `@MethodSource` y `@ValueSource`:
+
+- `GestionPacientesServiceTest.altaValidaDatosObligatoriosYFechaFutura` → 5 casos parametrizados
+- `EstadoSolicitudesAgendaTest.horarioConDuracionInvalidaLanzaValidacion` → 2 casos parametrizados
+
+**Justificación:** reduce la duplicación de código y hace más claro qué se está probando.
+
+#### 2.4. Eliminación de test vacío
+
+Se eliminó `ArranqueTest` que solo contenía `assertTrue(true)` y estaba en el paquete por defecto.
+
+**Justificación:** no aportaba valor y violaba las convenciones de organización.
+
+#### 2.5. No extracción de `ApiEspia`, `VistaEspia`, `ServicioEspia`
+
+**Decisión:** NO se creó un paquete `soporte` compartido para estas clases.
+
+**Análisis:** Aunque hay 36 clases con nombres similares, el análisis detallado mostró que:
+- Cada `ApiEspia` implementa una interfaz diferente (`PacienteApiClient`, `CitaApiClient`, etc.)
+- Cada `VistaEspia` implementa una interfaz diferente (`PacienteView`, `CitaView`, etc.)
+- Cada `ServicioEspia` implementa una interfaz diferente (`PacienteService`, `CitaService`, etc.)
+- Los campos y métodos son específicos de cada interfaz (no hay código común real)
+- La coincidencia es solo en el nombre, no en la implementación
+
+**Conclusión:** No son duplicados reales, sino estructuras independientes con nombres similares por convención. Extraer una base común requeriría abstracciones complejas que no aportarían valor real.
+
+**Alternativa considerada:** Crear interfaces genéricas o clases base abstractas, pero se descartó porque:
+- Aumentaría la complejidad sin beneficio claro
+- Cada test es autocontenido y fácil de entender
+- El mantenimiento es aceptable (cada clase es pequeña y específica)
+
+### 3. Resultados
+
+- **Tests totales:** 500 (antes 494, +6 por parametrización)
+- **Tests en verde:** 500/500 ✅
+- **Clases >300 líneas:** 7 → 3 (quedan las de cobertura/integración)
+- **Clase más grande:** 676 líneas → 338 líneas
+- **Test vacío:** 1 → 0 ✅
+- **Tests parametrizados:** 0 → 2 ✅
+- **Dobles extraídos:** 0 → 3 ✅
+
+### 4. Consecuencias
+
+- La suite de pruebas es más mantenible y legible
+- Los tests están mejor organizados por responsabilidad
+- Se facilita la identificación de fallos
+- No se añadió ninguna dependencia nueva (solo JUnit 5 que ya estaba)
+- No se modificó código de producción
+- La cobertura se mantuvo (83% servidor, 42% cliente)
