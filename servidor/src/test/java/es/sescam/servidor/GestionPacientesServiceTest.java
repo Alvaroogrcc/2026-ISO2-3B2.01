@@ -13,6 +13,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import es.sescam.servidor.admision.ServicioAdmisionStub;
 import es.sescam.servidor.auditoria.AuditoriaStub;
@@ -82,19 +84,20 @@ class GestionPacientesServiceTest {
         assertEquals(1, admision.getSincronizaciones().size());
     }
 
-    @Test
-    void altaValidaDatosObligatoriosYFechaFutura() {
-        assertThrows(ValidacionIncorrecta.class, () -> servicio.crear(administrativo, null));
-        assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.crear(administrativo, paciente(null, " ", "Lopez", "1", null, null)));
-        assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.crear(administrativo, paciente(null, "Ana", null, "1", null, null)));
-        assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.crear(administrativo, paciente(null, "Ana", "Lopez", "  ", null, null)));
-        assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.crear(administrativo,
-                        paciente(null, "Ana", "Lopez", "1", LocalDate.now().plusDays(1), null)));
+    @ParameterizedTest
+    @MethodSource("datosInvalidosParaAlta")
+    void altaValidaDatosObligatoriosYFechaFutura(Paciente datos) {
+        assertThrows(ValidacionIncorrecta.class, () -> servicio.crear(administrativo, datos));
         assertTrue(auditoria.getEventos().isEmpty());
+    }
+
+    static java.util.stream.Stream<Paciente> datosInvalidosParaAlta() {
+        return java.util.stream.Stream.of(
+                null,
+                paciente(null, " ", "Lopez", "1", null, null),
+                paciente(null, "Ana", null, "1", null, null),
+                paciente(null, "Ana", "Lopez", "  ", null, null),
+                paciente(null, "Ana", "Lopez", "1", LocalDate.now().plusDays(1), null));
     }
 
     @Test
@@ -188,7 +191,7 @@ class GestionPacientesServiceTest {
         assertTrue(auditoria.getEventos().isEmpty());
     }
 
-    private Paciente paciente(Long id, String nombre, String apellidos, String dni,
+    private static Paciente paciente(Long id, String nombre, String apellidos, String dni,
                               LocalDate fechaNacimiento, String historiaClinica) {
         return new Paciente(id, nombre, apellidos, dni, fechaNacimiento, "600", "a@b.com", "Calle 1",
                 historiaClinica);
