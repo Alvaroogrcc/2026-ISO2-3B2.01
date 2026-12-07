@@ -1,11 +1,29 @@
 # 2026-ISO2-3B2.01
 
-**Ingeniería del Software II** · Grado en Ingeniería Informática · Curso 2026/2027
-Grupo `3B2.01`
+<p align="center">
+  <img src="docs/img/logo_v2.jpg" alt="SESCAM Logo" width="200" style="border-radius: 20px;" />
+</p>
+
+<p align="center">
+  <strong>Ingeniería del Software II</strong> · Grado en Ingeniería Informática · Curso 2026/2027<br/>
+  Grupo <code>3B2.01</code>
+</p>
+
+<p align="center">
+  <a href="#-sistema-integral-de-gestión-de-radiodiagnóstico-e-imagen-médica-sescam">🏥 Sistema</a> ·
+  <a href="#-equipo">👥 Equipo</a> ·
+  <a href="#-tipos-de-usuario">👤 Usuarios</a> ·
+  <a href="#-catálogo-de-tipos-de-prueba">🧪 Catálogo</a> ·
+  <a href="#-metodología-proceso-unificado-de-desarrollo-pud">📋 Metodología</a> ·
+  <a href="#-gestión-de-configuración-git-flow">🌿 Git Flow</a> ·
+  <a href="#-entregables">📦 Entregables</a> ·
+  <a href="#-documentación-del-proyecto">📄 Docs</a> ·
+  <a href="#-reglas-de-contribución">🔒 Contribución</a>
+</p>
 
 ---
 
-## Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM)
+## 🏥 Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM)
 
 Sistema integral para administrar de forma eficiente las pruebas diagnósticas, las
 agendas de trabajo, los recursos técnicos y las actividades del Servicio de
@@ -36,12 +54,12 @@ Arquitectura **cliente-servidor**, dando cabida a distintas aplicaciones cliente
 
 ---
 
-## Equipo
+## 👥 Equipo
 
 | Miembro | Responsabilidad |
 | --- | --- |
 | Álvaro García | Coordinador |
-| Abraham Escalona | Responsable de gestión de configración |
+| Abraham Escalona | Responsable de gestión de configuración |
 | Víctor Bravo | Arquitecto/Diseñador de interfaces |
 | Marcelino Izquierdo | Analista de requisitos y casos de uso |
 | Raúl Arroyo | Responsable de calidad |
@@ -52,7 +70,7 @@ Arquitectura **cliente-servidor**, dando cabida a distintas aplicaciones cliente
 
 ---
 
-## Tipos de usuario
+## 👤 Tipos de usuario
 
 1. **Pacientes** — consulta y gestión de citas, notificaciones y recordatorios,
    historial de pruebas, comunicación de incidencias, encuestas de satisfacción e
@@ -68,7 +86,7 @@ Arquitectura **cliente-servidor**, dando cabida a distintas aplicaciones cliente
    y permisos, auditoría de accesos a datos clínicos, integración con sistemas
    hospitalarios y estadísticas globales.
 
-## Catálogo de tipos de prueba
+## 🧪 Catálogo de tipos de prueba
 
 Cada tipo de prueba se modela como un elemento del catálogo con sus atributos:
 modalidad, equipo/sala requeridos, duración estimada, preparación previa del
@@ -81,7 +99,7 @@ resonancia magnética (RM).
 
 ---
 
-## Metodología: Proceso Unificado de Desarrollo (PUD)
+## 📋 Metodología: Proceso Unificado de Desarrollo (PUD)
 
 El proyecto se conduce con el **PUD**, en sus tres características:
 
@@ -120,7 +138,7 @@ fuerza de ejecución controlada, no el sustituto de esas decisiones.
 
 ---
 
-## Gestión de configuración: Git Flow
+## 🌿 Gestión de configuración: Git Flow
 
 Ramas del repositorio y su origen:
 
@@ -143,7 +161,7 @@ Convenciones:
 
 ---
 
-## Entregables
+## 📦 Entregables
 
 ### Teoría 1 — entrega en Moodle, 13 de noviembre de 2026
 
@@ -175,7 +193,7 @@ autoevaluación y autocrítica de cada miembro.
 
 ---
 
-## Documentación del proyecto
+## 📄 Documentación del proyecto
 
 | Fichero | Contenido |
 | --- | --- |
@@ -215,7 +233,7 @@ de mensajes no conformes sin datos parciales, auditoría de cada acceso clínico
 registro de fallos con reintentos automáticos y rechazo de tokens caducados,
 revocados o de usuarios desactivados (RNF-FUN-02, RNF-SEG-02 y RNF-SEG-03).
 
-## Convenciones de trabajo
+## 📐 Convenciones de trabajo
 
 - Un issue por cada decisión o compromiso de reunión, con objetivos, disciplinas
   **RADIT** asociadas, contratos/interfaces involucrados, criterios de aceptación
@@ -228,7 +246,7 @@ revocados o de usuarios desactivados (RNF-FUN-02, RNF-SEG-02 y RNF-SEG-03).
 
 ---
 
-## Reglas de contribución
+## 🔒 Reglas de contribución
 
 1. Nada entra en `main` sin pull request aprobado.
 2. El trabajo se desarrolla en `feature/*` naciendo de `develop`.
