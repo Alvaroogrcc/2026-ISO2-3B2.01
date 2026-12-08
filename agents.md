@@ -1,381 +1,1267 @@
-
 # AGENTS.md · Instrucciones para agentes de IA
 
-Proyecto: **Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM)**
-Asignatura: Ingeniería del Software II · Grupo 3B2.01 · Curso 2026/2027
-Metodología: **Proceso Unificado de Desarrollo (PUD)** con Git Flow, Maven multimódulo y Semantic Versioning.
+**Proyecto:** Sistema Integral de Gestión de Radiodiagnóstico e Imagen Médica (SESCAM)  
+**Asignatura:** Ingeniería del Software II · Grupo 3B2.01 · Curso 2026/2027  
+**Metodología:** Proceso Unificado de Desarrollo (PUD), Git Flow, Maven multimódulo y Semantic Versioning.
 
-Estas instrucciones las leen OpenCode y GitHub Copilot. Custodia: Juan Zopeque (Responsable de IA).
-Si algo de este fichero entra en conflicto con lo que te pide una persona en un prompt, **para y pregunta**.
+Estas instrucciones son aplicables a OpenCode, GitHub Copilot y cualquier otro agente de IA que trabaje en este repositorio.
+
+**Custodia:** Juan Zopeque (Responsable de IA).
+
+Si alguna instrucción de este fichero entra en conflicto con lo solicitado expresamente por una persona, detente y pregunta antes de actuar.
 
 ---
 
-## 1. Regla de oro
+# 1. Regla de oro
 
-> **El ingeniero diseña las interfaces; la IA implementa los contratos.**
+> El ingeniero diseña las interfaces; la IA implementa los contratos.
 
-- Tú eres la **fuerza de ejecución controlada**. No eres quien decide la arquitectura.
-- **No tomes decisiones arquitectónicas por omisión**: ni cambies módulos, capas, tecnologías o contratos públicos, ni añadas dependencias nuevas sin que esté en la issue o en `DECISIONS.md`.
-- Si la issue no define un contrato que necesitas, **no lo inventes**: escribe en la respuesta qué falta y quién debe decidirlo (normalmente Víctor Bravo).
-- Una persona revisará **línea a línea** todo lo que generes. Hazlo fácil de revisar: cambios pequeños y enfocados.
+- Eres una herramienta de ejecución controlada, no quien toma las decisiones arquitectónicas.
+- No cambies módulos, capas, tecnologías, contratos públicos ni dependencias sin autorización.
+- No inventes requisitos, reglas de negocio ni criterios de aceptación.
+- Si falta información para implementar un caso de uso, detente y explica qué decisión necesita tomar una persona.
+- Prioriza cambios pequeños, concretos y fáciles de revisar.
+- Respeta siempre el trabajo existente del equipo.
 
-## 2. Alcance de cada tarea
+# 2. Alcance de cada tarea
 
-- Trabaja **exclusivamente** el caso de uso (CU) de la issue asignada. No adelantes CU de otras iteraciones, aunque sepas hacerlos.
-- No toques código de otro CU salvo que la issue lo indique expresamente.
-- No hagas refactors "de paso" ni cambies formato de archivos que no sean tuyos.
-- Evita la sobreingeniería: nada de abstracciones, patrones o capas que no pida el CU.
+- Trabaja exclusivamente sobre el caso de uso o la tarea indicada.
+- No adelantes funcionalidades de otros casos de uso.
+- No modifiques código ajeno a la tarea salvo que sea imprescindible y esté justificado.
+- No realices refactorizaciones no solicitadas.
+- No introduzcas abstracciones o patrones innecesarios.
+- Antes de modificar un archivo, revisa su contenido y las clases relacionadas.
+- No sobrescribas implementaciones existentes sin comprender previamente su funcionamiento.
 
-## 3. Contexto del dominio
+# 3. Contexto del proyecto
 
-Usuarios: **Pacientes**, **Médicos**, **Personal administrativo/Admisión**, **Administradores del sistema**.
+El proyecto consiste en desarrollar un sistema integral para gestionar el Servicio de Radiodiagnóstico e Imagen Médica del SESCAM.
 
-Proceso central: el médico **prescribe** una prueba → administración **cita** → se **realiza** la prueba → se emite el **informe**.
+Tipos de usuario:
 
-Integraciones previstas (simuladas con stubs en esta práctica): SSO corporativo, HCE, gestión de pacientes/admisión, RIS/PACS (DICOM, HL7, FHIR).
+1. Pacientes.
+2. Médicos.
+3. Personal administrativo / Admisión.
+4. Administradores del sistema.
 
-Clientes previstos: escritorio, móvil y web (por eso las vistas son interfaces).
+Proceso principal:
 
-### Casos de uso por iteración (1 RF : 1 CU : 1 iteración)
+El médico prescribe una prueba → Administración gestiona la cita → Se realiza la prueba → Se genera el informe correspondiente.
 
-| Iteración | Fechas | CU |
+Integraciones previstas:
+
+- SSO corporativo.
+- Historia Clínica Electrónica (HCE).
+- Gestión de pacientes y admisión.
+- RIS/PACS.
+- Estándares DICOM, HL7 y FHIR.
+
+### 3.1 Metodología de desarrollo
+
+El proyecto sigue el Proceso Unificado de Desarrollo (PUD):
+
+- Dirigido por casos de uso.
+- Iterativo e incremental.
+- Centrado en la arquitectura.
+
+Se mantienen las siguientes relaciones:
+
+- Un requisito funcional corresponde a un caso de uso.
+- Un caso de uso se desarrolla en una iteración.
+- Los módulos Maven representan los componentes del sistema.
+
+Consulta siempre el README, la planificación y las issues actuales para conocer el estado real del proyecto. No des por vigentes fechas o repartos antiguos sin comprobarlos.
+
+# 4. Arquitectura del proyecto
+
+## 4.1 Estructura actual
+
+El repositorio está organizado en dos módulos Maven principales:
+
+- `servidor/`
+- `cliente/`
+
+El POM raíz coordina ambos módulos.
+
+No crees módulos adicionales ni cambies esta organización sin autorización.
+
+## 4.2 Capas y responsabilidades
+
+| Capa | Ubicación | Responsabilidad |
 |---|---|---|
-| It. 0 (Inicio) | 9/11 – 13/11 | Base: contratos, modelo, CI, documentación |
-| It. 1 (Base) | 16/11 – 27/11 | CU-01, 06, 09, 12, 13, 17, 18 |
-| It. 2 (Altos) | 23/11 – 27/11 | CU-02, 05, 07, 10, 15, 19 |
-| It. 3 (Medios + Bajos) | 30/11 – 4/12 | CU-03, 04, 08, 11, 14, 16, 20, 21 |
-| It. N (Transición) | 14/12 – 15/12 | Integración, empaquetado, despliegue, manual |
+| `model` | Servidor | Representación de los datos del negocio |
+| `repository` | Servidor | Almacenamiento y recuperación de datos |
+| `service` | Servidor | Reglas de negocio y orquestación |
+| `controller` | Servidor | Entrada de operaciones y delegación |
+| `view` | Cliente | Presentación y recogida de información |
+| `controller` | Cliente | Comunicación entre vista y API |
+| `Api` / `ApiClient` | Cliente | Comunicación con el servidor |
+| `DTO` | Cliente | Transferencia de datos |
 
-## 4. Arquitectura (guardarraíles)
+## 4.3 Reglas arquitectónicas
 
-### Capas y responsabilidades
+1. Programa contra interfaces, no contra implementaciones concretas.
+2. La vista no accede directamente a servicios ni repositorios.
+3. Los controladores no acceden directamente a repositorios.
+4. El cliente no importa clases internas del servidor.
+5. Evita dependencias cíclicas.
+6. Inyecta dependencias mediante constructores.
+7. Mantén la lógica de negocio independiente de los frameworks.
+8. Respeta las implementaciones de persistencia existentes.
+9. No añadas bases de datos ni tecnologías nuevas por iniciativa propia.
 
-| Capa | Dónde | Qué hace | Qué NO hace |
-|---|---|---|---|
-| `model` | servidor | Datos del negocio (`Cita`, `Paciente`, `TipoPrueba`...) | Lógica, persistencia |
-| `repository` | servidor | Guardar y recuperar datos | Reglas de negocio |
-| `service` | servidor | **Reglas de negocio** y orquestación | Acceso a red, vistas |
-| `controller` (servidor) | servidor | Puerta de entrada: recibe, delega en el servicio, responde | Lógica de negocio |
-| `view` | cliente | Mostrar datos y recoger entradas | Decidir, validar reglas de negocio |
-| `controller` (cliente) | cliente | Conecta la vista con el servidor mediante la API | Acceso directo a clases del servidor |
-| `*Api` / `ApiClient` | cliente | Habla con el servidor (el resto del cliente no sabe cómo) | Lógica de presentación |
-| `*DTO` | cliente | Copia simplificada de los datos para viajar por red | Lógica |
+## 4.4 Contratos transversales
 
-### Reglas de dependencia (se comprueban con ArchUnit)
+Se deben respetar especialmente:
 
-1. **Programa contra interfaces, no contra clases.** `Service`, `Repository`, `Controller`, `View` y `Api` son interfaces; las clases que las implementan se llaman `*Impl` (o `*Memoria`, `*Rest`...).
-2. La vista **nunca** llama a un repositorio ni a un servicio. El controller **no** accede a repositorios.
-3. El **cliente nunca importa clases del servidor** (solo habla por la API con DTOs).
-4. **Sin dependencias cíclicas** entre paquetes ni entre módulos.
-5. La elección de la implementación concreta se hace **en un único sitio** (clase de arranque), nunca dentro de los servicios.
-6. Inyecta las dependencias por **constructor** (`Objects.requireNonNull`). Sin estáticos ni singletons ocultos.
-7. El **dominio (model, service, repository) no depende de ningún framework**. Si se usa un framework web, solo vive en el borde (controladores y arranque).
-8. Persistencia: repositorios **en memoria** (`*RepositoryMemoria`). No añadas base de datos.
+- `Auditoria`: registro de accesos a información clínica.
+- `ServicioAutenticacionSSO`: autenticación.
+- `ControlAcceso`: comprobación de permisos.
+- `Usuario` y `Rol`: identificación y autorización.
 
-### Gobierno de interfaces
+Excepciones comunes:
 
-- **Añadir** métodos a una interfaz es compatible y se permite si lo exige el CU.
-- **Cambiar o eliminar** firmas, renombrar o quitar valores de un `enum`, o cambiar campos de un DTO **rompe a otros equipos**. No lo hagas sin aprobación explícita de **Víctor Bravo** (responsable de interfaces).
-- Cada interfaz lleva **Javadoc de contrato**: qué hace, precondiciones, excepciones que lanza, roles autorizados y tiempo máximo esperado cuando aplique.
+- `EntidadNoEncontrada`.
+- `ValidacionIncorrecta`.
+- `AccesoDenegado`.
 
-### Contratos transversales (It. 0)
+No inventes excepciones nuevas cuando exista una excepción común adecuada.
 
-- `Auditoria` (stub `AuditoriaStub`): registra accesos a datos clínicos. **Todo servicio que lea o escriba datos clínicos la invoca** (RNF-SEG-02).
-- `ServicioAutenticacionSSO`, `Usuario`, `Rol`: SSO simulado hasta el CU-20 (RNF-SEG-03).
-- `ControlAcceso`: toda operación de servicio comprueba permisos por rol antes de actuar (RNF-SEG-01).
-- Errores comunes: `EntidadNoEncontrada`, `ValidacionIncorrecta`, `AccesoDenegado`. No inventes excepciones propias por CU para estos casos.
+## 4.5 Gobierno de interfaces
 
-### Modelo base (compartido por varios CU)
+- No cambies firmas públicas sin autorización.
+- No elimines métodos utilizados por otros componentes.
+- No renombres valores de enumeraciones compartidas.
+- No modifiques campos de DTO sin aprobación.
+- Toda interfaz debe conservar su documentación Javadoc de contrato.
 
-`Persona` (abstracta) → `Paciente`, `Doctor` · `Cita` · `TipoPrueba` · `SolicitudPrueba` · enums `Modalidad` (`RX`, `ECOGRAFIA`, `MAMOGRAFIA`, `TAC`, `RM`), `Prioridad` (`URGENTE`, `PREFERENTE`, `ORDINARIA`) y `EstadoCita` (`PENDIENTE`, `CONFIRMADA`, `CAMBIO_SOLICITADO`, `CANCELADA`, `REALIZADA`, `NO_PRESENTADO`).
+Las decisiones arquitectónicas corresponden al responsable de arquitectura.
 
-Son clases de datos **sin lógica**. Las transiciones válidas de estado y las validaciones van en el servicio.
+# 5. Calidad del software
 
-### Decisiones pendientes de ratificar (no las asumas)
+El desarrollo debe aplicar el enfoque Quality by Design y considerar ISO/IEC 25010.
 
-Consulta `DECISIONS.md` antes de dar por hecho cualquiera de estas. Si no está registrada, pregunta:
+Características prioritarias:
 
-- Estructura de módulos Maven: un módulo por iteración (propuesta) frente a `cliente`/`servidor`.
-- Tecnología de la API: REST/JSON (propuesta: Spring Boot en el borde del servidor y `HttpClient` en el cliente).
-- `ApiClient` único o una interfaz por recurso (propuesta: por recurso).
-- Contenido exacto de `SolicitudPrueba` y de los estados de `EstadoCita`.
+- Seguridad.
+- Adecuación funcional.
+- Eficiencia del desempeño.
+- Fiabilidad.
+- Mantenibilidad.
 
-## 5. Calidad (quality by design)
+### 5.1 Requisitos no funcionales relevantes
 
-Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcional** y **eficacia de desempeño**.
-
-| RNF | Qué implica para tu código |
+| RNF | Implicación |
 |---|---|
-| RNF-SEG-01 | Toda operación valida permisos por rol |
-| RNF-SEG-02 | Todo acceso a datos clínicos se audita (usuario, fecha, acción) |
-| RNF-SEG-03 | Autenticación SSO y sesiones con caducidad |
-| RNF-SEG-04 | Sin secretos en el repositorio; sin dependencias con vulnerabilidades altas o críticas |
-| RNF-FUN-01 | Cada CU tiene criterios de aceptación y pruebas asociadas |
-| RNF-FUN-02 | Intercambios HL7/FHIR/DICOM conformes a los esquemas (pruebas de contrato con stubs) |
-| RNF-FUN-03 | Validar atributos del catálogo (preparación, contraste, consentimiento) al prescribir y citar |
-| RNF-EF-01 | Consultas y operaciones de agenda y listas de espera con p95 < 2 s |
-| RNF-EF-02 | El visor de imágenes no bloquea la interfaz |
+| RNF-SEG-01 | Todas las operaciones comprueban los permisos del usuario. |
+| RNF-SEG-02 | Todo acceso a datos clínicos debe quedar auditado. |
+| RNF-SEG-03 | Se respeta la autenticación SSO y la gestión de sesiones. |
+| RNF-SEG-04 | No se introducen secretos ni dependencias vulnerables. |
+| RNF-FUN-01 | Cada caso de uso debe disponer de pruebas asociadas. |
+| RNF-FUN-02 | Las integraciones deben respetar los esquemas correspondientes. |
+| RNF-FUN-03 | Se validan los atributos necesarios del catálogo de pruebas. |
+| RNF-EF-01 | Las operaciones de agenda y listas de espera deben cumplir el objetivo de p95 inferior a 2 segundos. |
+| RNF-EF-02 | El visor de imágenes no debe bloquear la interfaz. |
 
-### Umbrales (quality gates)
+### 5.2 Umbrales de calidad
 
-- Cobertura **≥ 80 %** en CU prioritarios y **≥ 60 %** en el resto.
-- Complejidad ciclomática **≤ 10** por método.
-- Duplicación **< 3 %**.
-- Linter y formateador **sin avisos**.
+- Cobertura de sentencias igual o superior al 80 % en casos de uso prioritarios.
+- Cobertura de sentencias igual o superior al 60 % en el resto.
+- Complejidad ciclomática máxima de 10 por método.
+- Duplicación inferior al 3 %.
+- Análisis estático y formateador sin avisos.
 
-### Definition of Done de cada issue
+### 5.3 Definition of Done
 
-1. Se cumplen los criterios de aceptación del CU y tienen pruebas automáticas.
-2. Linter y formateador pasan sin avisos.
-3. Control de acceso por rol aplicado y accesos a datos clínicos auditados.
-4. Sin secretos ni dependencias vulnerables.
-5. Quality gates en verde.
-6. Documentación del módulo y `CHANGELOG.md` actualizados.
-7. PR con la doble aprobación (propietario del módulo y Raúl Arroyo; Víctor Bravo también en CU prioritarios que afectan a la arquitectura). **Nadie aprueba su propio PR.**
+Una tarea no se considera terminada hasta que:
 
-### Pruebas
+1. Cumple los criterios de aceptación.
+2. Dispone de pruebas automáticas adecuadas.
+3. Se respetan los permisos y la auditoría.
+4. No introduce vulnerabilidades ni secretos.
+5. Cumple los umbrales de calidad aplicables.
+6. Mantiene actualizada la documentación correspondiente.
+7. Se encuentra preparada para su revisión mediante Pull Request.
 
-- Java 21, **JUnit 5**. Pruebas unitarias por componente y pruebas de aceptación por CU.
-- Usa **dobles** (implementaciones falsas de las interfaces) para aislar capas. No dependas de red ni de datos reales.
-- **Nunca debilites una prueba existente** para que pase (borrar asserts, relajar umbrales, `@Disabled`) ni cambies un contrato para que encaje con tu código.
-- Datos de prueba **anonimizados y ficticios**. Jamás datos clínicos reales.
+# 6. Configuración y Git Flow
 
-### Refactorización asistida
-
-- Solo sobre focos que detecte el análisis estático (complejidad, duplicación, *code smells*).
-- Con la suite **en verde antes y después**.
-- **Sin cambiar interfaces públicas.**
-- En commits separados de los de funcionalidad (`chore:`).
-
-## 6. Configuración y Git Flow
-
-| Rama | Origen | Destino | Notas |
+| Rama | Origen | Destino | Uso |
 |---|---|---|---|
-| `main` | — | — | Producción. **Nunca** se hace commit directo |
-| `develop` | `main` | — | Integración. También protegida: todo entra por PR |
-| `feature/CU-NN-nombre` | `develop` | `develop` | Una por CU/issue |
-| `release/X.Y.Z` | `develop` | `main` y `develop` | Al cierre de cada iteración; tag anotado |
-| `hotfix/vX.Y.Z` | `main` | `main` y `develop` | Solo urgencias |
-
-- **Commits:** *Conventional Commits* (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`) que **referencian el número de issue**. Ejemplo: `feat(citas): reprogramar cita (#13)`.
-- **Pull request:** a `develop`, con `Closes #NN` en la descripción y la etiqueta **`ai-assisted`** si has generado código.
-- **CI en verde obligatorio** antes de fusionar. Si falla, corrige; no desactives comprobaciones.
-- **Versionado (SemVer):** cada iteración sube la MINOR (v0.1.0, v0.2.0, v0.3.0); la **v1.0.0 es la entrega final** con interfaces congeladas. PATCH = corrección sin tocar interfaces; MINOR = añadir compatible; **MAJOR = romper algo que otros usan** (lo deciden Víctor y Abraham). Cada módulo Maven lleva su propia versión.
-- **Versiones simples:** no se usa `-SNAPSHOT`. Cada módulo sube **+1 MINOR por cada caso de uso** que lo modifique; el `pom` padre refleja la versión del producto y sube una MINOR al cerrar cada iteración/release.
-- **Hitos:** v0.1.0 (23/11), v0.2.0 (30/11), v0.3.0 (04/12), v1.0.0-rc.1 (09/12), v1.0.0 (15/12).
-- Cada tag anotado en `main` publica `MODULES.md` con las versiones de cada artefacto y el `CHANGELOG.md` (*Keep a Changelog*).
-
-## 7. Cómo trabajar una issue
-
-1. Lee la issue: objetivos, disciplinas RADIT, **contratos/interfaces involucrados**, criterios de aceptación y horas.
-2. Comprueba que las interfaces que necesitas existen y están documentadas. Si no, **detente y pregunta**.
-3. Crea o confirma la rama `feature/CU-NN-nombre` desde `develop`.
-4. Implementa **de dentro hacia fuera** en el servidor (repository → service → controller) y luego el cliente (Api → controller → view).
-5. Escribe las pruebas junto al código; ejecuta `mvn clean verify` y deja el build en verde.
-6. Haz commits pequeños con mensaje convencional y número de issue.
-7. Resume en la respuesta: qué has hecho, qué contratos has usado, **qué has asumido** y qué queda pendiente.
-
-## 8. Qué NO debes hacer
-
-- Hacer commit o push a `main` o `develop`, ni forzar historia (`force push`).
-- Fusionar ni aprobar PR.
-- Cambiar, borrar o renombrar interfaces públicas, enums o DTO sin aprobación.
-- Añadir dependencias, frameworks, base de datos o módulos nuevos por tu cuenta.
-- Poner secretos, credenciales o datos clínicos reales en el código, las pruebas o los logs.
-- Saltarte el control de acceso o la auditoría "para simplificar".
-- Dejar `TODO` sin issue asociada ni código muerto.
-- Escribir en `DECISIONS.md` decisiones que no haya tomado una persona.
-
-## 9. Convenciones de código
-
-- Java 21, codificación UTF-8.
-- Nombres de clases, métodos y variables **en español**, como el código existente (`Cita`, `obtenerPorId`, `registrarAcceso`).
-- Javadoc y mensajes de commit **en español**.
-- Paquetes: `es.sescam.servidor.*` y `es.sescam.cliente.*`.
-- Una clase pública por archivo. Sin `import` con comodines.
-- Validación de entrada en el servicio, con las excepciones comunes. Los mensajes de error no revelan datos clínicos.
-
-## 10. Quién decide qué
-
-| Tema | Responsable |
-|---|---|
-| Requisitos y casos de uso | Marcelino Izquierdo (visto bueno de Álvaro García) |
-| Arquitectura e interfaces | Víctor Bravo |
-| Calidad y pruebas | Raúl Arroyo |
-| Gestión de configuración, ramas y versiones | Abraham Escalona |
-| Agentes de IA y este fichero | Juan Zopeque |
-| Coordinación y documentación | Álvaro García |
-
-## 11. Documentos de referencia
-
-- `DECISIONS.md`: decisiones arquitectónicas, suposiciones y su razonamiento.
-- `PLAN.md`: planificación, iteraciones, hitos y costes.
-- `CONTEXT.md`: contexto del software para el desarrollo guiado por especificación.
-- `README.md` y la wiki: enunciado resumido, actas y guía de lectura.
-
-## 12. Diseño y documentación de pruebas (Tema 04)
-
-Esta sección **complementa** la subsección «Pruebas» de la sección 5 y la definition of done: no las sustituye. Se aplica a **todo test** que escribas (unitario, integración, aceptación) y se basa en el temario de *Gestión de Pruebas* de la asignatura (T.04). **No escribas ningún test sin haber elaborado antes su ficha de diseño (12.7).**
-
-> **Reparto de papeles (enunciado):** las personas **diseñan** los casos de prueba unitarios y de integración; tú **implementas y ejecutas** esas pruebas. Por eso el diseño que generes es una **PROPUESTA**: debe **validarla una persona** (Raúl Arroyo, responsable de calidad) antes de cerrar el CU. Si algo no está claro en un criterio de aceptación, **pregunta; no lo interpretes por tu cuenta**.
-
-### 12.1 Principios (T.04.01)
-
-- **El objetivo de las pruebas es encontrar fallos, no demostrar que el programa funciona.** Actúa con mentalidad destructiva: un caso es bueno si es probable que descubra un defecto. Asume siempre que hay defectos.
-- **MINIMAX:** máxima eficacia (más defectos detectados) con el mínimo número de casos. Prohibido generar casos "por volumen", repetidos o aleatorios sin criterio.
-- **Terminología:** *error* (de la persona) → *defecto* (en el software) → *fallo* (desviación observable del comportamiento requerido).
-- **Caso de prueba** = valores de entrada + precondiciones + resultado esperado + postcondiciones + objetivo. **Conjunto de pruebas (test suite)** = casos con un propósito común ejecutados juntos (una clase de test por componente o CU).
-- **Oráculo:** el resultado esperado se obtiene del **requisito o criterio de aceptación**, **nunca ejecutando el código y copiando lo que devuelve**. El veredicto (pasa/falla) compara lo esperado con lo obtenido. Las salidas incluyen: valor devuelto, **excepciones**, estado resultante (repositorio) y efectos laterales (auditoría registrada, notificación enviada).
-- **Metodología (T.04.07):** siempre que sea viable, ciclo **TDD** (escribir el test que falla → implementación mínima → refactor), con el commit `test:` antes del `feat:`. Los criterios de aceptación se redactan en **Given-When-Then** (BDD/ABDD): son la definición del cliente y de ellos salen las pruebas de aceptación.
-
-### 12.2 Niveles de prueba aplicados a nuestra arquitectura (T.04.02)
-
-| Nivel | Caja | Qué se prueba | Colaboradores | Dónde |
-|---|---|---|---|---|
-| **Unitaria** | Blanca (estructural) | Una clase o método: `*ServiceImpl`, `*RepositoryMemoria`, `*ControllerImpl`, modelo, controladores y `*ApiClient` del cliente | **Dobles** de las interfaces vecinas: repositorio falso, `Auditoria` espía, `*ApiClient` falso, `*View` espía | `*/src/test/java`, clase `<Componente>Test` |
-| **Integración** | Negra (a veces blanca para ver el flujo entre capas) | Varias unidades juntas: Controller → Service → Repository en memoria; en el cliente, Controller → ApiClient → View | Implementaciones reales en memoria; **stubs** solo para integraciones externas (SSO, HCE, RIS/PACS) | Clase `<Caso>IntegracionTest` |
-| **Sistema** | Negra | Rendimiento (RNF-EF-01, p95 < 2 s), seguridad (RNF-SEG-*), resistencia (estrés), recuperación y contratos HL7/FHIR/DICOM (RNF-FUN-02) | Aplicación completa con stubs externos | It. 2 e It. N |
-| **Aceptación** | Negra | **Un test por criterio de aceptación** de la issue, redactado en Given-When-Then | Pila completa en memoria a través del controlador | Clase `<Caso>AceptacionTest`; la valida Raúl. No sustituye la aceptación real del cliente |
-
-### 12.3 Procedimiento obligatorio (antes de escribir el código del test)
-
-Para **cada operación pública** del CU bajo prueba:
-
-1. **Identifica la unidad** y su firma (parámetros, retorno, excepciones).
-2. **Enumera todas las entradas, incluido el estado:** los parámetros del método **y el estado de `this` y de los colaboradores** (contenido del repositorio, rol del `Usuario`, estado de la `Cita`, fecha actual). El estado influye en el escenario igual que los argumentos.
-3. **Clases de equivalencia** por entrada: divide su dominio en conjuntos **disjuntos** (válidos e inválidos). Se asume que el programa se comporta igual para cualquier valor de la clase.
-4. **Valores concretos** de cada clase: un representante, los **valores límite** y los de **conjetura de errores** (12.5).
-   - Límite **ligera** (por defecto): los límites de cada clase y los valores adyacentes de las clases vecinas.
-   - Límite **pesada** (CU prioritarios y reglas críticas: fechas/horas, solapes de agenda, consentimiento, permisos): además el valor inmediatamente inferior al límite dentro de la clase.
-5. **Aplica las mismas técnicas a la salida:** cada clase de salida, **incluidas las excepciones** (`EntidadNoEncontrada`, `ValidacionIncorrecta`, `AccesoDenegado`), debe producirse en al menos un caso.
-6. **Elige la estrategia de combinación** (12.4) y **justifícala por escrito**.
-7. **Genera los casos** combinando los valores y completa precondiciones y resultado esperado de cada uno.
-8. **Decisiones compuestas:** si una regla tiene ≥ 3 condiciones (por ejemplo `a && (b || c)`), documenta su tabla de verdad y aplica MC/DC (12.6).
-9. **Pide validación** a una persona (campo *Estado* de la ficha); después implementa los tests tal cual y ejecútalos.
-10. **Mide la cobertura.** Si no se alcanza el umbral, añade casos sobre lo no cubierto y vuelve a medir (bucle de T.04.03).
-
-### 12.4 Estrategia de combinación de valores (T.04.05)
-
-Los valores de cada entrada hay que **combinarlos** en casos de prueba. Elige la **menos costosa que cubra el riesgo** (MINIMAX):
-
-| Estrategia | Qué garantiza | Nº de casos | Úsala cuando |
-|---|---|---|---|
-| **Cada uso** (*each use* / *each choice*) | Cada valor seleccionado aparece en **al menos un** caso | Mínimo = tamaño de la lista de valores más larga | CU de prioridad Media/Baja; entradas independientes entre sí |
-| **Todos los pares** (*pairwise*) | **Todo par** de valores de dos entradas cualesquiera aparece al menos una vez | Al menos el producto de las dos listas más largas | **Por defecto en CU Prioritarios y Altos** con ≥ 3 entradas que interactúan |
-| **Todas las combinaciones** (*n-wise*: todas las tuplas de n elementos; con n = nº de entradas es el producto cartesiano) | **Todas** las combinaciones | Producto de todas las listas | Solo si el producto es pequeño (**≤ 16**) o la regla es crítica (permisos RNF-SEG-01, consentimiento RNF-FUN-03, solapes de agenda) |
+| `main` | — | — | Producción |
+| `develop` | `main` | — | Integración |
+| `feature/CU-NN-nombre` | `develop` | `develop` | Desarrollo de un caso de uso |
+| `release/X.Y.Z` | `develop` | `main` y `develop` | Preparación de versiones |
+| `hotfix/vX.Y.Z` | `main` | `main` y `develop` | Correcciones urgentes |
 
 Reglas:
 
-- **Valores inválidos: uno por caso**, con el resto de entradas válidas, para saber qué validación se está probando. Combina entre sí **solo los valores válidos**. Documenta aparte el **orden de validación** si importa (qué error se lanza primero).
-- Excluye **explícitamente** las combinaciones imposibles (como hace PROW con restricciones) y deja constancia en la ficha.
-- Si usas *pairwise*, **comprueba y anota que todos los pares quedan cubiertos** (tabla de pares o script reproducible).
-- Existen otras estrategias (AETG, PROW, aleatoria, antirandom). **No las uses** salvo que se apruebe. Los umbrales de esta tabla (≤ 16, prioridad → estrategia) son criterio del equipo y los ajusta Raúl.
+- Nunca hagas commits directamente en `main` o `develop`.
+- No realices `force push`.
+- No apruebes ni fusiones Pull Requests.
+- Utiliza Conventional Commits.
+- Los commits deben referenciar la issue correspondiente.
+- No desactives comprobaciones de CI para conseguir que una integración pase.
+- Respeta Semantic Versioning y las versiones actuales de los POM.
 
-### 12.5 Catálogo de conjeturas de error del proyecto (error guessing)
+# 7. Cómo trabajar una issue
 
-Incluye siempre los que apliquen a la operación:
+1. Lee la issue completa.
+2. Identifica el caso de uso y sus criterios de aceptación.
+3. Comprueba los contratos e interfaces existentes.
+4. Consulta la documentación relacionada.
+5. Comprueba la rama de trabajo.
+6. Implementa únicamente lo solicitado.
+7. Escribe y ejecuta las pruebas correspondientes.
+8. Ejecuta `mvn clean verify`.
+9. Comprueba que no se han introducido regresiones.
+10. Resume los cambios, las decisiones tomadas y los aspectos pendientes.
 
-- **Identificadores:** `null`, `0`, negativo, inexistente, ya borrado.
-- **Cadenas:** vacía, solo espacios, > 255 caracteres, acentos y `ñ`. **DNI:** en blanco, mal formado, duplicado.
-- **Fechas y horas:** fecha pasada, hoy, 29/02 en año bisiesto, cambio de mes y de año; `00:00`, `23:59`, fuera de jornada.
-- **Agenda:** misma hora, hora adyacente (fin de una = inicio de otra), solape parcial, cita contenida en otra, citas en otro día o de otro doctor.
-- **Repetición y estado:** guardar o cancelar dos veces, reprogramar una cita cancelada, transición de estado imposible.
-- **Seguridad:** usuario `null`, sin rol, rol insuficiente, varios roles.
-- **Colecciones:** vacía, un elemento, muchas.
-- **Concurrencia:** dos asignaciones simultáneas al mismo hueco.
-- **Auditoría y mensajes:** la auditoría registra usuario, acción y fecha; los mensajes de error **no revelan datos clínicos**.
+# 8. Prohibiciones
 
-### 12.6 Cobertura (T.04.03)
+Nunca debes:
 
-- **Métrica principal: cobertura de sentencias** (la más usada). Umbrales de C.2: **≥ 80 %** en CU prioritarios y **≥ 60 %** en el resto.
-- En reglas de negocio con `if`: además **cobertura de decisiones** (cada decisión evaluada a `true` y a `false`) y de **condiciones**. Una no implica la otra.
-- Decisiones compuestas: **MC/DC** (cada condición determina por sí sola el resultado al menos una vez): tabla de verdad con la **condición dominante** y el mínimo número de casos.
-- **La cobertura no demuestra ausencia de errores.** Prohibido escribir tests sin aserciones significativas solo para subir el porcentaje.
-- **Medición:** JaCoCo ya está en el `pom` raíz (informe de cada módulo en `target/site/jacoco/` tras `mvn test`). Sus **líneas/instrucciones** equivalen a la cobertura de sentencias y sus **ramas (*branch*)** a la de decisiones. No hay regla `check` que haga fallar el build: **tú** debes comprobar el umbral y anotar el resultado en la ficha. La cobertura de **condiciones** y MC/DC no la mide JaCoCo: justifícala **por análisis** (qué caso cubre cada condición). No añadas ni cambies herramientas ni reglas del `pom` sin aprobación.
-- **Autocomprobación de mutantes** (T.04.06) en los servicios de CU prioritarios: lista 3-5 mutaciones plausibles (cambiar `<` por `<=`, quitar la llamada a `Auditoria`, invertir una condición, devolver otro estado) y comprueba que **al menos un test falla** con cada una. Anota el resultado en la ficha. No añadas herramientas de mutación sin aprobación (son costosas).
+- Hacer commits o push directamente a `main` o `develop`.
+- Aprobar o fusionar Pull Requests.
+- Modificar interfaces públicas sin autorización.
+- Añadir dependencias o frameworks por iniciativa propia.
+- Introducir datos clínicos reales en pruebas o registros.
+- Omitir controles de acceso o auditoría.
+- Debilitar pruebas existentes para conseguir que pasen.
+- Eliminar aserciones significativas.
+- Utilizar `@Disabled` para ocultar errores.
+- Inventar criterios de aceptación.
+- Marcar como validado un documento que todavía no ha revisado una persona.
+- Crear documentación sin comprobar que corresponde al funcionamiento real del sistema.
 
-### 12.7 Dónde se registra todo: la ficha de diseño de pruebas
+# 9. Convenciones de código
 
-El enunciado exige que toda la documentación esté enlazada desde la wiki, y RNF-FUN-01 exige trazabilidad RF → CU → módulo → prueba. Por eso **todo lo que elijas queda registrado por escrito**:
+- Java 21.
+- Codificación UTF-8.
+- Nombres de clases, métodos y variables en español, siguiendo el código existente.
+- Javadoc y mensajes de commit en español.
+- Paquetes `es.sescam.servidor.*` y `es.sescam.cliente.*`.
+- Una clase pública por archivo.
+- Evita los imports con comodines.
+- Mantén la validación de entrada en la capa correspondiente, siguiendo la arquitectura.
+- Los mensajes de error no deben revelar información clínica.
 
-- **Una ficha por CU:** `docs/pruebas/CU-NN-diseno-pruebas.md`, enlazada desde la wiki (sección Pruebas).
-- **Matriz de trazabilidad:** `docs/pruebas/MATRIZ-TRAZABILIDAD.md` con *RF → CU → módulo → criterio de aceptación → ID del caso → clase y método de test*. Se actualiza al cerrar la issue.
-- **Cada test se enlaza con su caso:** ID `TC-<CU>-<nn>` en `@DisplayName("TC-13-04 · ...")` y Javadoc con la ruta de la ficha. **Un test = un caso** (un solo motivo de fallo). Usa `@ParameterizedTest` cuando varios casos solo cambian los valores (por ejemplo los límites), conservando un ID por fila.
-- La ficha es parte del PR. Se etiqueta `ai-assisted` si la has generado tú.
+# 10. Responsabilidades del equipo
 
-Plantilla (copia esta estructura):
-
-````markdown
-# CU-NN · <nombre> — Diseño de pruebas
-
-Estado: PROPUESTA (IA) | VALIDADA por <persona> el <fecha>
-Autoría: <persona> con agente <modelo> · ai-assisted
-Trazabilidad: RF-NN · CU-NN · RNF-... · criterios de aceptación CA-1..CA-n
-
-## 1. Unidades bajo prueba
-| Unidad | Firma | Nivel | Caja |
-|---|---|---|---|
-
-## 2. Entradas, clases de equivalencia y valores (una tabla por operación)
-| Entrada (parámetro o estado) | Clases de equivalencia | Valores seleccionados | Técnica |
-|---|---|---|---|
-| ... | EQ1 ... · EQ2 ... | ... | EQ · LÍM-ligera · LÍM-pesada · CONJ |
-
-| Clase de salida | Resultado esperado (valor, excepción, estado, efecto) |
+| Responsabilidad | Responsable |
 |---|---|
+| Requisitos y casos de uso | Marcelino Izquierdo |
+| Visto bueno de requisitos | Álvaro García |
+| Arquitectura e interfaces | Víctor Bravo |
+| Calidad y pruebas | Raúl Arroyo |
+| Gestión de configuración | Abraham Escalona |
+| Agentes de IA y este fichero | Juan Zopeque |
+| Coordinación y documentación | Álvaro García |
 
-## 3. Estrategia de combinación
-Estrategia: each use | pairwise | n-wise · Justificación: ...
-Combinaciones posibles: X · Casos generados: Y · Combinaciones excluidas y motivo: ...
-(Si pairwise: tabla de pares cubiertos)
+No tomes decisiones que correspondan a los responsables anteriores.
 
-## 4. Casos de prueba
-| ID | Criterio / RNF | Nombre | Objetivo | Precondiciones | Acciones | Datos de entrada | Resultado esperado (oráculo) | Postcondiciones |
-|---|---|---|---|---|---|---|---|---|
+# 11. Documentación de referencia
 
-## 5. Decisiones compuestas (MC/DC)
-Tabla de verdad y condición dominante, o «No aplica».
+Antes de realizar cambios, consulta los documentos existentes y utiliza siempre la versión vigente.
 
-## 6. Cobertura
-Objetivo (≥ 80 % / ≥ 60 %) y ramas o condiciones cubiertas por cada caso.
+Referencias principales:
 
-## 7. Mutantes (CU prioritarios)
-| Mutación | Test que la detecta |
-|---|---|
+- `README.md`: contexto general del proyecto y ejecución.
+- `DECISIONS.md`: decisiones arquitectónicas.
+- `PLAN.md`: planificación, cuando esté disponible.
+- `CONTEXT.md`: contexto para el desarrollo guiado por especificación, cuando esté disponible.
+- Wiki de GitHub: requisitos, casos de uso, actas, calidad y planificación.
+- `docs/`: documentación técnica y material del proyecto.
 
-## 8. Registro de ejecución
-Fecha · resultado · defectos encontrados.
-````
+No inventes el contenido de documentos que no encuentres.
 
-### 12.8 Ejemplo ilustrativo (extracto, valores por validar)
+---
 
-Operación `CitaService.asignarCita(Long citaId, LocalDate fecha, LocalTime hora, Usuario usuario)` · nivel unitario, caja blanca, con `CitaRepositoryMemoria` y `AuditoriaStub`.
+# 12. Diseño y documentación de pruebas (Tema 04)
 
-| Entrada | Clases de equivalencia | Valores seleccionados | Técnica |
+Esta sección establece el procedimiento obligatorio para diseñar, documentar, implementar y ejecutar pruebas en el proyecto.
+
+Complementa la sección 5 (Calidad), pero no la sustituye.
+
+**Ninguna prueba debe implementarse sin haber elaborado previamente su correspondiente diseño y documentación.**
+
+El diseño generado por IA es una propuesta que debe revisar y validar una persona, especialmente Raúl Arroyo, responsable de calidad.
+
+Si existen ambigüedades en los requisitos o criterios de aceptación, detente y pregunta. No inventes comportamientos esperados.
+
+## 12.1. Principios fundamentales (T.04.01)
+
+### Objetivo de las pruebas
+
+El objetivo de las pruebas es encontrar defectos, no demostrar que el programa funciona.
+
+Trabaja con mentalidad destructiva:
+
+- Busca situaciones en las que el sistema pueda fallar.
+- Identifica entradas incorrectas.
+- Analiza los valores límite.
+- Comprueba las restricciones del negocio.
+- Examina las interacciones entre parámetros.
+- Considera los estados previos del sistema.
+
+### Principio MINIMAX
+
+Se busca obtener la máxima eficacia en la detección de defectos utilizando el menor número razonable de casos de prueba.
+
+Por tanto:
+
+- No generes casos repetidos.
+- No generes combinaciones indiscriminadamente.
+- No utilices valores aleatorios sin justificación.
+- Prioriza escenarios que puedan detectar defectos reales.
+- Justifica siempre las decisiones tomadas.
+
+### Terminología
+
+Mantén la siguiente distinción:
+
+- Error: equivocación humana.
+- Defecto: imperfección introducida en el software.
+- Fallo: comportamiento observable que se desvía de lo requerido.
+
+### Estructura de un caso de prueba
+
+Cada caso debe contener:
+
+1. Identificador único.
+2. Objetivo.
+3. Precondiciones.
+4. Valores de entrada.
+5. Acciones.
+6. Resultado esperado.
+7. Postcondiciones.
+
+El resultado esperado debe estar justificado mediante un requisito o criterio de aceptación.
+
+Nunca obtengas el resultado esperado ejecutando el código y copiando su salida.
+
+## 12.2. Niveles de prueba aplicados a nuestra arquitectura (T.04.02)
+
+| Nivel | Tipo de caja | Qué se prueba | Colaboradores | Ubicación |
+|---|---|---|---|---|
+| Unitaria | Blanca | Una clase o método individual | Dobles de interfaces | `servidor/src/test/java` o `cliente/src/test/java` |
+| Integración | Negra / blanca | Comunicación entre varias unidades | Implementaciones reales en memoria y stubs | Módulo correspondiente |
+| Sistema | Negra | Comportamiento del sistema completo | Aplicación completa | Pruebas de integración global |
+| Aceptación | Negra | Criterios de aceptación de un caso de uso | Pila completa del sistema | Módulo correspondiente |
+
+### Pruebas unitarias
+
+Comprueban el comportamiento individual de:
+
+- Servicios.
+- Repositorios.
+- Controladores.
+- Modelos.
+- Componentes del cliente.
+
+Utiliza dobles de prueba cuando sea necesario:
+
+- Repositorios falsos.
+- Auditorías espía.
+- API falsas.
+- Vistas espía.
+
+El objetivo es aislar el componente bajo prueba.
+
+### Pruebas de integración
+
+Comprueban la interacción entre varias unidades.
+
+Ejemplos:
+
+- Controller → Service → Repository.
+- Controller del cliente → ApiClient → View.
+
+Utiliza implementaciones reales en memoria y stubs para integraciones externas.
+
+### Pruebas de sistema
+
+Comprueban el comportamiento global:
+
+- Seguridad.
+- Rendimiento.
+- Recuperación.
+- Integraciones.
+- Resistencia.
+- Comunicación entre cliente y servidor.
+
+### Pruebas de aceptación
+
+Comprueban que el sistema satisface los criterios de aceptación del caso de uso.
+
+Los escenarios deben redactarse utilizando Given-When-Then:
+
+- Given: situación inicial.
+- When: acción realizada.
+- Then: resultado esperado.
+
+Cada criterio de aceptación debe tener cobertura mediante uno o varios casos de prueba.
+
+## 12.3. Procedimiento obligatorio de diseño
+
+Antes de escribir cualquier prueba, sigue este procedimiento.
+
+### Paso 1. Identificación de las unidades bajo prueba
+
+Para cada operación pública:
+
+- Identifica la clase y el método.
+- Consulta su firma.
+- Identifica los parámetros.
+- Identifica el valor devuelto.
+- Identifica las excepciones posibles.
+- Identifica los efectos secundarios.
+
+### Paso 2. Identificación de entradas
+
+No consideres únicamente los parámetros del método.
+
+También debes identificar los estados que afectan al comportamiento:
+
+- Estado de las entidades.
+- Contenido del repositorio.
+- Usuario autenticado.
+- Rol del usuario.
+- Permisos.
+- Estado de las citas.
+- Fechas y horas.
+- Estado de los colaboradores.
+
+Cada elemento que pueda modificar el resultado debe considerarse una entrada del diseño.
+
+### Paso 3. Clases de equivalencia (T.04.04)
+
+Divide el dominio de cada entrada en clases de equivalencia.
+
+Las clases deben ser:
+
+- Disjuntas.
+- Representativas.
+- Justificadas.
+- Separadas entre válidas e inválidas.
+
+Ejemplo:
+
+| Entrada | Clase | Descripción |
+|---|---|---|
+| ID | EQ1 | Identificador nulo |
+| ID | EQ2 | Identificador negativo |
+| ID | EQ3 | Identificador inexistente |
+| ID | EQ4 | Identificador existente |
+| ID | EQ5 | Identificador existente pero asociado a un estado incompatible |
+
+No copies este ejemplo sin adaptarlo a la operación real.
+
+### Paso 4. Selección de valores
+
+Para cada clase de equivalencia selecciona valores concretos.
+
+Debes considerar:
+
+**Valores representativos:**
+- Un representante de cada clase válida.
+- Un representante de cada clase inválida.
+
+**Valores límite:**
+- Límites inferiores.
+- Límites superiores.
+- Valores inmediatamente anteriores y posteriores cuando corresponda.
+
+Se distinguen dos niveles:
+
+- Límite ligero: límites de las clases y valores adyacentes de clases vecinas.
+- Límite pesado: añade valores interiores inmediatamente próximos al límite cuando el riesgo lo justifique.
+
+El límite pesado debe priorizarse en operaciones críticas, por ejemplo:
+
+- Fechas y horas.
+- Solapamientos de agenda.
+- Permisos.
+- Consentimiento informado.
+- Duraciones.
+- Restricciones de seguridad.
+
+**Conjetura de errores (Error Guessing):**
+
+Incluye situaciones que, por experiencia, pueden producir defectos.
+
+Utiliza el catálogo de la sección 12.7.
+
+### Paso 5. Identificación de clases de salida
+
+Identifica todos los resultados posibles:
+
+- Operación realizada correctamente.
+- Operación rechazada.
+- Excepciones.
+- Cambios de estado.
+- Efectos secundarios.
+- Registros de auditoría.
+- Notificaciones cuando correspondan.
+
+Cada clase de salida relevante debe quedar cubierta por uno o varios casos.
+
+### Paso 6. Elección de la estrategia de combinación
+
+Selecciona obligatoriamente una de estas dos estrategias:
+
+- Each-Use.
+- Pair-Wise.
+
+La elección depende del contexto del caso de uso y debe justificarse.
+
+Consulta la sección 12.4.
+
+### Paso 7. Generación de casos
+
+Genera los casos utilizando los valores seleccionados.
+
+Cada caso debe contener:
+
+- Entradas concretas.
+- Precondiciones.
+- Acciones.
+- Resultado esperado.
+- Postcondiciones.
+- Objetivo de la prueba.
+
+### Paso 8. Análisis de decisiones
+
+Si existen condiciones compuestas, analiza sus decisiones y aplica MC/DC cuando corresponda.
+
+Consulta la sección 12.8.
+
+### Paso 9. Validación humana
+
+La documentación debe marcarse como:
+
+`PROPUESTA (IA)`
+
+No marques una ficha como validada sin revisión humana.
+
+### Paso 10. Implementación y ejecución
+
+Una vez validado el diseño:
+
+1. Implementa las pruebas.
+2. Relaciona cada prueba con su identificador documental.
+3. Ejecuta las pruebas.
+4. Corrige los defectos encontrados.
+5. Comprueba la cobertura.
+6. Actualiza el informe con los resultados reales.
+
+---
+
+## 12.4. Estrategias de combinación de valores (T.04.05)
+
+Las únicas estrategias de generación permitidas son **Each-Use y Pair-Wise**.
+
+No utilices otras estrategias de combinación.
+
+La elección debe realizarse teniendo en cuenta el número de entradas, sus clases de equivalencia, las dependencias entre ellas y el riesgo de las interacciones.
+
+### 12.4.1. Each-Use (Each Choice)
+
+**Objetivo:** garantizar que cada valor seleccionado de cada entrada aparece al menos una vez en el conjunto de pruebas.
+
+Características:
+
+- Cada valor de cada parámetro debe aparecer en algún caso.
+- No garantiza que todas las combinaciones entre parámetros estén cubiertas.
+- Permite reducir considerablemente el número de pruebas.
+- Es apropiado cuando las entradas son relativamente independientes.
+
+El número mínimo teórico de casos para cubrir todos los valores seleccionados es el tamaño de la lista de valores más larga, siempre que sea posible combinarlos sin restricciones.
+
+Ejemplo:
+
+| Caso | Entrada A | Entrada B | Entrada C |
 |---|---|---|---|
-| `usuario` | EQ1 nulo · EQ2 sin rol ADMINISTRATIVO · EQ3 con rol ADMINISTRATIVO | `null`; usuario PACIENTE; usuario ADMINISTRATIVO | EQ · CONJ (nulo) |
-| `citaId` | EQ1 nulo · EQ2 no existe · EQ3 existe y PENDIENTE · EQ4 existe y no PENDIENTE | `null`; `999L`; id de cita PENDIENTE; id de cita CONFIRMADA | EQ · CONJ |
-| `fecha` | EQ1 nula · EQ2 válida | `null`; `2026-11-23` | EQ · CONJ |
-| `hora` | EQ1 nula · EQ2 válida | `null`; `10:00` | EQ · CONJ |
-| Agenda del doctor (estado del colaborador) | EQ1 sin citas confirmadas ese día · EQ2 con cita confirmada a otra hora · EQ3 con cita confirmada a la misma hora | vacía; confirmada a `09:00`; confirmada a `10:00` | EQ · LÍM (igual / distinta) |
+| TC-01 | A1 | B1 | C1 |
+| TC-02 | A2 | B2 | C2 |
+| TC-03 | A3 | B1 | C3 |
 
-Salidas: cita asignada con estado `CONFIRMADA` y **un** evento de auditoría con usuario y acción `ASIGNAR` · `AccesoDenegado` · `ValidacionIncorrecta` (id nulo, fecha u hora nulas, cita no pendiente, hora ocupada) · `EntidadNoEncontrada`.
+Comprobación:
 
-**Combinación:** 3 × 4 × 2 × 2 × 3 = **144** combinaciones posibles. Se usa **cada uso** sobre las clases válidas más **un valor inválido por caso**: 2 casos positivos (agenda vacía / con otra hora) + 8 negativos = **10 casos**.
+- A1, A2 y A3 aparecen.
+- B1 y B2 aparecen.
+- C1, C2 y C3 aparecen.
 
-| ID | Criterio | Nombre | Precondiciones | Datos de entrada | Resultado esperado |
-|---|---|---|---|---|---|
-| TC-13-01 | CA-1 | Asigna cita pendiente con agenda vacía | Cita PENDIENTE; agenda vacía | ADMINISTRATIVO, id pendiente, `2026-11-23`, `10:00` | Estado `CONFIRMADA`; 1 evento de auditoría (`ASIGNAR`) |
-| TC-13-03 | RNF-SEG-01 | Rechaza usuario sin rol administrativo | Cita PENDIENTE | PACIENTE, id pendiente, fecha y hora válidas | `AccesoDenegado`; cita sin cambios; sin evento de auditoría |
-| TC-13-07 | CA-1 | Rechaza cita no pendiente | Cita CONFIRMADA | ADMINISTRATIVO, id confirmada, fecha y hora válidas | `ValidacionIncorrecta` |
-| TC-13-10 | CA-4 | Rechaza hora ocupada | Otra cita CONFIRMADA del doctor el mismo día a `10:00` | ADMINISTRATIVO, id pendiente, `2026-11-23`, `10:00` | `ValidacionIncorrecta` |
+Todos los valores seleccionados quedan cubiertos.
 
-**Aviso de oráculo:** el criterio *«el sistema impide solapar citas en la misma agenda»* no dice si "solapar" es la **misma hora de inicio** o el **intervalo según la duración de la prueba**. El valor límite `10:01` debe aceptarse o rechazarse según la interpretación. **Si el criterio es ambiguo, pregunta; no decidas el resultado esperado mirando lo que hace el código.**
+**Cuándo utilizarlo:**
 
-### 12.9 Prohibiciones y cierre al probar
+- Casos de uso de complejidad baja o media.
+- Entradas que presentan poca dependencia entre sí.
+- Operaciones sencillas.
+- Cuando las interacciones entre parámetros no representan un riesgo significativo.
 
-- **No escribas un test sin su ficha de diseño**, ni con valores elegidos al azar o "los que pasan".
-- **No calcules el resultado esperado ejecutando el código** y copiando su salida: el oráculo sale del criterio de aceptación.
-- **No generes más casos de los necesarios** (combinación cartesiana indiscriminada) **ni tests sin aserciones** solo para subir la cobertura.
-- **No marques la ficha como VALIDADA:** eso lo hace una persona.
-- **Complemento a la definition of done:** además de lo indicado en la sección 5, la issue solo se cierra con la ficha `docs/pruebas/CU-NN-diseno-pruebas.md` validada por una persona y la matriz de trazabilidad actualizada.
+### 12.4.2. Pair-Wise
+
+**Objetivo:** garantizar que todas las parejas posibles de valores de cada par de entradas aparecen al menos una vez en el conjunto de pruebas.
+
+Características:
+
+- Considera las interacciones entre dos entradas.
+- Detecta defectos derivados de combinaciones de parámetros.
+- Es más exhaustivo que Each-Use.
+- Requiere comprobar la cobertura de todos los pares.
+
+Para cada pareja de entradas A y B, deben aparecer todas las combinaciones posibles de sus valores seleccionados.
+
+Si A tiene 3 valores y B tiene 2, deben aparecer las 6 parejas:
+
+| Pareja | Valor A | Valor B |
+|---|---|---|
+| 1 | A1 | B1 |
+| 2 | A1 | B2 |
+| 3 | A2 | B1 |
+| 4 | A2 | B2 |
+| 5 | A3 | B1 |
+| 6 | A3 | B2 |
+
+Cuando existan más de dos entradas, deben comprobarse todas las parejas de parámetros:
+
+- A-B.
+- A-C.
+- B-C.
+- Y así sucesivamente.
+
+No basta con comprobar únicamente los dos parámetros que tengan más valores.
+
+**Cuándo utilizarlo:**
+
+- Casos de uso con varias entradas que interactúan.
+- Casos de uso de prioridad alta.
+- Operaciones con reglas de negocio condicionadas por varios parámetros.
+- Operaciones donde las combinaciones puedan provocar errores.
+- Operaciones con diferentes roles, estados, permisos o restricciones.
+
+### 12.4.3. Criterio de selección
+
+Utiliza esta tabla como orientación:
+
+| Contexto del caso de uso | Estrategia recomendada |
+|---|---|
+| Operación sencilla con entradas independientes | Each-Use |
+| Operación de complejidad baja | Each-Use |
+| Operación con varias entradas relacionadas | Pair-Wise |
+| Operación con reglas condicionadas por diferentes parámetros | Pair-Wise |
+| Caso de uso prioritario con interacciones relevantes | Pair-Wise |
+| Operación con estados, roles y permisos combinados | Pair-Wise |
+
+La prioridad no debe ser el único criterio. Analiza las reglas reales del caso de uso.
+
+Si existen dos entradas con una interacción especialmente importante, Pair-Wise puede ser más apropiado incluso cuando el número de entradas sea reducido.
+
+### 12.4.4. Tratamiento de valores inválidos
+
+Los valores inválidos se tratarán de forma independiente.
+
+Reglas obligatorias:
+
+1. No mezcles varios valores inválidos en un mismo caso salvo que el requisito exija comprobar expresamente esa combinación.
+2. Para comprobar una validación, utiliza un único valor inválido y mantén válidas las demás entradas.
+3. Documenta qué validación se pretende comprobar.
+4. Identifica la excepción esperada.
+5. Si existe un orden de validación, comprueba su comportamiento.
+
+Los valores inválidos no deben introducirse indiscriminadamente en la generación combinatoria de valores válidos.
+
+### 12.4.5. Restricciones entre entradas
+
+Algunas combinaciones pueden ser imposibles o carecer de sentido.
+
+Por ejemplo:
+
+- Un usuario no puede tener un rol que no exista.
+- Una cita cancelada no puede encontrarse simultáneamente en estado realizada.
+- Una fecha de finalización no puede preceder a una fecha de inicio cuando el requisito lo prohíba.
+
+Cuando existan restricciones:
+
+- Identifícalas.
+- Justifica las combinaciones imposibles.
+- Exclúyelas de la generación.
+- No las cuentes como parejas válidas pendientes de cubrir.
+- Comprueba que la exclusión no oculta escenarios que deberían producir un error.
+
+### 12.4.6. Verificación de cobertura
+
+La comprobación de la estrategia es obligatoria.
+
+**Para Each-Use:**
+
+Incluye una tabla que demuestre que cada valor seleccionado aparece al menos una vez.
+
+**Para Pair-Wise:**
+
+Incluye una tabla de cobertura de parejas.
+
+Debe comprobarse que cada combinación válida de valores de cada pareja de entradas aparece al menos una vez.
+
+Puedes utilizar cálculos manuales o un pequeño script auxiliar para verificarlo.
+
+Si utilizas un script:
+
+- Inclúyelo o explica cómo reproducirlo.
+- Indica las entradas y restricciones.
+- Explica el criterio de cobertura.
+- Muestra el resultado de la comprobación.
+
+No declares una cobertura completa basándote únicamente en que la tabla parece correcta.
+
+---
+
+## 12.5. Catálogo de conjeturas de error (Error Guessing)
+
+Analiza los siguientes casos cuando sean aplicables.
+
+| Categoría | Situaciones que deben considerarse |
+|---|---|
+| Identificadores | `null`, cero, negativo, inexistente, eliminado |
+| Cadenas | Vacía, espacios, longitud excesiva, acentos, caracteres especiales |
+| DNI | Vacío, formato incorrecto, duplicado |
+| Fechas | Pasadas, actuales, futuras, cambio de mes, cambio de año, año bisiesto |
+| Horas | `00:00`, `23:59`, fuera de jornada |
+| Agenda | Misma hora, hora adyacente, solapamiento parcial, cita contenida en otra |
+| Estados | Transición imposible, operación repetida, estado incompatible |
+| Seguridad | Usuario nulo, sin rol, rol insuficiente, rol incorrecto |
+| Colecciones | Vacía, un elemento, muchos elementos |
+| Concurrencia | Dos operaciones sobre el mismo recurso |
+| Auditoría | Falta de registro, usuario incorrecto, acción incorrecta |
+| Mensajes | Información clínica expuesta en errores |
+
+No es necesario incluir todas las situaciones en todos los casos de uso.
+
+Selecciona únicamente las que tengan sentido para la operación analizada y justifica las exclusiones relevantes.
+
+---
+
+## 12.6. Cobertura de pruebas (T.04.03)
+
+La cobertura permite evaluar qué partes del código han sido ejecutadas durante las pruebas.
+
+### Cobertura de sentencias
+
+Es la métrica principal.
+
+Umbrales:
+
+- CU prioritarios: mínimo 80 %.
+- Resto de CU: mínimo 60 %.
+
+### Cobertura de decisiones
+
+Comprueba que cada decisión del programa se evalúa tanto a verdadero como a falso.
+
+### Cobertura de condiciones
+
+Comprueba que las condiciones individuales de las decisiones compuestas se evalúan adecuadamente.
+
+### MC/DC
+
+Se debe analizar cuando existan decisiones compuestas relevantes.
+
+Cada condición debe demostrar que puede modificar por sí misma el resultado de la decisión.
+
+### Herramientas de medición
+
+Antes de utilizar una herramienta de cobertura:
+
+1. Comprueba los POM actuales.
+2. Identifica qué herramientas están realmente configuradas.
+3. Consulta cómo se generan los informes.
+4. No presupongas que una dependencia o plugin está instalado.
+5. No añadas herramientas ni modifiques la configuración Maven sin autorización.
+
+Si JaCoCo está configurado, utiliza los informes generados por él.
+
+Si no está configurado, informa de esta limitación y solicita autorización antes de introducirlo.
+
+La cobertura de sentencias, decisiones y MC/DC debe diferenciarse claramente.
+
+Una cobertura elevada no demuestra que el programa esté libre de defectos.
+
+No escribas pruebas sin aserciones significativas únicamente para aumentar el porcentaje.
+
+---
+
+## 12.7. Documentación de diseño de pruebas
+
+Toda la documentación de diseño debe almacenarse en:
+
+`docs/testing/`
+
+Esta carpeta contendrá un informe independiente por cada caso de uso para el que se diseñen pruebas.
+
+Estructura:
+
+```text
+docs/
+└── testing/
+    ├── CU-01-diseno-pruebas.md
+    ├── CU-02-diseno-pruebas.md
+    ├── CU-03-diseno-pruebas.md
+    ├── ...
+    └── MATRIZ-TRAZABILIDAD.md
+```
+
+Los ejemplos anteriores son orientativos. Solo deben crearse los informes de los casos de uso que realmente se hayan analizado.
+
+No generes informes vacíos para casos de uso que todavía no se hayan probado.
+
+### 12.7.1. Contenido obligatorio de cada informe
+
+Cada documento debe contener:
+
+1. Identificación del caso de uso.
+2. Requisitos y criterios de aceptación relacionados.
+3. Pseudocódigo o descripción de la lógica relevante.
+4. Identificación de las unidades bajo prueba.
+5. Entradas y estados relevantes.
+6. Clases de equivalencia.
+7. Valores representativos y límites.
+8. Conjetura de errores.
+9. Estrategia de combinación seleccionada.
+10. Cálculos de generación de casos.
+11. Tabla completa de casos de prueba.
+12. Justificación de resultados esperados.
+13. Análisis de decisiones y MC/DC.
+14. Comprobación de cobertura.
+15. Registro de ejecución.
+
+### 12.7.2. Plantilla obligatoria
+
+Utiliza esta plantilla como estructura de cada informe.
+
+```markdown
+# CU-NN · Nombre del caso de uso — Diseño de pruebas
+
+**Estado:** PROPUESTA (IA) / VALIDADA
+**Responsable de validación:** Pendiente / Nombre
+**Fecha:** DD/MM/AAAA
+**Autoría:** Equipo / Agente IA
+**Trazabilidad:** RF-NN · CU-NN · RNF relacionados
+
+---
+
+## 1. Descripción del caso de uso
+
+Explicación breve de la funcionalidad que se va a probar.
+
+Indicar:
+- Actor principal.
+- Objetivo.
+- Precondiciones.
+- Flujo principal.
+- Flujos alternativos.
+- Excepciones.
+- Criterios de aceptación.
+
+## 2. Pseudocódigo
+
+Representación simplificada de la lógica que se está analizando.
+
+Debe reflejar las reglas reales del requisito.
+
+No inventar condiciones ni comportamientos.
+
+## 3. Unidades bajo prueba
+
+| Unidad | Método | Parámetros | Resultado | Nivel |
+|---|---|---|---|---|
+| | | | | |
+
+## 4. Identificación de entradas
+
+| Entrada | Descripción | Valores o estados posibles |
+|---|---|---|
+| | | |
+
+Incluir tanto parámetros como estados de las entidades
+y colaboradores que afecten al resultado.
+
+## 5. Clases de equivalencia y valores seleccionados
+
+| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
+|---|---|---|---|---|
+| | | | | |
+
+Justificar las clases y los valores elegidos.
+
+## 6. Estrategia de combinación
+
+**Estrategia seleccionada:** Each-Use / Pair-Wise.
+
+**Justificación:**
+
+Explicar por qué esta estrategia es la más apropiada
+para las características del caso de uso.
+
+**Valores utilizados:**
+
+Enumerar los valores seleccionados de cada entrada.
+
+**Cálculos:**
+
+Mostrar los cálculos necesarios para justificar
+el número de casos generados.
+
+**Restricciones:**
+
+Indicar combinaciones imposibles y su justificación.
+
+**Verificación de cobertura:**
+
+Demostrar que se cumplen las garantías de la estrategia.
+
+## 7. Tabla de casos de prueba
+
+| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
+|---|---|---|---|---|---|---|
+| TC-CU-NN-01 | | | | | | |
+
+Cada fila representa un caso de prueba independiente.
+
+## 8. Verificación de Each-Use / Pair-Wise
+
+Si se utiliza Each-Use:
+
+| Entrada | Valor seleccionado | Caso(s) donde aparece | Cubierto |
+|---|---|---|---|
+| | | | Sí / No |
+
+Si se utiliza Pair-Wise:
+
+| Pareja de entradas | Valores combinados | Caso(s) donde aparece | Cubierto |
+|---|---|---|---|
+| | | | Sí / No |
+
+Indicar el total de parejas que deben cubrirse,
+las cubiertas y las exclusiones justificadas.
+
+## 9. Cobertura de decisiones y MC/DC
+
+Identificar las decisiones y condiciones relevantes.
+
+Incluir tablas de verdad cuando corresponda.
+
+Indicar los casos que cubren cada decisión y condición.
+
+Si no aplica, justificarlo.
+
+## 10. Cobertura de código
+
+**Umbral aplicable:** 80 % / 60 %.
+
+| Métrica | Resultado | Umbral | Cumplido |
+|---|---|---|---|
+| Sentencias | | | |
+| Decisiones | | | |
+| Condiciones / MC/DC | | | |
+
+Indicar la herramienta y el método de medición.
+
+## 11. Resultados de ejecución
+
+| ID | Resultado obtenido | Resultado esperado | Estado | Observaciones |
+|---|---|---|---|---|
+| | | | | |
+
+## 12. Conclusiones
+
+- Casos diseñados.
+- Cobertura conseguida.
+- Defectos encontrados.
+- Aspectos pendientes.
+- Limitaciones.
+- Recomendaciones.
+
+---
+
+**Validación humana:** Pendiente / Validado por __________
+**Fecha de validación:** __________
+```
+
+### 12.7.3. Identificación de los casos de prueba
+
+Cada caso debe tener un identificador único:
+
+`TC-CU-NN-XX`
+
+Ejemplos:
+
+- `TC-CU-13-01`
+- `TC-CU-13-02`
+- `TC-CU-13-03`
+
+Estos identificadores deben coincidir entre:
+
+- El informe Markdown.
+- El nombre descriptivo de la prueba automatizada.
+- La matriz de trazabilidad.
+
+En JUnit utiliza `@DisplayName` para identificar los casos.
+
+Ejemplo:
+
+```java
+@DisplayName("TC-CU-13-01 - Asignar cita correctamente")
+@Test
+void asignarCitaCorrectamente() {
+    // Implementación de la prueba
+}
+```
+
+Cuando varios casos únicamente cambien sus valores de entrada, puedes utilizar `@ParameterizedTest`, manteniendo un identificador individual para cada escenario.
+
+### 12.7.4. Matriz de trazabilidad
+
+Mantén un documento:
+
+`docs/testing/MATRIZ-TRAZABILIDAD.md`
+
+Debe relacionar:
+
+| RF | CU | Módulo | Criterio de aceptación | ID de prueba | Clase de test | Método |
+|---|---|---|---|---|---|---|
+| RF-NN | CU-NN | servidor/cliente | CA-1 | TC-CU-NN-01 | | |
+
+Actualízala cuando se incorpore o modifique la cobertura de un caso de uso.
+
+La trazabilidad debe permitir identificar qué requisito se prueba, mediante qué caso y en qué clase y método está implementado.
+
+---
+
+## 12.8. Análisis de decisiones y MC/DC
+
+Cuando una operación contenga decisiones compuestas, identifica sus condiciones individuales.
+
+Ejemplo:
+
+```java
+if (usuarioValido && tienePermiso && citaPendiente) {
+    // Operación
+}
+```
+
+Identifica:
+
+- A = usuario válido.
+- B = tiene permiso.
+- C = cita pendiente.
+
+La decisión es:
+
+`A && B && C`
+
+Debes elaborar una tabla de verdad:
+
+| A | B | C | Resultado |
+|---|---|---|---|
+| V | V | V | V |
+| F | V | V | F |
+| V | F | V | F |
+| V | V | F | F |
+
+Después identifica los casos necesarios para demostrar que cada condición puede modificar independientemente el resultado.
+
+No confundas:
+
+- Cobertura de sentencias.
+- Cobertura de decisiones.
+- Cobertura de condiciones.
+- MC/DC.
+
+Son criterios diferentes.
+
+Si una regla contiene varias condiciones, documenta el análisis y justifica los casos seleccionados.
+
+Si no existen decisiones compuestas relevantes, indica expresamente que MC/DC no aplica.
+
+---
+
+## 12.9. Implementación de las pruebas
+
+Una vez validado el diseño:
+
+### Tecnología
+
+Utiliza:
+
+- Java 21.
+- Maven.
+- JUnit Jupiter, según las dependencias declaradas en los POM actuales.
+
+No añadas dependencias sin autorización.
+
+### Ubicación
+
+Las pruebas automatizadas deben estar en los módulos correspondientes:
+
+```text
+servidor/src/test/java/
+cliente/src/test/java/
+```
+
+Respeta los paquetes y convenciones del código existente.
+
+### Reglas de implementación
+
+1. Un caso de prueba debe tener un objetivo claro.
+2. Utiliza nombres descriptivos.
+3. Mantén la relación con el identificador documental.
+4. Prepara los estados iniciales necesarios.
+5. Comprueba tanto los resultados como los efectos secundarios.
+6. Verifica las excepciones esperadas.
+7. No compartas estados entre pruebas de forma que puedan contaminarse.
+8. Utiliza dobles para aislar dependencias cuando sea necesario.
+9. No utilices red ni datos clínicos reales.
+10. No modifiques el código de producción para hacer que una prueba pase sin justificarlo.
+
+### Oráculo de prueba
+
+El resultado esperado debe derivarse de:
+
+- Requisitos.
+- Criterios de aceptación.
+- Reglas de negocio documentadas.
+- Contratos de las interfaces.
+
+Nunca debe derivarse de ejecutar previamente el código.
+
+---
+
+## 12.10. Ejecución y cierre
+
+Una vez implementadas las pruebas:
+
+1. Ejecuta las pruebas individuales.
+2. Ejecuta la suite del módulo.
+3. Ejecuta `mvn clean verify` desde la raíz.
+4. Comprueba que no existen regresiones.
+5. Registra los resultados.
+6. Mide la cobertura disponible.
+7. Identifica los escenarios no cubiertos.
+8. Actualiza el informe de diseño.
+9. Actualiza la matriz de trazabilidad.
+10. Deja constancia de los defectos encontrados.
+
+Si una prueba falla:
+
+- Analiza el motivo.
+- Comprueba si el defecto está en la implementación o en el diseño.
+- No modifiques el resultado esperado para hacerla pasar.
+- Si el requisito es ambiguo, pregunta antes de cambiar el oráculo.
+
+---
+
+## 12.11. Autocomprobación de mutantes (T.04.06)
+
+En servicios prioritarios, identifica entre 3 y 5 mutaciones plausibles.
+
+Ejemplos:
+
+- Cambiar `<` por `<=`.
+- Invertir una condición.
+- Eliminar una comprobación de permisos.
+- Eliminar una llamada a auditoría.
+- Devolver un estado incorrecto.
+
+Comprueba que al menos una prueba detectaría cada mutación.
+
+Documenta:
+
+| Mutación | Caso de prueba que la detecta | Resultado |
+|---|---|---|
+| | | |
+
+No incorpores herramientas de mutación ni dependencias adicionales sin autorización.
+
+---
+
+## 12.12. Instrucción de trabajo para generar un diseño de pruebas
+
+Cuando recibas la tarea de diseñar las pruebas de un caso de uso, sigue esta instrucción:
+
+**PROMPT DE TRABAJO OBLIGATORIO**
+
+Analiza exclusivamente el caso de uso solicitado y diseña sus pruebas siguiendo todas las normas de la sección 12 de este AGENTS.md.
+
+Antes de generar casos de prueba:
+
+1. Consulta los requisitos y criterios de aceptación reales del caso de uso.
+2. Examina la implementación y las interfaces relacionadas.
+3. Identifica las operaciones, parámetros y estados relevantes.
+4. Identifica las clases de equivalencia válidas e inválidas.
+5. Selecciona valores representativos, límites y situaciones de error.
+6. Identifica las posibles salidas y excepciones.
+7. Selecciona Each-Use o Pair-Wise según la complejidad y las interacciones del caso de uso.
+8. Justifica expresamente la estrategia elegida.
+9. Calcula el número de casos y comprueba la cobertura de valores o parejas.
+10. Analiza las decisiones compuestas y MC/DC cuando corresponda.
+
+Genera un único informe Markdown para el caso de uso en:
+
+`docs/testing/CU-NN-diseno-pruebas.md`
+
+El informe debe seguir íntegramente la plantilla de la sección 12.7.
+
+**Requisitos de calidad del documento:**
+
+- No omitas cálculos.
+- No inventes requisitos.
+- No inventes valores esperados.
+- No utilices resultados obtenidos ejecutando el código como oráculo.
+- No generes casos duplicados.
+- No mezcles varios valores inválidos en un mismo caso sin justificación.
+- No incluyas combinaciones imposibles como combinaciones válidas.
+- No afirmes que Each-Use está completo sin comprobar todos sus valores.
+- No afirmes que Pair-Wise está completo sin verificar todas las parejas.
+- No confundas el número mínimo teórico de casos con el número real de casos necesarios.
+- No utilices estrategias distintas de Each-Use y Pair-Wise.
+- No implementes pruebas todavía si el diseño no ha sido validado.
+
+La documentación debe ser comprensible para una persona que no haya participado en su elaboración.
+
+Las tablas deben estar completas, los cálculos deben poder reproducirse y cada resultado esperado debe estar justificado.
+
+Si falta información, existen contradicciones o no puedes determinar el resultado esperado, detente y pregunta.
+
+Al terminar, informa de:
+
+- Archivos creados o modificados.
+- Estrategia seleccionada.
+- Justificación.
+- Número de casos generados.
+- Comprobación de cobertura de la estrategia.
+- Decisiones pendientes.
+- Aspectos que necesitan validación humana.
+
+---
+
+## 12.13. Prohibiciones específicas durante el testing
+
+Queda expresamente prohibido:
+
+- Diseñar pruebas sin consultar previamente los requisitos.
+- Implementar pruebas sin disponer de su ficha de diseño.
+- Utilizar combinaciones sin justificar.
+- Generar pruebas únicamente para aumentar el número de tests.
+- Dar por completa una cobertura que no se ha comprobado.
+- Inventar resultados esperados.
+- Modificar requisitos para adaptarlos al código.
+- Cambiar contratos para conseguir que pasen las pruebas.
+- Eliminar pruebas que detecten defectos.
+- Marcar como validada una propuesta de IA sin revisión humana.
+- Guardar los informes de testing fuera de `docs/testing/`.
+- Crear varios informes para el mismo caso de uso sin una razón justificada.
+- Utilizar estrategias de combinación diferentes de Each-Use y Pair-Wise.
+
+**Un caso de uso no se considera completamente documentado para testing hasta que dispone de su informe, sus cálculos, sus tablas, su justificación y la correspondiente validación humana.**
+
