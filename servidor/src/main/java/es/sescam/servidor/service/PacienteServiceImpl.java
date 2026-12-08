@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import es.sescam.servidor.admision.ServicioAdmision;
+import es.sescam.servidor.integracion.stubs.admision.ServicioAdmision;
 import es.sescam.servidor.auditoria.Auditoria;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
@@ -113,7 +113,8 @@ public class PacienteServiceImpl implements PacienteService {
     }
 
     private void exigirRolEscritura(Usuario usuario) {
-        if (usuario == null || !usuario.tieneRol(Rol.ADMINISTRATIVO)) {
+        if (usuario == null || (!usuario.tieneRol(Rol.ADMINISTRATIVO)
+                && !usuario.tieneRol(Rol.ADMINISTRADOR_SISTEMA))) {
             throw new AccesoDenegado(
                     "Solo el personal administrativo puede dar de alta, modificar o dar de baja pacientes");
         }

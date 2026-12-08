@@ -19,8 +19,8 @@ import es.sescam.servidor.model.Paciente;
 import es.sescam.servidor.model.PoliticaNotificacion;
 import es.sescam.servidor.model.SolicitudPrueba;
 import es.sescam.servidor.model.TipoNotificacion;
-import es.sescam.servidor.notificaciones.PlantillasNotificacion;
-import es.sescam.servidor.notificaciones.ProveedorNotificaciones;
+import es.sescam.servidor.integracion.stubs.notificaciones.PlantillasNotificacion;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificaciones;
 import es.sescam.servidor.repository.CitaRepository;
 import es.sescam.servidor.repository.InformeClinicoRepository;
 import es.sescam.servidor.repository.NotificacionRepository;
@@ -125,7 +125,7 @@ public class NotificacionServiceImpl implements NotificacionService {
     public Notificacion enviarPreparacion(Usuario usuario, Long solicitudId) {
         exigirAlgunRol(usuario,
                 "Solo médicos o personal administrativo pueden enviar preparaciones",
-                Rol.MEDICO, Rol.ADMINISTRATIVO);
+                Rol.MEDICO, Rol.ADMINISTRATIVO, Rol.ADMINISTRADOR_SISTEMA);
         if (solicitudId == null) {
             throw new ValidacionIncorrecta("El identificador de la solicitud es obligatorio");
         }
@@ -151,7 +151,7 @@ public class NotificacionServiceImpl implements NotificacionService {
     public Notificacion notificarInformeDisponible(Usuario usuario, Long informeId) {
         exigirAlgunRol(usuario,
                 "Solo médicos o personal administrativo pueden notificar informes",
-                Rol.MEDICO, Rol.ADMINISTRATIVO);
+                Rol.MEDICO, Rol.ADMINISTRATIVO, Rol.ADMINISTRADOR_SISTEMA);
         if (informeId == null) {
             throw new ValidacionIncorrecta("El identificador del informe es obligatorio");
         }
@@ -198,7 +198,7 @@ public class NotificacionServiceImpl implements NotificacionService {
     @Override
     public Notificacion reintentar(Usuario usuario, Long id) {
         exigirAlgunRol(usuario, "Solo el personal administrativo puede reintentar envíos",
-                Rol.ADMINISTRATIVO);
+                Rol.ADMINISTRATIVO, Rol.ADMINISTRADOR_SISTEMA);
         if (id == null) {
             throw new ValidacionIncorrecta("El identificador de la notificación es obligatorio");
         }
@@ -220,7 +220,7 @@ public class NotificacionServiceImpl implements NotificacionService {
     @Override
     public int reintentarPendientes(Usuario usuario) {
         exigirAlgunRol(usuario, "Solo el personal administrativo puede reintentar envíos",
-                Rol.ADMINISTRATIVO);
+                Rol.ADMINISTRATIVO, Rol.ADMINISTRADOR_SISTEMA);
         int maximo = maxIntentos(obtenerPoliticaActiva());
         int reenviadas = 0;
         for (Notificacion notificacion : notificacionRepository.findByEstado(

@@ -7,8 +7,8 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.InformacionSeguimientoDTO;
-import es.sescam.cliente.view.InformacionSeguimientoView;
-import es.sescam.cliente.view.InformacionSeguimientoViewImpl;
+import es.sescam.cliente.view.contratos.InformacionSeguimientoView;
+import es.sescam.cliente.soporte.InformacionSeguimientoViewImpl;
 
 /**
  * Pruebas de la vista de información de seguimiento sin interfaz gráfica

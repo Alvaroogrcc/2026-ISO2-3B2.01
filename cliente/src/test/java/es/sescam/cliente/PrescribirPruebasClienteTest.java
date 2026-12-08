@@ -14,13 +14,13 @@ import es.sescam.cliente.controller.SolicitudPruebaControllerImpl;
 import es.sescam.cliente.model.PrioridadSolicitud;
 import es.sescam.cliente.model.SolicitudPruebaDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
-import es.sescam.cliente.service.SolicitudPruebaApiClient;
-import es.sescam.cliente.service.SolicitudPruebaApiClientRest;
+import es.sescam.cliente.service.api.SolicitudPruebaApiClient;
+import es.sescam.cliente.soporte.SolicitudPruebaApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.SolicitudPruebaView;
+import es.sescam.cliente.view.contratos.SolicitudPruebaView;
 
 class PrescribirPruebasClienteTest {
 
@@ -30,7 +30,7 @@ class PrescribirPruebasClienteTest {
 
     @Test
     void apiListaCatalogoSegunRol() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
 
         assertEquals("http://localhost", api.getBaseUrl());
         assertEquals(3, api.listarTiposPrueba(doctor).size());
@@ -41,7 +41,7 @@ class PrescribirPruebasClienteTest {
 
     @Test
     void apiPrescribeNormalmenteYAplicaCatalogo() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
         SolicitudPruebaDTO solicitud = solicitud(1L);
 
         SolicitudPruebaDTO guardada = api.prescribir(doctor, solicitud);
@@ -49,7 +49,7 @@ class PrescribirPruebasClienteTest {
         assertEquals("PENDIENTE", guardada.getEstado());
         assertEquals("Dolor torácico", guardada.getIndicacionClinica());
         assertEquals("Descartar neumonía", guardada.getJustificacion());
-        assertEquals(SolicitudPruebaApiClientRest.VERSION_CATALOGO, guardada.getVersionCatalogo());
+        assertEquals(SolicitudPruebaApiClientDemo.VERSION_CATALOGO, guardada.getVersionCatalogo());
         assertEquals(doctor.getDni(), guardada.getUsuarioValidador());
         assertEquals(false, guardada.getRequiereConsentimientoInformado());
         assertTrue(guardada.getFechaSolicitud() != null);
@@ -61,14 +61,14 @@ class PrescribirPruebasClienteTest {
 
     @Test
     void apiRechazaSolicitudSinConsentimiento() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
 
         assertEquals(400, error(() -> api.prescribir(doctor, solicitud(2L))));
     }
 
     @Test
     void apiValidaSolicitanteYRolDePrescripcion() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
 
         assertEquals(401, error(() -> api.prescribir(null, solicitud(1L))));
         assertEquals(403, error(() -> api.prescribir(administrativo, solicitud(1L))));
@@ -77,7 +77,7 @@ class PrescribirPruebasClienteTest {
 
     @Test
     void apiValidaTodosLosCamposDeLaSolicitud() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
 
         assertEquals(400, error(() -> api.prescribir(doctor, null)));
         assertEquals(400, error(() -> api.prescribir(doctor, conPaciente(null))));
@@ -94,7 +94,7 @@ class PrescribirPruebasClienteTest {
 
     @Test
     void apiListaPendientesSegunRol() {
-        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientRest("http://localhost");
+        SolicitudPruebaApiClient api = new SolicitudPruebaApiClientDemo("http://localhost");
 
         assertTrue(api.listarPendientes(doctor).isEmpty());
         assertTrue(api.listarPendientes(administrativo).isEmpty());

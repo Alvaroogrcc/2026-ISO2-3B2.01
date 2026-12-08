@@ -4,10 +4,10 @@ import java.util.Objects;
 
 import es.sescam.cliente.model.EncuestaSatisfaccionDTO;
 import es.sescam.cliente.model.IncidenciaPacienteDTO;
-import es.sescam.cliente.service.IncidenciaEncuestaApiClient;
+import es.sescam.cliente.service.api.IncidenciaEncuestaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.IncidenciaEncuestaView;
+import es.sescam.cliente.view.contratos.IncidenciaEncuestaView;
 
 /**
  * Implementación del controlador de presentación de incidencias y encuestas (CU-04).

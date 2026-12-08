@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.EstadisticasGlobalesDTO;
-import es.sescam.cliente.view.EstadisticaGlobalView;
-import es.sescam.cliente.view.EstadisticaGlobalViewImpl;
+import es.sescam.cliente.view.contratos.EstadisticaGlobalView;
+import es.sescam.cliente.soporte.EstadisticaGlobalViewImpl;
 
 class EstadisticaGlobalViewImplTest {
 

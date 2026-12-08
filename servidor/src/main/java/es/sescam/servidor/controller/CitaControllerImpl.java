@@ -52,4 +52,25 @@ public class CitaControllerImpl implements CitaController {
     public Cita cancelarCita(Long citaId, Usuario usuario) {
         return citaService.cancelarCita(citaId, usuario);
     }
+
+    @Override
+    public Cita confirmarCita(Long citaId, Usuario usuario) {
+        return citaService.confirmarCita(citaId, usuario);
+    }
+
+    @Override
+    public Cita solicitarCambioCita(Long citaId, LocalDate fecha, LocalTime hora, String motivo,
+                                    Usuario usuario) {
+        return citaService.solicitarCambioCita(citaId, fecha, hora, motivo, usuario);
+    }
+
+    @Override
+    public Cita aceptarCambioCita(Long citaId, Usuario usuario) {
+        return citaService.aceptarCambioCita(citaId, usuario);
+    }
+
+    @Override
+    public Cita rechazarCambioCita(Long citaId, Usuario usuario) {
+        return citaService.rechazarCambioCita(citaId, usuario);
+    }
 }

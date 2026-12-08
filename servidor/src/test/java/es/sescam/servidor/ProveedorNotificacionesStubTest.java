@@ -8,7 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.servidor.model.Notificacion;
-import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificacionesStub;
 
 /**
  * Pruebas del proveedor de notificaciones simulado (CU-02).

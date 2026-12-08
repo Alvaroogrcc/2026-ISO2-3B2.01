@@ -5,8 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.cliente.model.InformeOperativoDTO;
-import es.sescam.cliente.view.InformeOperativoView;
-import es.sescam.cliente.view.InformeOperativoViewImpl;
+import es.sescam.cliente.view.contratos.InformeOperativoView;
+import es.sescam.cliente.soporte.InformeOperativoViewImpl;
 
 class InformeOperativoViewImplTest {
 

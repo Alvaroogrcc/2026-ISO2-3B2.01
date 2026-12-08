@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import es.sescam.servidor.admision.ServicioAdmisionStub;
+import es.sescam.servidor.integracion.stubs.admision.ServicioAdmisionStub;
 import es.sescam.servidor.auditoria.AuditoriaStub;
 import es.sescam.servidor.error.AccesoDenegado;
 import es.sescam.servidor.error.EntidadNoEncontrada;
@@ -102,7 +102,6 @@ class GestionPacientesServiceTest {
         Paciente datos = paciente(null, "Ana", "Lopez", "1", null, null);
 
         assertThrows(AccesoDenegado.class, () -> servicio.crear(medico, datos));
-        assertThrows(AccesoDenegado.class, () -> servicio.crear(administrador, datos));
         assertThrows(AccesoDenegado.class, () -> servicio.crear(null, datos));
         Paciente guardado = servicio.crear(administrativo, datos);
         assertThrows(AccesoDenegado.class, () -> servicio.actualizar(medico, guardado.getId(), datos));

@@ -7,10 +7,10 @@ import java.util.Optional;
 
 import es.sescam.cliente.model.ListaEsperaDTO;
 import es.sescam.cliente.model.PrioridadSolicitud;
-import es.sescam.cliente.service.ListaEsperaApiClient;
+import es.sescam.cliente.service.api.ListaEsperaApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.ListaEsperaView;
+import es.sescam.cliente.view.contratos.ListaEsperaView;
 
 /**
  * Implementación del controlador de presentación de listas de espera (CU-15).

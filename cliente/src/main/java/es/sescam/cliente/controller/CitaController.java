@@ -34,4 +34,25 @@ public interface CitaController {
      * Solicita la cancelación de una cita y muestra el resultado por la vista.
      */
     void cancelarCita(Solicitante solicitante, Long citaId);
+
+    /**
+     * Confirma la asistencia a una cita y muestra el resultado por la vista.
+     */
+    void confirmarCita(Solicitante solicitante, Long citaId);
+
+    /**
+     * Solicita un cambio de fecha y hora y muestra el resultado por la vista.
+     */
+    void solicitarCambioCita(Solicitante solicitante, Long citaId, LocalDate fecha,
+                             LocalTime hora, String motivo);
+
+    /**
+     * Acepta una solicitud de cambio y muestra el resultado por la vista.
+     */
+    void aceptarCambioCita(Solicitante solicitante, Long citaId);
+
+    /**
+     * Rechaza una solicitud de cambio y muestra el resultado por la vista.
+     */
+    void rechazarCambioCita(Solicitante solicitante, Long citaId);
 }

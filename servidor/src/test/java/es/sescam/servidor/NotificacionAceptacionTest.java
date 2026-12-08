@@ -17,7 +17,7 @@ import es.sescam.servidor.model.Doctor;
 import es.sescam.servidor.model.EstadoNotificacion;
 import es.sescam.servidor.model.Notificacion;
 import es.sescam.servidor.model.Paciente;
-import es.sescam.servidor.notificaciones.ProveedorNotificacionesStub;
+import es.sescam.servidor.integracion.stubs.notificaciones.ProveedorNotificacionesStub;
 import es.sescam.servidor.repository.CitaRepositoryMemoria;
 import es.sescam.servidor.repository.InformeClinicoRepositoryMemoria;
 import es.sescam.servidor.repository.NotificacionRepositoryMemoria;

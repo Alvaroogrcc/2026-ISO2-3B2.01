@@ -8,10 +8,10 @@ import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
-import es.sescam.cliente.service.ParametrosMaestrosApiClient;
+import es.sescam.cliente.service.api.ParametrosMaestrosApiClient;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.ParametrosMaestrosView;
+import es.sescam.cliente.view.contratos.ParametrosMaestrosView;
 
 /**
  * Implementación del controlador de presentación del CU-17: delega en la API y

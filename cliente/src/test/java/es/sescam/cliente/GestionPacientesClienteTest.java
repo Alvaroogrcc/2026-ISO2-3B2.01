@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 import es.sescam.cliente.controller.PacienteController;
 import es.sescam.cliente.controller.PacienteControllerImpl;
 import es.sescam.cliente.model.PacienteDTO;
-import es.sescam.cliente.service.PacienteApiClient;
-import es.sescam.cliente.service.PacienteApiClientRest;
+import es.sescam.cliente.service.api.PacienteApiClient;
+import es.sescam.cliente.soporte.PacienteApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiError;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.PacienteView;
+import es.sescam.cliente.view.contratos.PacienteView;
 
 class GestionPacientesClienteTest {
 
@@ -31,7 +31,7 @@ class GestionPacientesClienteTest {
 
     @Test
     void apiValidaIdentidadRolYConsultas() {
-        PacienteApiClient api = new PacienteApiClientRest("http://localhost");
+        PacienteApiClient api = new PacienteApiClientDemo("http://localhost");
 
         assertEquals("http://localhost", api.getBaseUrl());
         assertEquals(401, error(() -> api.obtenerPaciente(null, 1L)));
@@ -45,7 +45,7 @@ class GestionPacientesClienteTest {
 
     @Test
     void apiAltaCopiaDatosYValidaEntrada() {
-        PacienteApiClient api = new PacienteApiClientRest("http://localhost");
+        PacienteApiClient api = new PacienteApiClientDemo("http://localhost");
         PacienteDTO original = paciente(5L, "Ana", "Lopez", "123", "HC-1");
 
         PacienteDTO copia = api.crearPaciente(administrativo, original);
@@ -63,7 +63,7 @@ class GestionPacientesClienteTest {
 
     @Test
     void apiActualizarYBajaValidanDatos() {
-        PacienteApiClient api = new PacienteApiClientRest("http://localhost");
+        PacienteApiClient api = new PacienteApiClientDemo("http://localhost");
         PacienteDTO datos = paciente(null, "Ana", "Lopez", "123", null);
 
         assertEquals(404, error(() -> api.actualizarPaciente(administrativo, 7L, datos)));
@@ -79,7 +79,7 @@ class GestionPacientesClienteTest {
 
     @Test
     void apiBuscarPorDniValidaRolYDni() {
-        PacienteApiClient api = new PacienteApiClientRest("http://localhost");
+        PacienteApiClient api = new PacienteApiClientDemo("http://localhost");
 
         assertEquals(404, error(() -> api.buscarPacientePorDni(doctor, "123")));
         assertEquals(404, error(() -> api.buscarPacientePorDni(administrativo, "123")));

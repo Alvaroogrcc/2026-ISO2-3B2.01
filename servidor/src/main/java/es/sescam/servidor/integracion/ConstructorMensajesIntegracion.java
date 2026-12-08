@@ -1,6 +1,5 @@
 package es.sescam.servidor.integracion;
 
-import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 
@@ -24,9 +23,6 @@ public final class ConstructorMensajesIntegracion {
     private static final String VERSION_HL7 = "2.5.1";
     private static final String VERSION_FHIR = "R4";
     private static final String VERSION_DICOM = "2024e";
-
-    private ConstructorMensajesIntegracion() {
-    }
 
     /**
      * Construye un mensaje HL7 ORM de solicitud de prueba.

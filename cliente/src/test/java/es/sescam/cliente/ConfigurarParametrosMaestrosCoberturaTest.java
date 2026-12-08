@@ -18,13 +18,13 @@ import es.sescam.cliente.model.ParametroPrioridadDTO;
 import es.sescam.cliente.model.PoliticaCitacionDTO;
 import es.sescam.cliente.model.ProtocoloDTO;
 import es.sescam.cliente.model.TipoPruebaDTO;
-import es.sescam.cliente.service.ParametrosMaestrosApiClient;
-import es.sescam.cliente.service.ParametrosMaestrosApiClientRest;
+import es.sescam.cliente.service.api.ParametrosMaestrosApiClient;
+import es.sescam.cliente.soporte.ParametrosMaestrosApiClientDemo;
 import es.sescam.cliente.service.auth.RolSolicitante;
 import es.sescam.cliente.service.auth.Solicitante;
 import es.sescam.cliente.service.error.ApiException;
-import es.sescam.cliente.view.ParametrosMaestrosView;
-import es.sescam.cliente.view.ParametrosMaestrosViewImpl;
+import es.sescam.cliente.view.contratos.ParametrosMaestrosView;
+import es.sescam.cliente.soporte.ParametrosMaestrosViewImpl;
 
 /**
  * Tests que completan la cobertura de las clases de CU-17 en el cliente:
@@ -33,7 +33,7 @@ import es.sescam.cliente.view.ParametrosMaestrosViewImpl;
 class ConfigurarParametrosMaestrosCoberturaTest {
 
     private final Solicitante administrador = new Solicitante("12345678Z", RolSolicitante.ADMINISTRADOR);
-    private final ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientRest("http://localhost");
+    private final ParametrosMaestrosApiClient api = new ParametrosMaestrosApiClientDemo("http://localhost");
 
     @Test
     void apiRestExponeTodasLasOperacionesParaElAdministrador() {
