@@ -53,7 +53,7 @@ traduce en requisitos no funcionales que las pruebas deben verificar:
 | Complejidad ciclomática | **≤ 10** por método | ⏳ Se revisa con análisis estático en la PR |
 | Duplicación | **< 3 %** | ⏳ Se revisa con análisis estático en la PR |
 | Linter y formateador | Sin avisos | ⏳ No se ejecutan en la validación local; sí en CI |
-| Suite de pruebas | En verde | ✅ 543 tests, 0 fallos (sección 12) |
+| Suite de pruebas | En verde | ✅ 920 tests, 0 fallos (sección 12) |
 
 Sobre la cobertura: el `pom.xml` ejecuta `jacoco:report` (genera el informe)
 pero **no** `jacoco:check`, por lo que el umbral no está automatizado como gate
@@ -66,12 +66,12 @@ sustituye a ese control ni inventa cifras.
 
 | # | Criterio | Estado en la issue #94 |
 | --- | --- | --- |
-| 1 | Se cumplen los criterios de aceptación del CU y tienen pruebas automáticas | ✅ 20 de 21 CU con prueba de aceptación; CU-20 bloqueado (sección 10) |
+| 1 | Se cumplen los criterios de aceptación del CU y tienen pruebas automáticas | ✅ 21 de 21 CU con prueba de aceptación (438 casos) |
 | 2 | Linter y formateador pasan sin avisos | ⏳ Pendiente de la ejecución de CI |
-| 3 | Control de acceso por rol aplicado y accesos clínicos auditados | ✅ Verificado en las 43 pruebas de aceptación |
+| 3 | Control de acceso por rol aplicado y accesos clínicos auditados | ✅ Verificado en los 438 casos de aceptación |
 | 4 | Sin secretos ni dependencias vulnerables | ✅ Solo se añadieron ficheros de prueba |
 | 5 | Quality gates en verde | ⏳ Suite en verde; cobertura pendiente de CI |
-| 6 | Documentación del módulo y `CHANGELOG.md` actualizados | ✅ 21 documentos por CU en `docs/testing/` y entrada en `CHANGELOG.md` (Unreleased) |
+| 6 | Documentación del módulo y `CHANGELOG.md` actualizados | ✅ 21 fichas `CU-NN-diseno-pruebas.md`, matriz de trazabilidad y README de pruebas |
 | 7 | PR con doble aprobación | ⏳ No hay commit ni push todavía |
 
 ## 5. Organización de la suite
@@ -81,7 +81,8 @@ sustituye a ese control ni inventa cifras.
 | `servidor/src/test/java/es/sescam/servidor/aceptacion/` | Pruebas de aceptación nuevas, una clase por CU (`CU<NN>...AceptacionTest`). Usan dobles y repositorios en memoria. |
 | `servidor/src/test/java/es/sescam/servidor/` | Pruebas de servicio, controlador y repositorio ya existentes, incluidas las clases base de apoyo. |
 | `cliente/src/test/java/es/sescam/cliente/` | Pruebas de DTO, controlador, vista, `ApiClient` y aceptación de cliente. |
-| `docs/testing/CU-NN.md` | Diseño de pruebas del CU: parámetros, valores límite, pairwise, each-use y trazabilidad. |
+| `docs/testing/CU-NN-diseno-pruebas.md` | Diseño de pruebas del CU según la sección 12 de `AGENTS.md`: clases de equivalencia, valores, estrategia Each-Use/Pair-Wise, MC/DC, casos `TC-CU-NN-XX` y trazabilidad. |
+| `docs/testing/MATRIZ-TRAZABILIDAD.md` | Matriz RF → CU → CA → ID de prueba → clase → método. |
 
 La clase `SoporteAceptacion` centraliza los datos comunes de las pruebas de
 aceptación (usuarios por rol, pacientes y médicos ficticios). El doble
@@ -127,29 +128,29 @@ Los documentos se numeran con el CU y no sustituyen a las pruebas: son su
 trazabilidad. Las cifras de tests y los resultados de ejecución se mantienen en
 las secciones 8 a 12 de este README.
 
-| Documento | CU | RF | Prueba de aceptación |
-| --- | --- | --- | --- |
-| [`CU-01.md`](CU-01.md) | CU-01 · Consultar citas | RF-01 | `CU01ConsultarCitasAceptacionTest` |
-| [`CU-02.md`](CU-02.md) | CU-02 · Notificaciones | RF-02 | `CU02NotificacionAceptacionTest` |
-| [`CU-03.md`](CU-03.md) | CU-03 · Historial de pruebas | RF-03 | `CU03HistorialPruebasAceptacionTest` |
-| [`CU-04.md`](CU-04.md) | CU-04 · Incidencias y encuestas | RF-04 | `CU04IncidenciaEncuestaAceptacionTest` |
-| [`CU-05.md`](CU-05.md) | CU-05 · Información de seguimiento | RF-05 | `CU05InformacionSeguimientoAceptacionTest` |
-| [`CU-06.md`](CU-06.md) | CU-06 · Prescribir pruebas | RF-06 | `CU06PrescribirPruebasAceptacionTest` |
-| [`CU-07.md`](CU-07.md) | CU-07 · Seguimiento periódico | RF-07 | `CU07SeguimientoAceptacionTest` |
-| [`CU-08.md`](CU-08.md) | CU-08 · Estado de solicitudes | RF-08 | `CU08EstadoSolicitudesAceptacionTest` |
-| [`CU-09.md`](CU-09.md) | CU-09 · Informes clínicos | RF-09 | `CU09InformeClinicoAceptacionTest` |
-| [`CU-10.md`](CU-10.md) | CU-10 · Registro de realización | RF-10 | `CU10RegistroRealizacionAceptacionTest` |
-| [`CU-11.md`](CU-11.md) | CU-11 · Estadísticas del médico | RF-11 | `CU11EstadisticaMedicoAceptacionTest` |
-| [`CU-12.md`](CU-12.md) | CU-12 · Gestión de pacientes | RF-12 | `CU12GestionPacientesAceptacionTest` |
-| [`CU-13.md`](CU-13.md) | CU-13 · Gestión de citas | RF-13 | `CU13GestionCitasAceptacionTest` |
-| [`CU-14.md`](CU-14.md) | CU-14 · Agendas médicas | RF-14 | `CU14AgendaMedicaAceptacionTest` |
-| [`CU-15.md`](CU-15.md) | CU-15 · Listas de espera | RF-15 | `CU15ListaEsperaAceptacionTest` |
-| [`CU-16.md`](CU-16.md) | CU-16 · Informes operativos | RF-16 | `CU16InformeOperativoAceptacionTest` |
-| [`CU-17.md`](CU-17.md) | CU-17 · Parámetros maestros | RF-17 | `CU17ParametrosMaestrosAceptacionTest` |
-| [`CU-18.md`](CU-18.md) | CU-18 · Usuarios y roles | RF-18 | `CU18GestionUsuariosAceptacionTest` |
-| [`CU-19.md`](CU-19.md) | CU-19 · Auditoría | RF-19 | `CU19AuditoriaAceptacionTest` |
-| [`CU-20.md`](CU-20.md) | CU-20 · Integración hospitalaria | RF-20 | Pendiente (diseño previsto) |
-| [`CU-21.md`](CU-21.md) | CU-21 · Estadísticas globales | RF-21 | `CU21EstadisticaGlobalAceptacionTest` |
+| Documento | CU | RF | Casos | Prueba de aceptación |
+| --- | --- | --- | --- | --- |
+| [`CU-01-diseno-pruebas.md`](CU-01-diseno-pruebas.md) | CU-01 · Consultar citas | RF-01 | 3 | `CU01ConsultarCitasAceptacionTest` |
+| [`CU-02-diseno-pruebas.md`](CU-02-diseno-pruebas.md) | CU-02 · Notificaciones | RF-02 | 18 | `CU02NotificacionAceptacionTest` |
+| [`CU-03-diseno-pruebas.md`](CU-03-diseno-pruebas.md) | CU-03 · Historial de pruebas | RF-03 | 12 | `CU03HistorialPruebasAceptacionTest` |
+| [`CU-04-diseno-pruebas.md`](CU-04-diseno-pruebas.md) | CU-04 · Incidencias y encuestas | RF-04 | 20 | `CU04IncidenciaEncuestaAceptacionTest` |
+| [`CU-05-diseno-pruebas.md`](CU-05-diseno-pruebas.md) | CU-05 · Información de seguimiento | RF-05 | 12 | `CU05InformacionSeguimientoAceptacionTest` |
+| [`CU-06-diseno-pruebas.md`](CU-06-diseno-pruebas.md) | CU-06 · Prescribir pruebas | RF-06 | 16 | `CU06PrescribirPruebasAceptacionTest` |
+| [`CU-07-diseno-pruebas.md`](CU-07-diseno-pruebas.md) | CU-07 · Seguimiento periódico | RF-07 | 18 | `CU07SeguimientoAceptacionTest` |
+| [`CU-08-diseno-pruebas.md`](CU-08-diseno-pruebas.md) | CU-08 · Estado de solicitudes | RF-08 | 19 | `CU08EstadoSolicitudesAceptacionTest` |
+| [`CU-09-diseno-pruebas.md`](CU-09-diseno-pruebas.md) | CU-09 · Informes clínicos | RF-09 | 25 | `CU09InformeClinicoAceptacionTest` |
+| [`CU-10-diseno-pruebas.md`](CU-10-diseno-pruebas.md) | CU-10 · Registro de realización | RF-10 | 21 | `CU10RegistroRealizacionAceptacionTest` |
+| [`CU-11-diseno-pruebas.md`](CU-11-diseno-pruebas.md) | CU-11 · Estadísticas del médico | RF-11 | 12 | `CU11EstadisticaMedicoAceptacionTest` |
+| [`CU-12-diseno-pruebas.md`](CU-12-diseno-pruebas.md) | CU-12 · Gestión de pacientes | RF-12 | 25 | `CU12GestionPacientesAceptacionTest` |
+| [`CU-13-diseno-pruebas.md`](CU-13-diseno-pruebas.md) | CU-13 · Gestión de citas | RF-13 | 18 | `CU13GestionCitasAceptacionTest` |
+| [`CU-14-diseno-pruebas.md`](CU-14-diseno-pruebas.md) | CU-14 · Agendas médicas | RF-14 | 29 | `CU14AgendaMedicaAceptacionTest` |
+| [`CU-15-diseno-pruebas.md`](CU-15-diseno-pruebas.md) | CU-15 · Listas de espera | RF-15 | 32 | `CU15ListaEsperaAceptacionTest` |
+| [`CU-16-diseno-pruebas.md`](CU-16-diseno-pruebas.md) | CU-16 · Informes operativos | RF-16 | 19 | `CU16InformeOperativoAceptacionTest` |
+| [`CU-17-diseno-pruebas.md`](CU-17-diseno-pruebas.md) | CU-17 · Parámetros maestros | RF-17 | 28 | `CU17ParametrosMaestrosAceptacionTest` |
+| [`CU-18-diseno-pruebas.md`](CU-18-diseno-pruebas.md) | CU-18 · Usuarios y roles | RF-18 | 28 | `CU18GestionUsuariosAceptacionTest` |
+| [`CU-19-diseno-pruebas.md`](CU-19-diseno-pruebas.md) | CU-19 · Auditoría | RF-19 | 24 | `CU19AuditoriaAceptacionTest` |
+| [`CU-20-diseno-pruebas.md`](CU-20-diseno-pruebas.md) | CU-20 · Integración hospitalaria | RF-20 | 31 | `CU20IntegracionHospitalariaAceptacionTest` |
+| [`CU-21-diseno-pruebas.md`](CU-21-diseno-pruebas.md) | CU-21 · Estadísticas globales | RF-21 | 28 | `CU21EstadisticaGlobalAceptacionTest` |
 
 **Criterio de selección:** en cada documento se aplica **each-use** (cada flujo
 del CU se ejecuta al menos una vez) y **pairwise** (cada par de valores de los
@@ -207,53 +208,52 @@ Leyenda de estado:
 | CU-17 | RF-17 | It. 1 | Configurar parámetros maestros | `CU17ParametrosMaestrosAceptacionTest` | `ParametrosMaestrosServiceTest`, `ParametrosMaestrosControllerTest`, `ParametrosMaestrosRepositoryMemoriaTest`, `ParametrosMaestrosCoberturaTest` (servidor); `ConfigurarParametrosMaestrosClienteTest`, `ConfigurarParametrosMaestrosCoberturaTest` (cliente) |
 | CU-18 | RF-18 | It. 1 | Gestionar usuarios, roles y permisos | `CU18GestionUsuariosAceptacionTest` | `GestionUsuariosServiceTest`, `GestionUsuariosControllerTest`, `ServicioAutenticacionSSOMemoriaTest`, `AuditoriaStubTest` (servidor) |
 | CU-19 | RF-19 | It. 2 | Registrar y consultar pistas de auditoría | `CU19AuditoriaAceptacionTest` | `AuditoriaServiceImplTest`, `AuditoriaControllerImplTest`, `AuditoriaStubTest` (servidor); `AuditoriaApiClientRestTest`, `AuditoriaControllerTest` (cliente) |
-| CU-20 | RF-20 | It. 3 | Integrar con sistemas hospitalarios | — | — (**Pendiente**, sección 10) |
+| CU-20 | RF-20 | It. 3 | Integrar con sistemas hospitalarios | `CU20IntegracionHospitalariaAceptacionTest` | `ServicioIntegracionHospitalariaImpl` (prueba de integración) |
 | CU-21 | RF-21 | It. 3 | Generar estadísticas globales | `CU21EstadisticaGlobalAceptacionTest` | `EstadisticaGlobalAceptacionTest`, `EstadisticaGlobalServiceImplTest`, `EstadisticaGlobalControllerImplTest`, `EstadisticasGlobalesTest`, `FilaEstadisticaTest` (servidor); `EstadisticaGlobal*Test`, `EstadisticasGlobalesDTOTest`, `FilaEstadisticaDTOTest` (cliente) |
 
 ## 9. Pruebas de aceptación nuevas
 
-Estas **20 clases** suman **43 tests** y viven en
+Estas **21 clases** suman **438 casos de aceptación** y viven en
 `servidor/src/test/java/es/sescam/servidor/aceptacion/`:
 
-| Clase | CU | Tests | Criterio principal |
+| Clase | CU | Casos | Criterio principal |
 | --- | --- | --- | --- |
-| `CU01ConsultarCitasAceptacionTest` | CU-01 | 1 | Listar las citas del paciente y validar el identificador |
-| `CU02NotificacionAceptacionTest` | CU-02 | 3 | Recordatorios, preparación, aviso de informe y control de acceso |
-| `CU03HistorialPruebasAceptacionTest` | CU-03 | 2 | Historial propio, detalle del informe y aislamiento entre pacientes |
-| `CU04IncidenciaEncuestaAceptacionTest` | CU-04 | 4 | Registro de incidencias y encuestas |
-| `CU05InformacionSeguimientoAceptacionTest` | CU-05 | 2 | Seguimientos, revisiones y recomendaciones |
-| `CU06PrescribirPruebasAceptacionTest` | CU-06 | 2 | Prescripción con validación de preparación/contraste |
-| `CU07SeguimientoAceptacionTest` | CU-07 | 2 | Programación y reprogramación del seguimiento |
-| `CU08EstadoSolicitudesAceptacionTest` | CU-08 | 2 | Estado de solicitudes y disponibilidad de agenda |
-| `CU09InformeClinicoAceptacionTest` | CU-09 | 3 | Emisión y consulta de informes clínicos |
-| `CU10RegistroRealizacionAceptacionTest` | CU-10 | 2 | Registro de la realización y de incidencias |
-| `CU11EstadisticaMedicoAceptacionTest` | CU-11 | 2 | Estadísticas del médico |
-| `CU12GestionPacientesAceptacionTest` | CU-12 | 2 | Alta, modificación y consulta de pacientes |
-| `CU13GestionCitasAceptacionTest` | CU-13 | 2 | Asignación, reprogramación y cancelación de citas |
-| `CU14AgendaMedicaAceptacionTest` | CU-14 | 2 | Configuración de agendas y huecos |
-| `CU15ListaEsperaAceptacionTest` | CU-15 | 2 | Prioridades, huecos y asignación de la siguiente entrada |
-| `CU16InformeOperativoAceptacionTest` | CU-16 | 2 | Ocupación, tiempos de espera, cancelaciones y exportación |
-| `CU17ParametrosMaestrosAceptacionTest` | CU-17 | 2 | Configuración de parámetros maestros |
-| `CU18GestionUsuariosAceptacionTest` | CU-18 | 2 | Usuarios, roles y permisos |
-| `CU19AuditoriaAceptacionTest` | CU-19 | 2 | Registro y consulta de pistas de auditoría |
-| `CU21EstadisticaGlobalAceptacionTest` | CU-21 | 2 | Estadísticas globales y exportación consolidada |
+| `CU01ConsultarCitasAceptacionTest` | CU-01 | 3 | Listar las citas del paciente y validar el identificador |
+| `CU02NotificacionAceptacionTest` | CU-02 | 18 | Recordatorios, preparación, aviso de informe y control de acceso |
+| `CU03HistorialPruebasAceptacionTest` | CU-03 | 12 | Historial propio, detalle del informe y aislamiento entre pacientes |
+| `CU04IncidenciaEncuestaAceptacionTest` | CU-04 | 20 | Registro de incidencias y encuestas |
+| `CU05InformacionSeguimientoAceptacionTest` | CU-05 | 12 | Seguimientos, revisiones y recomendaciones |
+| `CU06PrescribirPruebasAceptacionTest` | CU-06 | 16 | Prescripción con validación de preparación/contraste |
+| `CU07SeguimientoAceptacionTest` | CU-07 | 18 | Programación y reprogramación del seguimiento |
+| `CU08EstadoSolicitudesAceptacionTest` | CU-08 | 19 | Estado de solicitudes y disponibilidad de agenda |
+| `CU09InformeClinicoAceptacionTest` | CU-09 | 25 | Emisión y consulta de informes clínicos |
+| `CU10RegistroRealizacionAceptacionTest` | CU-10 | 21 | Registro de la realización y de incidencias |
+| `CU11EstadisticaMedicoAceptacionTest` | CU-11 | 12 | Estadísticas del médico |
+| `CU12GestionPacientesAceptacionTest` | CU-12 | 25 | Alta, modificación y consulta de pacientes |
+| `CU13GestionCitasAceptacionTest` | CU-13 | 18 | Asignación, reprogramación y cancelación de citas |
+| `CU14AgendaMedicaAceptacionTest` | CU-14 | 29 | Configuración de agendas y huecos |
+| `CU15ListaEsperaAceptacionTest` | CU-15 | 32 | Prioridades, huecos y asignación de la siguiente entrada |
+| `CU16InformeOperativoAceptacionTest` | CU-16 | 19 | Ocupación, tiempos de espera, cancelaciones y exportación |
+| `CU17ParametrosMaestrosAceptacionTest` | CU-17 | 28 | Configuración de parámetros maestros |
+| `CU18GestionUsuariosAceptacionTest` | CU-18 | 28 | Usuarios, roles y permisos |
+| `CU19AuditoriaAceptacionTest` | CU-19 | 24 | Registro y consulta de pistas de auditoría |
+| `CU20IntegracionHospitalariaAceptacionTest` | CU-20 | 31 | SSO, esquemas HL7/FHIR/DICOM, auditoría y reintentos |
+| `CU21EstadisticaGlobalAceptacionTest` | CU-21 | 28 | Estadísticas globales y exportación consolidada |
 
 Todas las clases verifican además el control de acceso por rol (RNF-SEG-01),
 las validaciones con las excepciones comunes (`ValidacionIncorrecta`,
 `AccesoDenegado`, `EntidadNoEncontrada`) y, cuando aplica, la auditoría del
 acceso (RNF-SEG-02).
 
-## 10. Pendiente: CU-20
+## 10. Integración hospitalaria (CU-20)
 
-CU-20 (integración con sistemas hospitalarios) no tiene prueba de aceptación
-nueva porque su código de producción (`IntegracionHospitalariaService`,
-`...ServiceImpl` y controlador) **no está versionado en esta rama**: aparece como
-*untracked* en el árbol de trabajo. Escribir un test contra esos ficheros haría
-que la suite no compilase sobre `HEAD`.
-
-Cuando ese código se integre en la rama, hay que añadir
-`CU20IntegracionHospitalariaAceptacionTest`, actualizar la tabla de la sección 8
-y volver a ejecutar la suite.
+CU-20 (integración con sistemas hospitalarios) queda cubierto por
+`CU20IntegracionHospitalariaAceptacionTest` (31 casos) sobre el contrato
+`ServicioIntegracionHospitalaria` y su implementación
+`ServicioIntegracionHospitalariaImpl`, versionados en esta rama. La prueba usa
+los stubs de HCE, Admisión y RIS/PACS, un `ServicioSesionIntegracionSSO` sobre
+`ServicioAutenticacionSSOMemoria`, un `Clock` fijo y un repositorio de fallos en
+memoria; no hay red ni datos clínicos reales.
 
 ## 11. Pruebas legacy y plan de retirada
 
@@ -265,29 +265,30 @@ debilitar comprobaciones.
 
 ## 12. Evidencia de ejecución
 
-Validación realizada sobre `HEAD` de la rama `feature/refactor-tests-94`
-(`dd3cccc`) en un *worktree* aislado, con `-Djacoco.skip=true` por el JDK 25
-local:
+Validación realizada sobre `HEAD` de la rama `feature/refactor-tests-94` en un
+*worktree* aislado (`val-94`), con `-Djacoco.skip=true` por el JDK 25 local:
 
 | Módulo | Tests | Fallos | Errores | Omitidos |
 | --- | --- | --- | --- | --- |
-| `servidor` | 365 | 0 | 0 | 0 |
+| `servidor` | 742 | 0 | 0 | 0 |
 | `cliente` | 178 | 0 | 0 | 0 |
-| **Total** | **543** | **0** | **0** | **0** |
+| **Total** | **920** | **0** | **0** | **0** |
 
-De los 365 tests del servidor, **43** corresponden a las pruebas de aceptación
-nuevas de la sección 9. El resto son pruebas de servicio, controlador,
-repositorio y aceptación ya existentes.
+De los 742 tests del servidor, **438** corresponden a las pruebas de aceptación
+de la sección 9. El resto son pruebas de servicio, controlador, repositorio y
+aceptación ya existentes que se mantienen sin debilitar.
 
 Comando ejecutado:
 
 ```bash
-mvn -B "-Djacoco.skip=true" verify
+mvn -B "-Djacoco.skip=true" test
 ```
 
 ## 13. Resumen de pendientes
 
 - Confirmar en CI (Java 21) el cumplimiento de los umbrales de cobertura
-  (≥ 80 % / ≥ 60 %) con el informe de JaCoCo.
-- Incorporar la prueba de aceptación de CU-20 cuando su código esté versionado.
+  (≥ 80 % / ≥ 60 %) con el informe de JaCoCo; en local con JDK 25 no es
+  certificable.
+- Validación humana de las 21 fichas de diseño (marcadas como `PROPUESTA (IA)`)
+  por parte de calidad (Raúl Arroyo).
 - Abrir la PR a `develop` con `Closes #94` y la etiqueta `ai-assisted`.

@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.servidor.auditoria.AuditoriaStub;
@@ -90,7 +91,8 @@ class CU05InformacionSeguimientoAceptacionTest {
     }
 
     @Test
-    void elPacienteConsultaSusSeguimientosRevisionesYRecomendaciones() {
+    @DisplayName("TC-CU-05-01 - El paciente lista sus seguimientos ordenados")
+    void listaSeguimientosPropios() {
         seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 2, INICIO);
 
         List<InformacionSeguimiento> seguimientos =
@@ -102,41 +104,111 @@ class CU05InformacionSeguimientoAceptacionTest {
         assertEquals("Radiografía de tórax", seguimientos.get(0).getTipoPruebaNombre());
         assertEquals("No requiere preparación previa. Sin requisitos especiales",
                 seguimientos.get(0).getRecomendaciones());
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-02 - El paciente lista sus revisiones programadas")
+    void listaRevisionesProgramadas() {
+        seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 2, INICIO);
+
         assertEquals(2, informacionService.listarRevisionesProgramadas(usuarioPaciente).size());
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-03 - El paciente consulta el detalle de su seguimiento")
+    void detalleSeguimientoPropio() {
+        seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 1, INICIO);
+        Long seguimientoId = informacionService.listarMisSeguimientos(usuarioPaciente).get(0)
+                .getSeguimientoId();
 
         InformacionSeguimiento detalle = informacionService.obtenerDetalle(usuarioPaciente,
-                seguimientos.get(0).getSeguimientoId());
+                seguimientoId);
+
         assertEquals(INICIO, detalle.getFechaPrevista());
         assertTrue(detalle.getRecomendaciones().contains("No requiere preparación previa."));
         assertTrue(detalle.getRecomendaciones().contains("Sin requisitos especiales"));
     }
 
     @Test
-    void aplicaElControlDeAccesoYLasValidaciones() {
+    @DisplayName("TC-CU-05-04 - El médico consulta los seguimientos de un paciente")
+    void medicoListaPorPaciente() {
+        seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 1, INICIO);
+
+        assertEquals(1, informacionService.listarPorPaciente(medico, paciente.getId()).size());
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-05 - El administrativo consulta los seguimientos de un paciente")
+    void administrativoListaPorPaciente() {
+        seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 1, INICIO);
+
+        assertEquals(1, informacionService.listarPorPaciente(administrativo, paciente.getId())
+                .size());
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-06 - El médico no usa la consulta de seguimientos propios")
+    void medicoNoUsaConsultaPropia() {
+        assertThrows(AccesoDenegado.class,
+                () -> informacionService.listarMisSeguimientos(medico));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-07 - Un paciente no lista seguimientos ajenos")
+    void pacienteNoListaAjenos() {
+        Paciente otro = pacientes.save(new Paciente(null, "Luis", "Gomez", "00000009Z", null,
+                "600000009", "otro@example.invalid", "Calle Ficticia, 9", "HC-DEMO-0009"));
+        Usuario pacienteAjeno = SoporteAceptacion.usuarioConDni("u-pac-2", otro.getDni(),
+                Rol.PACIENTE);
+
+        assertThrows(AccesoDenegado.class,
+                () -> informacionService.listarPorPaciente(pacienteAjeno, paciente.getId()));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-08 - Un paciente no consulta el detalle de un seguimiento ajeno")
+    void pacienteNoConsultaDetalleAjeno() {
         seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 1, INICIO);
         Long seguimientoId = informacionService.listarMisSeguimientos(usuarioPaciente).get(0)
                 .getSeguimientoId();
-
-        assertEquals(1, informacionService.listarPorPaciente(medico, paciente.getId()).size());
-        assertEquals(1, informacionService.listarPorPaciente(administrativo, paciente.getId())
-                .size());
-
-        Usuario pacienteAjeno = SoporteAceptacion.usuarioConDni("u-pac-2", "00000009Z",
+        Paciente otro = pacientes.save(new Paciente(null, "Luis", "Gomez", "00000009Z", null,
+                "600000009", "otro@example.invalid", "Calle Ficticia, 9", "HC-DEMO-0009"));
+        Usuario pacienteAjeno = SoporteAceptacion.usuarioConDni("u-pac-2", otro.getDni(),
                 Rol.PACIENTE);
-        pacientes.save(new Paciente(null, "Luis", "Gomez", "00000009Z", null, "600000009",
-                "otro@example.invalid", "Calle Ficticia, 9", "HC-DEMO-0009"));
 
-        assertThrows(AccesoDenegado.class,
-                () -> informacionService.listarMisSeguimientos(medico));
-        assertThrows(AccesoDenegado.class,
-                () -> informacionService.listarPorPaciente(pacienteAjeno, paciente.getId()));
         assertThrows(AccesoDenegado.class,
                 () -> informacionService.obtenerDetalle(pacienteAjeno, seguimientoId));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-09 - Identificador de seguimiento nulo")
+    void idSeguimientoNulo() {
         assertThrows(ValidacionIncorrecta.class,
                 () -> informacionService.obtenerDetalle(usuarioPaciente, null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-10 - Identificador de paciente nulo")
+    void idPacienteNulo() {
         assertThrows(ValidacionIncorrecta.class,
                 () -> informacionService.listarPorPaciente(usuarioPaciente, null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-11 - Detalle de un seguimiento inexistente")
+    void seguimientoInexistente() {
         assertThrows(EntidadNoEncontrada.class,
                 () -> informacionService.obtenerDetalle(usuarioPaciente, 999L));
+    }
+
+    @Test
+    @DisplayName("TC-CU-05-12 - Las revisiones excluyen los seguimientos cancelados")
+    void revisionesExcluyenCancelados() {
+        seguimientoService.programar(medico, solicitud.getId(), Periodicidad.SEMANAL, 2, INICIO);
+        Long primero = informacionService.listarMisSeguimientos(usuarioPaciente).get(0)
+                .getSeguimientoId();
+        seguimientoService.cancelar(medico, primero);
+
+        assertEquals(1, informacionService.listarRevisionesProgramadas(usuarioPaciente).size());
     }
 }

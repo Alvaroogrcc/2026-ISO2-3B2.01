@@ -8,6 +8,7 @@ import java.time.LocalTime;
 import java.util.EnumSet;
 import java.util.List;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.servidor.auditoria.AuditoriaStub;
@@ -20,11 +21,13 @@ import es.sescam.servidor.service.CitaServiceImpl;
 
 /**
  * Aceptación CU-01: consulta de citas del paciente.
+ * Trazabilidad: docs/testing/CU-01-diseno-pruebas.md (TC-CU-01-01..03).
  */
 class CU01ConsultarCitasAceptacionTest {
 
     @Test
-    void listaCitasDelPacienteYValidaId() {
+    @DisplayName("TC-CU-01-01 - Lista citas del paciente y filtra las de otros pacientes")
+    void listaCitasDelPacienteYFiltraOtros() {
         CitaRepositoryMemoria repo = new CitaRepositoryMemoria();
         CitaServiceImpl servicio = new CitaServiceImpl(repo, new AuditoriaStub());
         Usuario admin = new Usuario("u-admin", "admin", "Admin", EnumSet.of(Rol.ADMINISTRATIVO));
@@ -42,6 +45,23 @@ class CU01ConsultarCitasAceptacionTest {
         assertEquals(1, citasPaciente10.size());
         assertEquals(10L, citasPaciente10.get(0).getPaciente().getId());
         assertEquals("CONFIRMADA", citasPaciente10.get(0).getEstado());
+    }
+
+    @Test
+    @DisplayName("TC-CU-01-02 - Rechaza identificador de paciente nulo")
+    void rechazaIdentificadorPacienteNulo() {
+        CitaServiceImpl servicio = new CitaServiceImpl(new CitaRepositoryMemoria(), new AuditoriaStub());
+
         assertThrows(ValidacionIncorrecta.class, () -> servicio.listarPorPaciente(null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-01-03 - Devuelve lista vacía cuando el paciente no tiene citas")
+    void devuelveListaVaciaCuandoNoHayCitas() {
+        CitaServiceImpl servicio = new CitaServiceImpl(new CitaRepositoryMemoria(), new AuditoriaStub());
+
+        List<Cita> citas = servicio.listarPorPaciente(99L);
+
+        assertEquals(0, citas.size());
     }
 }

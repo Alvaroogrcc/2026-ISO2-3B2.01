@@ -10,6 +10,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import es.sescam.servidor.auditoria.AuditoriaStub;
@@ -94,6 +95,7 @@ class CU02NotificacionAceptacionTest {
     }
 
     @Test
+    @DisplayName("TC-CU-02-01 - Un recordatorio por cita, sin duplicados, con auditoría")
     void procesaRecordatoriosUnaSolaVezYAudita() {
         Cita cita = citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CONFIRMADA",
                 paciente, doctor));
@@ -114,40 +116,173 @@ class CU02NotificacionAceptacionTest {
     }
 
     @Test
-    void enviaPreparacionYAvisoDeInformeAlPaciente() {
+    @DisplayName("TC-CU-02-02 - El administrador del sistema también procesa recordatorios")
+    void administradorSistemaProcesaRecordatorios() {
+        citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CONFIRMADA", paciente, doctor));
+
+        List<Notificacion> procesadas =
+                servicio.procesarRecordatorios(administradorSistema, HOY);
+
+        assertEquals(1, procesadas.size());
+        assertEquals(EstadoNotificacion.ENVIADA, procesadas.get(0).getEstado());
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-03 - El médico no puede procesar recordatorios")
+    void medicoNoProcesaRecordatorios() {
+        assertThrows(AccesoDenegado.class,
+                () -> servicio.procesarRecordatorios(medico, HOY));
+        assertTrue(notificaciones.findAll().isEmpty());
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-04 - Fecha de referencia nula")
+    void fechaNulaRechazada() {
+        assertThrows(ValidacionIncorrecta.class,
+                () -> servicio.procesarRecordatorios(administrativo, null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-05 - Una cita cancelada no genera recordatorio")
+    void citaCanceladaNoGeneraRecordatorio() {
+        citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CANCELADA", paciente, doctor));
+
+        assertTrue(servicio.procesarRecordatorios(administrativo, HOY).isEmpty());
+        assertTrue(notificaciones.findAll().isEmpty());
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-06 - El médico envía la preparación previa")
+    void medicoEnviaPreparacion() {
         Notificacion preparacion = servicio.enviarPreparacion(medico,
                 solicitudConPreparacion.getId());
+
         assertEquals(TipoNotificacion.PREPARACION_PRUEBA, preparacion.getTipo());
         assertEquals(EstadoNotificacion.ENVIADA, preparacion.getEstado());
+    }
 
+    @Test
+    @DisplayName("TC-CU-02-07 - El administrativo envía la preparación previa")
+    void administrativoEnviaPreparacion() {
+        Notificacion preparacion = servicio.enviarPreparacion(administrativo,
+                solicitudConPreparacion.getId());
+
+        assertEquals(TipoNotificacion.PREPARACION_PRUEBA, preparacion.getTipo());
+        assertEquals(EstadoNotificacion.ENVIADA, preparacion.getEstado());
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-08 - Una prueba sin preparación previa no se notifica")
+    void pruebaSinPreparacionNoSeNotifica() {
+        SolicitudPrueba sinPreparacion = solicitudes.save(new SolicitudPrueba(null, Instant.now(),
+                Prioridad.ORDINARIA, "Indicación", "Justificación", EstadoSolicitud.PENDIENTE,
+                paciente, doctor, null, false, null, false, false, "v1", "medico-demo"));
+
+        assertThrows(ValidacionIncorrecta.class,
+                () -> servicio.enviarPreparacion(medico, sinPreparacion.getId()));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-09 - Identificador de solicitud nulo")
+    void solicitudNulaRechazada() {
+        assertThrows(ValidacionIncorrecta.class,
+                () -> servicio.enviarPreparacion(medico, null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-10 - Aviso de informe disponible al paciente")
+    void notificaInformeDisponible() {
         Notificacion aviso = servicio.notificarInformeDisponible(medico, informe.getId());
+
         assertEquals(TipoNotificacion.INFORME_DISPONIBLE, aviso.getTipo());
         assertEquals(EstadoNotificacion.ENVIADA, aviso.getEstado());
-
-        assertEquals(2, servicio.listarPorPaciente(pacienteSesion, paciente.getId()).size());
-        assertEquals(2, servicio.listarPorPaciente(administradorSistema, paciente.getId()).size());
+        assertEquals(paciente.getEmail(), aviso.getDestinatario());
         assertTrue(auditoria.getEventos().stream()
                 .anyMatch(e -> e.contains("INFORME_DISPONIBLE")));
     }
 
     @Test
-    void aplicaElControlDeAccesoYLasValidaciones() {
+    @DisplayName("TC-CU-02-11 - El paciente consulta su propio histórico")
+    void pacienteConsultaSuHistorico() {
+        servicio.enviarPreparacion(medico, solicitudConPreparacion.getId());
+        servicio.notificarInformeDisponible(medico, informe.getId());
+
+        assertEquals(2, servicio.listarPorPaciente(pacienteSesion, paciente.getId()).size());
+        assertTrue(auditoria.getEventos().stream()
+                .anyMatch(e -> e.contains("notificaciones/paciente/")));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-12 - El administrador consulta cualquier histórico")
+    void administradorConsultaHistorico() {
+        servicio.enviarPreparacion(medico, solicitudConPreparacion.getId());
+        servicio.notificarInformeDisponible(medico, informe.getId());
+
+        assertEquals(2, servicio.listarPorPaciente(administradorSistema, paciente.getId()).size());
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-13 - El médico no consulta el histórico de notificaciones")
+    void medicoNoConsultaHistorico() {
+        assertThrows(AccesoDenegado.class,
+                () -> servicio.listarPorPaciente(medico, paciente.getId()));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-14 - Un paciente no consulta el histórico de otro paciente")
+    void pacienteNoConsultaHistoricoAjeno() {
         Usuario pacienteAjeno = SoporteAceptacion.usuarioConDni("u-pac-2", "00000009Z",
                 Rol.PACIENTE);
 
         assertThrows(AccesoDenegado.class,
-                () -> servicio.procesarRecordatorios(medico, HOY));
-        assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.procesarRecordatorios(administrativo, null));
-        assertThrows(AccesoDenegado.class,
-                () -> servicio.listarPorPaciente(medico, paciente.getId()));
-        assertThrows(AccesoDenegado.class,
                 () -> servicio.listarPorPaciente(pacienteAjeno, paciente.getId()));
+    }
 
-        SolicitudPrueba sinPreparacion = solicitudes.save(new SolicitudPrueba(null, Instant.now(),
-                Prioridad.ORDINARIA, "Indicación", "Justificación", EstadoSolicitud.PENDIENTE,
-                paciente, doctor, null, false, null, false, false, "v1", "medico-demo"));
+    @Test
+    @DisplayName("TC-CU-02-15 - Identificador de paciente nulo en el histórico")
+    void pacienteNuloEnHistoricoRechazado() {
         assertThrows(ValidacionIncorrecta.class,
-                () -> servicio.enviarPreparacion(medico, sinPreparacion.getId()));
+                () -> servicio.listarPorPaciente(pacienteSesion, null));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-16 - Reintento de una notificación fallida")
+    void reintentaNotificacionFallida() {
+        citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CONFIRMADA", paciente, doctor));
+        proveedor.marcarDestinoFallido(paciente.getEmail());
+        Notificacion fallida = servicio.procesarRecordatorios(administrativo, HOY).get(0);
+        assertEquals(EstadoNotificacion.FALLIDA, fallida.getEstado());
+        assertEquals(1, fallida.getIntentos());
+
+        proveedor.limpiarDestinosFallidos();
+        Notificacion recuperada = servicio.reintentar(administrativo, fallida.getId());
+
+        assertEquals(EstadoNotificacion.ENVIADA, recuperada.getEstado());
+        assertEquals(2, recuperada.getIntentos());
+        assertTrue(auditoria.getEventos().stream().anyMatch(e -> e.contains("REINTENTO")));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-17 - No se reintenta una notificación no fallida")
+    void noReintentaNotificacionEnviada() {
+        citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CONFIRMADA", paciente, doctor));
+        Notificacion enviada = servicio.procesarRecordatorios(administrativo, HOY).get(0);
+        assertEquals(EstadoNotificacion.ENVIADA, enviada.getEstado());
+
+        assertThrows(ValidacionIncorrecta.class,
+                () -> servicio.reintentar(administrativo, enviada.getId()));
+    }
+
+    @Test
+    @DisplayName("TC-CU-02-18 - Reintento masivo de notificaciones pendientes")
+    void reintentaPendientes() {
+        citas.save(new Cita(null, MANANA, LocalTime.of(9, 0), "CONFIRMADA", paciente, doctor));
+        proveedor.marcarDestinoFallido(paciente.getEmail());
+        servicio.procesarRecordatorios(administrativo, HOY);
+
+        proveedor.limpiarDestinosFallidos();
+        assertEquals(1, servicio.reintentarPendientes(administrativo));
+        assertTrue(auditoria.getEventos().stream()
+                .anyMatch(e -> e.contains("REINTENTOS_PENDIENTES")));
     }
 }
