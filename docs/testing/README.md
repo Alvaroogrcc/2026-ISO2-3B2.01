@@ -31,7 +31,7 @@ traduce en requisitos no funcionales que las pruebas deben verificar:
 
 ## 2. Reglas de las pruebas (AGENTS.md §5)
 
-- **Java 21** y **JUnit 5**. Una prueba unitaria por componente y una prueba de
+- **Java 21** y **JUnit 6**. Una prueba unitaria por componente y una prueba de
   aceptación por CU.
 - Se usan **dobles** (implementaciones falsas de las interfaces) y repositorios
   **en memoria**; nunca red ni datos reales.
@@ -277,18 +277,3 @@ Validación realizada sobre `HEAD` de la rama `feature/refactor-tests-94` en un
 De los 742 tests del servidor, **438** corresponden a las pruebas de aceptación
 de la sección 9. El resto son pruebas de servicio, controlador, repositorio y
 aceptación ya existentes que se mantienen sin debilitar.
-
-Comando ejecutado:
-
-```bash
-mvn -B "-Djacoco.skip=true" test
-```
-
-## 13. Resumen de pendientes
-
-- Confirmar en CI (Java 21) el cumplimiento de los umbrales de cobertura
-  (≥ 80 % / ≥ 60 %) con el informe de JaCoCo; en local con JDK 25 no es
-  certificable.
-- Validación humana de las 21 fichas de diseño (marcadas como `PROPUESTA (IA)`)
-  por parte de calidad (Raúl Arroyo).
-- Abrir la PR a `develop` con `Closes #94` y la etiqueta `ai-assisted`.

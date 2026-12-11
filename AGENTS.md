@@ -130,7 +130,7 @@ Características críticas (ISO/IEC 25010): **seguridad**, **adecuación funcion
 
 ### Pruebas
 
-- Java 21, **JUnit 5**. Pruebas unitarias por componente y pruebas de aceptación por CU.
+- Java 21, **JUnit 6**. Pruebas unitarias por componente y pruebas de aceptación por CU.
 - Usa **dobles** (implementaciones falsas de las interfaces) para aislar capas. No dependas de red ni de datos reales.
 - **Nunca debilites una prueba existente** para que pase (borrar asserts, relajar umbrales, `@Disabled`) ni cambies un contrato para que encaje con tu código.
 - Datos de prueba **anonimizados y ficticios**. Jamás datos clínicos reales.

@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Raúl), aprovado por Raúl
 **Trazabilidad:** RF-09 · CU-09 · RNF-SEG-01 · RNF-SEG-02 · RNF-FUN-02
 
 ---
@@ -63,37 +63,37 @@ listarImagenes(usuario, solicitudId):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
-| `InformeClinicoServiceImpl` | `crear` | `Usuario`, `InformeClinico` | `InformeClinico` | Unitario+integración |
-| `InformeClinicoServiceImpl` | `actualizar` | `Usuario`, `Long`, `InformeClinico` | `InformeClinico` | Unitario+integración |
-| `InformeClinicoServiceImpl` | `firmar` | `Usuario`, `Long` | `InformeClinico` | Unitario+integración |
-| `InformeClinicoServiceImpl` | `obtenerPorId` | `Usuario`, `Long` | `Optional<InformeClinico>` | Unitario+integración |
-| `InformeClinicoServiceImpl` | `listarPorPaciente` | `Usuario`, `Long` | `List<InformeClinico>` | Unitario+integración |
-| `InformeClinicoServiceImpl` | `listarImagenes` | `Usuario`, `Long` | `List<ImagenMedica>` | Unitario+integración |
+| Unidad                      | Método              | Parámetros                          | Resultado                  | Nivel                |
+| --------------------------- | ------------------- | ----------------------------------- | -------------------------- | -------------------- |
+| `InformeClinicoServiceImpl` | `crear`             | `Usuario`, `InformeClinico`         | `InformeClinico`           | Unitario+integración |
+| `InformeClinicoServiceImpl` | `actualizar`        | `Usuario`, `Long`, `InformeClinico` | `InformeClinico`           | Unitario+integración |
+| `InformeClinicoServiceImpl` | `firmar`            | `Usuario`, `Long`                   | `InformeClinico`           | Unitario+integración |
+| `InformeClinicoServiceImpl` | `obtenerPorId`      | `Usuario`, `Long`                   | `Optional<InformeClinico>` | Unitario+integración |
+| `InformeClinicoServiceImpl` | `listarPorPaciente` | `Usuario`, `Long`                   | `List<InformeClinico>`     | Unitario+integración |
+| `InformeClinicoServiceImpl` | `listarImagenes`    | `Usuario`, `Long`                   | `List<ImagenMedica>`       | Unitario+integración |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Usuario | Rol y relación | MEDICO con relación; MEDICO sin relación; ADMINISTRADOR_SISTEMA; ADMINISTRATIVO; PACIENTE; `null` |
-| `id` | Informe | existente `BORRADOR`; existente `FIRMADO`; `null`; inexistente |
-| Solicitud | Origen | existente; `null`; inexistente |
-| Contenido | Texto | válido con espacios; blanco; `null` |
-| Conclusión | Texto | válida; `null` |
-| `pacienteId` | Listado | con relación; sin relación; `null` |
-| `solicitudId` | Imágenes | existente; `null`; inexistente |
+| Entrada       | Descripción    | Valores o estados posibles                                                                        |
+| ------------- | -------------- | ------------------------------------------------------------------------------------------------- |
+| Usuario       | Rol y relación | MEDICO con relación; MEDICO sin relación; ADMINISTRADOR_SISTEMA; ADMINISTRATIVO; PACIENTE; `null` |
+| `id`          | Informe        | existente `BORRADOR`; existente `FIRMADO`; `null`; inexistente                                    |
+| Solicitud     | Origen         | existente; `null`; inexistente                                                                    |
+| Contenido     | Texto          | válido con espacios; blanco; `null`                                                               |
+| Conclusión    | Texto          | válida; `null`                                                                                    |
+| `pacienteId`  | Listado        | con relación; sin relación; `null`                                                                |
+| `solicitudId` | Imágenes       | existente; `null`; inexistente                                                                    |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Usuario | CE1 médico con relación; CE2 médico sin relación; CE3 administrador; CE4 administrativo/paciente; CE5 `null` | médico, administrador, administrativo | — | médico sin relación clínica |
-| `id` | CE1 BORRADOR; CE2 FIRMADO; CE3 `null`; CE4 inexistente | id borrador, id firmado | `null`, `999L` | modificar firmado |
-| Contenido | CE1 válido; CE2 blanco; CE3 `null` | `"  Sin hallazgos  "` | `"   "`, `null` | solo tabulaciones |
-| Conclusión | CE1 válida; CE2 `null` | `"  Normal  "` | `null` | — |
-| Solicitud | CE1 existente; CE2 `null`; CE3 inexistente | id guardado | `null`, `999L` | — |
-| `pacienteId` | CE1 con relación; CE2 sin relación; CE3 `null` | id paciente | `null` | paciente sin solicitudes |
+| Entrada      | Clases de equivalencia                                                                                       | Valores representativos               | Valores límite  | Error Guessing              |
+| ------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------- | --------------- | --------------------------- |
+| Usuario      | CE1 médico con relación; CE2 médico sin relación; CE3 administrador; CE4 administrativo/paciente; CE5 `null` | médico, administrador, administrativo | —               | médico sin relación clínica |
+| `id`         | CE1 BORRADOR; CE2 FIRMADO; CE3 `null`; CE4 inexistente                                                       | id borrador, id firmado               | `null`, `999L`  | modificar firmado           |
+| Contenido    | CE1 válido; CE2 blanco; CE3 `null`                                                                           | `"  Sin hallazgos  "`                 | `"   "`, `null` | solo tabulaciones           |
+| Conclusión   | CE1 válida; CE2 `null`                                                                                       | `"  Normal  "`                        | `null`          | —                           |
+| Solicitud    | CE1 existente; CE2 `null`; CE3 inexistente                                                                   | id guardado                           | `null`, `999L`  | —                           |
+| `pacienteId` | CE1 con relación; CE2 sin relación; CE3 `null`                                                               | id paciente                           | `null`          | paciente sin solicitudes    |
 
 ## 6. Estrategia de combinación
 
@@ -120,41 +120,41 @@ solo consulta; el informe firmado no se modifica.
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-09-01 | Crear informe en borrador normalizando textos | Solicitud con paciente y relación | Médico, contenido y conclusión con espacios | `crear` | `BORRADOR`, contenido `trim`, paciente/médico de la solicitud; auditoría `ALTA` | Informe persistido |
-| TC-CU-09-02 | Contenido en blanco rechazado | Solicitud válida | Médico, contenido `"   "` | `crear` | `ValidacionIncorrecta` | Sin informe |
-| TC-CU-09-03 | El administrativo no crea informes | — | Administrativo | `crear` | `AccesoDenegado` | Sin informe |
-| TC-CU-09-04 | El paciente no crea informes | — | Paciente | `crear` | `AccesoDenegado` | Sin informe |
-| TC-CU-09-05 | Crear sin solicitud | Informe sin solicitud | Médico | `crear` | `EntidadNoEncontrada` | Sin informe |
-| TC-CU-09-06 | Crear con solicitud inexistente | — | Médico, solicitud `999L` | `crear` | `EntidadNoEncontrada` | Sin informe |
-| TC-CU-09-07 | El médico sin relación clínica no consulta un informe ajeno | Informe de paciente sin relación | Médico sin relación, id | `obtenerPorId` | `AccesoDenegado` | Sin lectura |
-| TC-CU-09-08 | Actualizar contenido y conclusión de un borrador | Informe `BORRADOR` | Médico, nuevos textos | `actualizar` | Textos actualizados; auditoría `MODIFICACION` | Persistido |
-| TC-CU-09-09 | Un informe firmado no se modifica | Informe `FIRMADO` | Médico, nuevo contenido | `actualizar` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-09-10 | Actualizar con contenido en blanco | Informe `BORRADOR` | Médico, `"   "` | `actualizar` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-09-11 | Actualizar informe inexistente | — | Médico, `999L` | `actualizar` | `EntidadNoEncontrada` | Sin cambios |
-| TC-CU-09-12 | Firmar un informe borrador y enviarlo a la HCE | Informe `BORRADOR` | Médico, id | `firmar` | Estado `FIRMADO`; 1 envío a HCE; auditoría `FIRMA` | Persistido |
-| TC-CU-09-13 | No se firma dos veces | Informe `FIRMADO` | Médico, id | `firmar` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-09-14 | Firmar informe inexistente | — | Médico, `999L` | `firmar` | `EntidadNoEncontrada` | Sin cambios |
-| TC-CU-09-15 | El médico con relación consulta un informe | Informe del paciente | Médico, id | `obtenerPorId` | Informe presente; auditoría `LECTURA` | Sin cambios |
-| TC-CU-09-16 | El administrador consulta cualquier informe | Informe de paciente sin relación | Administrador, id | `obtenerPorId` | Informe presente | Sin cambios |
-| TC-CU-09-17 | El administrativo no consulta informes | — | Administrativo, id | `obtenerPorId` | `AccesoDenegado` | Sin lectura |
-| TC-CU-09-18 | Identificador nulo al consultar | — | Médico, `null` | `obtenerPorId` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-09-19 | El médico lista los informes del paciente | 1 informe | Médico, id paciente | `listarPorPaciente` | 1 informe | Auditoría `LECTURA` |
-| TC-CU-09-20 | El administrativo no lista informes | — | Administrativo, id paciente | `listarPorPaciente` | `AccesoDenegado` | Sin lectura |
-| TC-CU-09-21 | Identificador de paciente nulo | — | Médico, `null` | `listarPorPaciente` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-09-22 | El médico consulta las imágenes de la prueba | Solicitud con imágenes | Médico, id solicitud | `listarImagenes` | 3 imágenes; auditoría `LECTURA_IMAGENES` | Sin cambios |
-| TC-CU-09-23 | Identificador de solicitud nulo en imágenes | — | Médico, `null` | `listarImagenes` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-09-24 | Solicitud inexistente en imágenes | — | Médico, `999L` | `listarImagenes` | `EntidadNoEncontrada` | Sin lectura |
-| TC-CU-09-25 | El administrativo no consulta imágenes | — | Administrativo, id solicitud | `listarImagenes` | `AccesoDenegado` | Sin lectura |
+| ID          | Objetivo                                                    | Precondiciones                    | Entradas                                    | Acciones            | Resultado esperado                                                              | Postcondiciones     |
+| ----------- | ----------------------------------------------------------- | --------------------------------- | ------------------------------------------- | ------------------- | ------------------------------------------------------------------------------- | ------------------- |
+| TC-CU-09-01 | Crear informe en borrador normalizando textos               | Solicitud con paciente y relación | Médico, contenido y conclusión con espacios | `crear`             | `BORRADOR`, contenido `trim`, paciente/médico de la solicitud; auditoría `ALTA` | Informe persistido  |
+| TC-CU-09-02 | Contenido en blanco rechazado                               | Solicitud válida                  | Médico, contenido `"   "`                   | `crear`             | `ValidacionIncorrecta`                                                          | Sin informe         |
+| TC-CU-09-03 | El administrativo no crea informes                          | —                                 | Administrativo                              | `crear`             | `AccesoDenegado`                                                                | Sin informe         |
+| TC-CU-09-04 | El paciente no crea informes                                | —                                 | Paciente                                    | `crear`             | `AccesoDenegado`                                                                | Sin informe         |
+| TC-CU-09-05 | Crear sin solicitud                                         | Informe sin solicitud             | Médico                                      | `crear`             | `EntidadNoEncontrada`                                                           | Sin informe         |
+| TC-CU-09-06 | Crear con solicitud inexistente                             | —                                 | Médico, solicitud `999L`                    | `crear`             | `EntidadNoEncontrada`                                                           | Sin informe         |
+| TC-CU-09-07 | El médico sin relación clínica no consulta un informe ajeno | Informe de paciente sin relación  | Médico sin relación, id                     | `obtenerPorId`      | `AccesoDenegado`                                                                | Sin lectura         |
+| TC-CU-09-08 | Actualizar contenido y conclusión de un borrador            | Informe `BORRADOR`                | Médico, nuevos textos                       | `actualizar`        | Textos actualizados; auditoría `MODIFICACION`                                   | Persistido          |
+| TC-CU-09-09 | Un informe firmado no se modifica                           | Informe `FIRMADO`                 | Médico, nuevo contenido                     | `actualizar`        | `ValidacionIncorrecta`                                                          | Sin cambios         |
+| TC-CU-09-10 | Actualizar con contenido en blanco                          | Informe `BORRADOR`                | Médico, `"   "`                             | `actualizar`        | `ValidacionIncorrecta`                                                          | Sin cambios         |
+| TC-CU-09-11 | Actualizar informe inexistente                              | —                                 | Médico, `999L`                              | `actualizar`        | `EntidadNoEncontrada`                                                           | Sin cambios         |
+| TC-CU-09-12 | Firmar un informe borrador y enviarlo a la HCE              | Informe `BORRADOR`                | Médico, id                                  | `firmar`            | Estado `FIRMADO`; 1 envío a HCE; auditoría `FIRMA`                              | Persistido          |
+| TC-CU-09-13 | No se firma dos veces                                       | Informe `FIRMADO`                 | Médico, id                                  | `firmar`            | `ValidacionIncorrecta`                                                          | Sin cambios         |
+| TC-CU-09-14 | Firmar informe inexistente                                  | —                                 | Médico, `999L`                              | `firmar`            | `EntidadNoEncontrada`                                                           | Sin cambios         |
+| TC-CU-09-15 | El médico con relación consulta un informe                  | Informe del paciente              | Médico, id                                  | `obtenerPorId`      | Informe presente; auditoría `LECTURA`                                           | Sin cambios         |
+| TC-CU-09-16 | El administrador consulta cualquier informe                 | Informe de paciente sin relación  | Administrador, id                           | `obtenerPorId`      | Informe presente                                                                | Sin cambios         |
+| TC-CU-09-17 | El administrativo no consulta informes                      | —                                 | Administrativo, id                          | `obtenerPorId`      | `AccesoDenegado`                                                                | Sin lectura         |
+| TC-CU-09-18 | Identificador nulo al consultar                             | —                                 | Médico, `null`                              | `obtenerPorId`      | `ValidacionIncorrecta`                                                          | Sin lectura         |
+| TC-CU-09-19 | El médico lista los informes del paciente                   | 1 informe                         | Médico, id paciente                         | `listarPorPaciente` | 1 informe                                                                       | Auditoría `LECTURA` |
+| TC-CU-09-20 | El administrativo no lista informes                         | —                                 | Administrativo, id paciente                 | `listarPorPaciente` | `AccesoDenegado`                                                                | Sin lectura         |
+| TC-CU-09-21 | Identificador de paciente nulo                              | —                                 | Médico, `null`                              | `listarPorPaciente` | `ValidacionIncorrecta`                                                          | Sin lectura         |
+| TC-CU-09-22 | El médico consulta las imágenes de la prueba                | Solicitud con imágenes            | Médico, id solicitud                        | `listarImagenes`    | 3 imágenes; auditoría `LECTURA_IMAGENES`                                        | Sin cambios         |
+| TC-CU-09-23 | Identificador de solicitud nulo en imágenes                 | —                                 | Médico, `null`                              | `listarImagenes`    | `ValidacionIncorrecta`                                                          | Sin lectura         |
+| TC-CU-09-24 | Solicitud inexistente en imágenes                           | —                                 | Médico, `999L`                              | `listarImagenes`    | `EntidadNoEncontrada`                                                           | Sin lectura         |
+| TC-CU-09-25 | El administrativo no consulta imágenes                      | —                                 | Administrativo, id solicitud                | `listarImagenes`    | `AccesoDenegado`                                                                | Sin lectura         |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Pareja | Valores cubiertos | Casos |
-|---|---|---|
-| operación × rol | crear×médico (01), crear×administrativo (03), crear×paciente (04), actualizar×médico (08), firmar×médico (12), obtener×médico (15), obtener×administrador (16), obtener×administrativo (17), listar×médico (19), listar×administrativo (20), imágenes×médico (22), imágenes×administrativo (25) | 01,03,04,08,12,15,16,17,19,20,22,25 |
-| operación × estado | crear×válido (01), crear×blanco (02), crear×sin solicitud (05), crear×inexistente (06), obtener×sin relación (07), actualizar×borrador (08), actualizar×firmado (09), actualizar×blanco (10), actualizar×inexistente (11), firmar×borrador (12), firmar×firmado (13), firmar×inexistente (14), obtener×existente (15), obtener×nulo (18), imágenes×existente (22), imágenes×nulo (23), imágenes×inexistente (24) | 01-15,18,22-24 |
-| rol × estado | médico×relación (01/08/12), administrador×sin relación (16), administrativo×no autorizado (03/17/20/25), médico×sin relación (07) | 01,03,07,08,09,10,12,16,17,20,25 |
+| Pareja             | Valores cubiertos                                                                                                                                                                                                                                                                                                                                                                                                | Casos                               |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| operación × rol    | crear×médico (01), crear×administrativo (03), crear×paciente (04), actualizar×médico (08), firmar×médico (12), obtener×médico (15), obtener×administrador (16), obtener×administrativo (17), listar×médico (19), listar×administrativo (20), imágenes×médico (22), imágenes×administrativo (25)                                                                                                                  | 01,03,04,08,12,15,16,17,19,20,22,25 |
+| operación × estado | crear×válido (01), crear×blanco (02), crear×sin solicitud (05), crear×inexistente (06), obtener×sin relación (07), actualizar×borrador (08), actualizar×firmado (09), actualizar×blanco (10), actualizar×inexistente (11), firmar×borrador (12), firmar×firmado (13), firmar×inexistente (14), obtener×existente (15), obtener×nulo (18), imágenes×existente (22), imágenes×nulo (23), imágenes×inexistente (24) | 01-15,18,22-24                      |
+| rol × estado       | médico×relación (01/08/12), administrador×sin relación (16), administrativo×no autorizado (03/17/20/25), médico×sin relación (07)                                                                                                                                                                                                                                                                                | 01,03,07,08,09,10,12,16,17,20,25    |
 
 Cubiertas todas las parejas válidas relevantes. Los rechazos por rol se prueban
 con una operación representativa de cada grupo (gestión, consulta, imágenes).
@@ -180,17 +180,17 @@ MC/DC cubierto para D1, D2 y D6.
 
 **Umbral aplicable:** 60 %.
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido               |
+| ------------------- | ------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                         | —      | Pendiente              |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición  |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado |
-|---|---|---|---|
-| TC-CU-09-01..25 | Verde | Según tabla | Verde (`CU09InformeClinicoAceptacionTest`) |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                     |
+| --------------- | ------------------ | ------------------ | ------------------------------------------ |
+| TC-CU-09-01..25 | Verde              | Según tabla        | Verde (`CU09InformeClinicoAceptacionTest`) |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 25 de 25 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 

@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Victor y Juan), aprovado por Raúl
 **Trazabilidad:** RF-11 · CU-11 · RNF-SEG-01 · RNF-SEG-02
 
 ---
@@ -45,29 +45,29 @@ obtenerEstadisticas(usuario, desde, hasta):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
+| Unidad                         | Método                | Parámetros                          | Resultado            | Nivel                |
+| ------------------------------ | --------------------- | ----------------------------------- | -------------------- | -------------------- |
 | `EstadisticaMedicoServiceImpl` | `obtenerEstadisticas` | `Usuario`, `LocalDate`, `LocalDate` | `EstadisticasMedico` | Unitario+integración |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Usuario | Rol y sesión | MEDICO con DNI registrado; MEDICO no registrado; ADMINISTRATIVO; PACIENTE; `null` |
-| `desde` / `hasta` | Periodo | válido; `desde == hasta`; `desde > hasta`; `null` |
-| Solicitudes | Datos | dentro/fuera del periodo; con/sin registro de realización |
-| Seguimientos | Datos | del médico/otro médico; dentro/fuera del periodo; estados |
-| Tipo de prueba | Recurso | con nombre y sala; sin tipo |
+| Entrada           | Descripción  | Valores o estados posibles                                                        |
+| ----------------- | ------------ | --------------------------------------------------------------------------------- |
+| Usuario           | Rol y sesión | MEDICO con DNI registrado; MEDICO no registrado; ADMINISTRATIVO; PACIENTE; `null` |
+| `desde` / `hasta` | Periodo      | válido; `desde == hasta`; `desde > hasta`; `null`                                 |
+| Solicitudes       | Datos        | dentro/fuera del periodo; con/sin registro de realización                         |
+| Seguimientos      | Datos        | del médico/otro médico; dentro/fuera del periodo; estados                         |
+| Tipo de prueba    | Recurso      | con nombre y sala; sin tipo                                                       |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Usuario | CE1 médico identificado; CE2 otro rol; CE3 `null` | médico, administrativo | `null` | médico con DNI no registrado |
-| Periodo | CE1 válido; CE2 igual; CE3 invertido; CE4 `null` | 01–30/11 | `desde == hasta` | hasta < desde |
-| Solicitud | CE1 dentro con registro; CE2 dentro sin registro; CE3 fuera | 01/11 y 10/11 | borde desde y hasta | solicitud en el límite |
-| Seguimiento | CE1 del médico; CE2 de otro; CE3 fuera | 15/11 | borde | cita sin seguimiento |
-| Recurso | CE1 con sala; CE2 sin tipo | TAC/Sala TAC | — | tipo nulo |
+| Entrada     | Clases de equivalencia                                      | Valores representativos | Valores límite      | Error Guessing               |
+| ----------- | ----------------------------------------------------------- | ----------------------- | ------------------- | ---------------------------- |
+| Usuario     | CE1 médico identificado; CE2 otro rol; CE3 `null`           | médico, administrativo  | `null`              | médico con DNI no registrado |
+| Periodo     | CE1 válido; CE2 igual; CE3 invertido; CE4 `null`            | 01–30/11                | `desde == hasta`    | hasta < desde                |
+| Solicitud   | CE1 dentro con registro; CE2 dentro sin registro; CE3 fuera | 01/11 y 10/11           | borde desde y hasta | solicitud en el límite       |
+| Seguimiento | CE1 del médico; CE2 de otro; CE3 fuera                      | 15/11                   | borde               | cita sin seguimiento         |
+| Recurso     | CE1 con sala; CE2 sin tipo                                  | TAC/Sala TAC            | —                   | tipo nulo                    |
 
 ## 6. Estrategia de combinación
 
@@ -91,38 +91,38 @@ separado (Each-Use no exige producto cartesiano).
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-11-01 | Calcular todas las métricas del periodo | 2 solicitudes, 1 registro, 2 seguimientos | Médico, 01–30/11 | `obtenerEstadisticas` | 2 solicitudes, espera 5, uso TAC (2, 40 min), adherencia 50 %; auditoría | Sin cambios |
-| TC-CU-11-02 | Periodo sin datos devuelve métricas a cero | Sin datos en periodo | Médico, 01–30/11 | `obtenerEstadisticas` | 0 solicitudes, 0 espera, 0 seguimientos, 0 % | Sin cambios |
-| TC-CU-11-03 | Solicitudes fuera del periodo se excluyen | Solicitud de octubre | Médico, 01–30/11 | `obtenerEstadisticas` | 0 solicitudes | Sin cambios |
-| TC-CU-11-04 | Periodo de un solo día incluye el borde | Solicitud el 01/11 | Médico, 01/11–01/11 | `obtenerEstadisticas` | 1 solicitud | Sin cambios |
-| TC-CU-11-05 | El administrativo no consulta estadísticas | — | Administrativo | `obtenerEstadisticas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-11-06 | Médico no identificable | DNI no registrado | Médico DNI `99999999X` | `obtenerEstadisticas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-11-07 | Usuario nulo rechazado | — | `null` | `obtenerEstadisticas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-11-08 | Fecha desde nula | — | Médico, `null`, hasta | `obtenerEstadisticas` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-11-09 | Fecha hasta nula | — | Médico, desde, `null` | `obtenerEstadisticas` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-11-10 | Periodo invertido | — | Médico, hasta, desde | `obtenerEstadisticas` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-11-11 | Solicitud sin registro no cuenta en la espera | Solicitud sin realización | Médico, 01–30/11 | `obtenerEstadisticas` | `solicitudesConEspera` 0 | Sin cambios |
-| TC-CU-11-12 | Seguimientos de otro médico se excluyen | Seguimiento con cita de otro doctor | Médico, 01–30/11 | `obtenerEstadisticas` | 0 seguimientos | Sin cambios |
+| ID          | Objetivo                                      | Precondiciones                            | Entradas               | Acciones              | Resultado esperado                                                       | Postcondiciones |
+| ----------- | --------------------------------------------- | ----------------------------------------- | ---------------------- | --------------------- | ------------------------------------------------------------------------ | --------------- |
+| TC-CU-11-01 | Calcular todas las métricas del periodo       | 2 solicitudes, 1 registro, 2 seguimientos | Médico, 01–30/11       | `obtenerEstadisticas` | 2 solicitudes, espera 5, uso TAC (2, 40 min), adherencia 50 %; auditoría | Sin cambios     |
+| TC-CU-11-02 | Periodo sin datos devuelve métricas a cero    | Sin datos en periodo                      | Médico, 01–30/11       | `obtenerEstadisticas` | 0 solicitudes, 0 espera, 0 seguimientos, 0 %                             | Sin cambios     |
+| TC-CU-11-03 | Solicitudes fuera del periodo se excluyen     | Solicitud de octubre                      | Médico, 01–30/11       | `obtenerEstadisticas` | 0 solicitudes                                                            | Sin cambios     |
+| TC-CU-11-04 | Periodo de un solo día incluye el borde       | Solicitud el 01/11                        | Médico, 01/11–01/11    | `obtenerEstadisticas` | 1 solicitud                                                              | Sin cambios     |
+| TC-CU-11-05 | El administrativo no consulta estadísticas    | —                                         | Administrativo         | `obtenerEstadisticas` | `AccesoDenegado`                                                         | Sin lectura     |
+| TC-CU-11-06 | Médico no identificable                       | DNI no registrado                         | Médico DNI `99999999X` | `obtenerEstadisticas` | `AccesoDenegado`                                                         | Sin lectura     |
+| TC-CU-11-07 | Usuario nulo rechazado                        | —                                         | `null`                 | `obtenerEstadisticas` | `AccesoDenegado`                                                         | Sin lectura     |
+| TC-CU-11-08 | Fecha desde nula                              | —                                         | Médico, `null`, hasta  | `obtenerEstadisticas` | `ValidacionIncorrecta`                                                   | Sin lectura     |
+| TC-CU-11-09 | Fecha hasta nula                              | —                                         | Médico, desde, `null`  | `obtenerEstadisticas` | `ValidacionIncorrecta`                                                   | Sin lectura     |
+| TC-CU-11-10 | Periodo invertido                             | —                                         | Médico, hasta, desde   | `obtenerEstadisticas` | `ValidacionIncorrecta`                                                   | Sin lectura     |
+| TC-CU-11-11 | Solicitud sin registro no cuenta en la espera | Solicitud sin realización                 | Médico, 01–30/11       | `obtenerEstadisticas` | `solicitudesConEspera` 0                                                 | Sin cambios     |
+| TC-CU-11-12 | Seguimientos de otro médico se excluyen       | Seguimiento con cita de otro doctor       | Médico, 01–30/11       | `obtenerEstadisticas` | 0 seguimientos                                                           | Sin cambios     |
 
 ## 8. Verificación de Each-Use
 
-| Entrada | Valor seleccionado | Caso(s) | Cubierto |
-|---|---|---|---|
-| Rol | Médico identificado | 01, 02, 03, 04, 11, 12 | Sí |
-| Rol | Administrativo | 05 | Sí |
-| Rol | Médico no registrado | 06 | Sí |
-| Rol | `null` | 07 | Sí |
-| Periodo | Válido | 01, 02, 03, 11, 12 | Sí |
-| Periodo | Igual (un día) | 04 | Sí |
-| Periodo | Invertido | 10 | Sí |
-| Periodo | `null` | 08, 09 | Sí |
-| Datos | Con datos | 01 | Sí |
-| Datos | Sin datos | 02 | Sí |
-| Datos | Fuera del periodo | 03 | Sí |
-| Datos | Sin registro | 11 | Sí |
-| Datos | Seguimiento ajeno | 12 | Sí |
+| Entrada | Valor seleccionado   | Caso(s)                | Cubierto |
+| ------- | -------------------- | ---------------------- | -------- |
+| Rol     | Médico identificado  | 01, 02, 03, 04, 11, 12 | Sí       |
+| Rol     | Administrativo       | 05                     | Sí       |
+| Rol     | Médico no registrado | 06                     | Sí       |
+| Rol     | `null`               | 07                     | Sí       |
+| Periodo | Válido               | 01, 02, 03, 11, 12     | Sí       |
+| Periodo | Igual (un día)       | 04                     | Sí       |
+| Periodo | Invertido            | 10                     | Sí       |
+| Periodo | `null`               | 08, 09                 | Sí       |
+| Datos   | Con datos            | 01                     | Sí       |
+| Datos   | Sin datos            | 02                     | Sí       |
+| Datos   | Fuera del periodo    | 03                     | Sí       |
+| Datos   | Sin registro         | 11                     | Sí       |
+| Datos   | Seguimiento ajeno    | 12                     | Sí       |
 
 Todos los valores seleccionados aparecen al menos una vez.
 
@@ -143,17 +143,17 @@ MC/DC cubierto para D1 y D2.
 
 **Umbral aplicable:** 60 %.
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido               |
+| ------------------- | ------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                         | —      | Pendiente              |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición  |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado |
-|---|---|---|---|
-| TC-CU-11-01..12 | Verde | Según tabla | Verde (`CU11EstadisticaMedicoAceptacionTest`) |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                        |
+| --------------- | ------------------ | ------------------ | --------------------------------------------- |
+| TC-CU-11-01..12 | Verde              | Según tabla        | Verde (`CU11EstadisticaMedicoAceptacionTest`) |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 12 de 12 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 

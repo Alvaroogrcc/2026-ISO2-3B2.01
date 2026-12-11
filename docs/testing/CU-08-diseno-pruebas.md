@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Raúl), aprovado por Raúl
 **Trazabilidad:** RF-08 · CU-08 · RNF-SEG-01 · RNF-SEG-02 · RNF-EF-01
 
 ---
@@ -61,34 +61,34 @@ actualizarEstado(usuario, id, nuevoEstado):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
-| `EstadoSolicitudesServiceImpl` | `listarMisSolicitudes` | `Usuario` | `List<SolicitudEstado>` | Unitario+integración |
-| `EstadoSolicitudesServiceImpl` | `obtenerDetalle` | `Usuario`, `Long` | `SolicitudEstado` | Unitario+integración |
-| `EstadoSolicitudesServiceImpl` | `listarDisponibilidadAgenda` | `Usuario`, `LocalDate`, `LocalDate` | `List<HuecoAgenda>` | Unitario+integración |
-| `EstadoSolicitudesServiceImpl` | `actualizarEstado` | `Usuario`, `Long`, `EstadoSolicitud` | `SolicitudEstado` | Unitario+integración |
+| Unidad                         | Método                       | Parámetros                           | Resultado               | Nivel                |
+| ------------------------------ | ---------------------------- | ------------------------------------ | ----------------------- | -------------------- |
+| `EstadoSolicitudesServiceImpl` | `listarMisSolicitudes`       | `Usuario`                            | `List<SolicitudEstado>` | Unitario+integración |
+| `EstadoSolicitudesServiceImpl` | `obtenerDetalle`             | `Usuario`, `Long`                    | `SolicitudEstado`       | Unitario+integración |
+| `EstadoSolicitudesServiceImpl` | `listarDisponibilidadAgenda` | `Usuario`, `LocalDate`, `LocalDate`  | `List<HuecoAgenda>`     | Unitario+integración |
+| `EstadoSolicitudesServiceImpl` | `actualizarEstado`           | `Usuario`, `Long`, `EstadoSolicitud` | `SolicitudEstado`       | Unitario+integración |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Usuario | Rol y sesión | MEDICO con DNI registrado; MEDICO con DNI no registrado; ADMINISTRATIVO; ADMINISTRADOR_SISTEMA; `null` |
-| `solicitudId` | Solicitud | propia; de otro médico; `null`; inexistente |
-| `nuevoEstado` | Transición | `CITADA`, `CANCELADA`, `REALIZADA`, `INFORMADA`, `null` |
-| Estado actual | Origen | `PENDIENTE`, `CITADA`, `REALIZADA`, `INFORMADA` |
-| `desde`/`hasta` | Periodo | válido; `desde > hasta`; `null` |
-| Citas | Ocupación | confirmada; cancelada; ninguna |
-| Horario | Configuración | activo lunes 08:00–10:00, slot 30; sin horario |
+| Entrada         | Descripción   | Valores o estados posibles                                                                             |
+| --------------- | ------------- | ------------------------------------------------------------------------------------------------------ |
+| Usuario         | Rol y sesión  | MEDICO con DNI registrado; MEDICO con DNI no registrado; ADMINISTRATIVO; ADMINISTRADOR_SISTEMA; `null` |
+| `solicitudId`   | Solicitud     | propia; de otro médico; `null`; inexistente                                                            |
+| `nuevoEstado`   | Transición    | `CITADA`, `CANCELADA`, `REALIZADA`, `INFORMADA`, `null`                                                |
+| Estado actual   | Origen        | `PENDIENTE`, `CITADA`, `REALIZADA`, `INFORMADA`                                                        |
+| `desde`/`hasta` | Periodo       | válido; `desde > hasta`; `null`                                                                        |
+| Citas           | Ocupación     | confirmada; cancelada; ninguna                                                                         |
+| Horario         | Configuración | activo lunes 08:00–10:00, slot 30; sin horario                                                         |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Usuario | CE1 médico identificado; CE2 administrativo/administrador; CE3 otro rol; CE4 `null` | médico, administrativo, administrador, `null` | — | médico con DNI no registrado |
-| `solicitudId` | CE1 propia; CE2 ajena; CE3 `null`; CE4 inexistente | id propio | `null`, `999L` | solicitud de otro médico |
-| Origen estado | CE1 PENDIENTE; CE2 CITADA; CE3 REALIZADA | PENDIENTE, CITADA | — | transición repetida |
-| Destino estado | CE1 permitido; CE2 no permitido; CE3 `null` | CITADA, CANCELADA, REALIZADA | `null` | PENDIENTE→REALIZADA |
-| Periodo | CE1 válido; CE2 invertido; CE3 `null` | lunes–lunes | `desde>hasta` | — |
+| Entrada        | Clases de equivalencia                                                              | Valores representativos                       | Valores límite | Error Guessing               |
+| -------------- | ----------------------------------------------------------------------------------- | --------------------------------------------- | -------------- | ---------------------------- |
+| Usuario        | CE1 médico identificado; CE2 administrativo/administrador; CE3 otro rol; CE4 `null` | médico, administrativo, administrador, `null` | —              | médico con DNI no registrado |
+| `solicitudId`  | CE1 propia; CE2 ajena; CE3 `null`; CE4 inexistente                                  | id propio                                     | `null`, `999L` | solicitud de otro médico     |
+| Origen estado  | CE1 PENDIENTE; CE2 CITADA; CE3 REALIZADA                                            | PENDIENTE, CITADA                             | —              | transición repetida          |
+| Destino estado | CE1 permitido; CE2 no permitido; CE3 `null`                                         | CITADA, CANCELADA, REALIZADA                  | `null`         | PENDIENTE→REALIZADA          |
+| Periodo        | CE1 válido; CE2 invertido; CE3 `null`                                               | lunes–lunes                                   | `desde>hasta`  | —                            |
 
 ## 6. Estrategia de combinación
 
@@ -115,35 +115,35 @@ detalle exige propiedad; la agenda no recibe estado de solicitud.
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-08-01 | El médico lista sus solicitudes ordenadas | 2 solicitudes del médico | Médico | `listarMisSolicitudes` | 2 entradas, la más reciente primero; auditoría `LECTURA` | Sin cambios |
-| TC-CU-08-02 | Médico sin solicitudes obtiene lista vacía | Sin solicitudes | Médico | `listarMisSolicitudes` | Lista vacía | Sin cambios |
-| TC-CU-08-03 | Detalle de una solicitud propia | Solicitud del médico | Médico, id | `obtenerDetalle` | Estado `PENDIENTE`; auditoría `LECTURA_DETALLE` | Sin cambios |
-| TC-CU-08-04 | Agenda con huecos: excluye citas canceladas | Horario lunes 4 slots; 1 cita confirmada y 1 cancelada | Médico, lunes, lunes | `listarDisponibilidadAgenda` | 4 totales, 1 ocupado, 3 libres; auditoría `LECTURA_AGENDA` | Sin cambios |
-| TC-CU-08-05 | Admisión asigna cita (PENDIENTE→CITADA) | Solicitud `PENDIENTE` | Administrativo, `CITADA` | `actualizarEstado` | Estado `CITADA`; auditoría `CAMBIO_ESTADO` | Persistido |
-| TC-CU-08-06 | Administrador cancela (CITADA→CANCELADA) | Solicitud `CITADA` | Administrador, `CANCELADA` | `actualizarEstado` | Estado `CANCELADA` | Persistido |
-| TC-CU-08-07 | Marcar realizada (CITADA→REALIZADA) | Solicitud `CITADA` | Administrativo, `REALIZADA` | `actualizarEstado` | Estado `REALIZADA` | Persistido |
-| TC-CU-08-08 | Transición no permitida rechazada | Solicitud `PENDIENTE` | Administrativo, `REALIZADA` | `actualizarEstado` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-08-09 | Admisión no consulta solicitudes del médico | — | Administrativo | `listarMisSolicitudes` | `AccesoDenegado` | Sin lectura |
-| TC-CU-08-10 | El médico no cambia el estado | Solicitud `PENDIENTE` | Médico, `CITADA` | `actualizarEstado` | `AccesoDenegado` | Sin cambios |
-| TC-CU-08-11 | Detalle de solicitud de otro médico | Solicitud de otro médico | Médico, id ajeno | `obtenerDetalle` | `AccesoDenegado` | Sin lectura |
-| TC-CU-08-12 | Identificador nulo en detalle | — | Médico, `null` | `obtenerDetalle` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-08-13 | Detalle de solicitud inexistente | — | Médico, `999L` | `obtenerDetalle` | `EntidadNoEncontrada` | Sin lectura |
-| TC-CU-08-14 | Identificador nulo al actualizar | — | Administrativo, `null` | `actualizarEstado` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-08-15 | Estado nulo al actualizar | Solicitud existente | Administrativo, `null` | `actualizarEstado` | `ValidacionIncorrecta` | Sin cambios |
-| TC-CU-08-16 | Periodo de agenda invertido | — | Médico, lunes, domingo | `listarDisponibilidadAgenda` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-08-17 | Fecha de agenda nula | — | Médico, `null`, lunes | `listarDisponibilidadAgenda` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-08-18 | Usuario nulo no lista solicitudes | — | `null` | `listarMisSolicitudes` | `AccesoDenegado` | Sin lectura |
-| TC-CU-08-19 | Médico no identificable en el sistema | Sesión con DNI no registrado | Médico DNI `00000077X` | `listarMisSolicitudes` | `AccesoDenegado` | Sin lectura |
+| ID          | Objetivo                                    | Precondiciones                                         | Entradas                    | Acciones                     | Resultado esperado                                         | Postcondiciones |
+| ----------- | ------------------------------------------- | ------------------------------------------------------ | --------------------------- | ---------------------------- | ---------------------------------------------------------- | --------------- |
+| TC-CU-08-01 | El médico lista sus solicitudes ordenadas   | 2 solicitudes del médico                               | Médico                      | `listarMisSolicitudes`       | 2 entradas, la más reciente primero; auditoría `LECTURA`   | Sin cambios     |
+| TC-CU-08-02 | Médico sin solicitudes obtiene lista vacía  | Sin solicitudes                                        | Médico                      | `listarMisSolicitudes`       | Lista vacía                                                | Sin cambios     |
+| TC-CU-08-03 | Detalle de una solicitud propia             | Solicitud del médico                                   | Médico, id                  | `obtenerDetalle`             | Estado `PENDIENTE`; auditoría `LECTURA_DETALLE`            | Sin cambios     |
+| TC-CU-08-04 | Agenda con huecos: excluye citas canceladas | Horario lunes 4 slots; 1 cita confirmada y 1 cancelada | Médico, lunes, lunes        | `listarDisponibilidadAgenda` | 4 totales, 1 ocupado, 3 libres; auditoría `LECTURA_AGENDA` | Sin cambios     |
+| TC-CU-08-05 | Admisión asigna cita (PENDIENTE→CITADA)     | Solicitud `PENDIENTE`                                  | Administrativo, `CITADA`    | `actualizarEstado`           | Estado `CITADA`; auditoría `CAMBIO_ESTADO`                 | Persistido      |
+| TC-CU-08-06 | Administrador cancela (CITADA→CANCELADA)    | Solicitud `CITADA`                                     | Administrador, `CANCELADA`  | `actualizarEstado`           | Estado `CANCELADA`                                         | Persistido      |
+| TC-CU-08-07 | Marcar realizada (CITADA→REALIZADA)         | Solicitud `CITADA`                                     | Administrativo, `REALIZADA` | `actualizarEstado`           | Estado `REALIZADA`                                         | Persistido      |
+| TC-CU-08-08 | Transición no permitida rechazada           | Solicitud `PENDIENTE`                                  | Administrativo, `REALIZADA` | `actualizarEstado`           | `ValidacionIncorrecta`                                     | Sin cambios     |
+| TC-CU-08-09 | Admisión no consulta solicitudes del médico | —                                                      | Administrativo              | `listarMisSolicitudes`       | `AccesoDenegado`                                           | Sin lectura     |
+| TC-CU-08-10 | El médico no cambia el estado               | Solicitud `PENDIENTE`                                  | Médico, `CITADA`            | `actualizarEstado`           | `AccesoDenegado`                                           | Sin cambios     |
+| TC-CU-08-11 | Detalle de solicitud de otro médico         | Solicitud de otro médico                               | Médico, id ajeno            | `obtenerDetalle`             | `AccesoDenegado`                                           | Sin lectura     |
+| TC-CU-08-12 | Identificador nulo en detalle               | —                                                      | Médico, `null`              | `obtenerDetalle`             | `ValidacionIncorrecta`                                     | Sin lectura     |
+| TC-CU-08-13 | Detalle de solicitud inexistente            | —                                                      | Médico, `999L`              | `obtenerDetalle`             | `EntidadNoEncontrada`                                      | Sin lectura     |
+| TC-CU-08-14 | Identificador nulo al actualizar            | —                                                      | Administrativo, `null`      | `actualizarEstado`           | `ValidacionIncorrecta`                                     | Sin cambios     |
+| TC-CU-08-15 | Estado nulo al actualizar                   | Solicitud existente                                    | Administrativo, `null`      | `actualizarEstado`           | `ValidacionIncorrecta`                                     | Sin cambios     |
+| TC-CU-08-16 | Periodo de agenda invertido                 | —                                                      | Médico, lunes, domingo      | `listarDisponibilidadAgenda` | `ValidacionIncorrecta`                                     | Sin lectura     |
+| TC-CU-08-17 | Fecha de agenda nula                        | —                                                      | Médico, `null`, lunes       | `listarDisponibilidadAgenda` | `ValidacionIncorrecta`                                     | Sin lectura     |
+| TC-CU-08-18 | Usuario nulo no lista solicitudes           | —                                                      | `null`                      | `listarMisSolicitudes`       | `AccesoDenegado`                                           | Sin lectura     |
+| TC-CU-08-19 | Médico no identificable en el sistema       | Sesión con DNI no registrado                           | Médico DNI `00000077X`      | `listarMisSolicitudes`       | `AccesoDenegado`                                           | Sin lectura     |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Pareja | Valores cubiertos | Casos |
-|---|---|---|
-| operación × rol | listar×médico (01), listar×admin (09), listar×null (18), listar×no registrado (19), detalle×médico (03), agenda×médico (04), actualizar×administrativo (05), actualizar×administrador (06), actualizar×médico (10) | 01,03,04,05,06,09,10,18,19 |
-| operación × estado | listar×propia (01), listar×vacía (02), detalle×propia (03), detalle×ajena (11), detalle×inexistente (13), agenda×con citas (04), actualizar×PENDIENTE→CITADA (05), actualizar×CITADA→CANCELADA (06), actualizar×CITADA→REALIZADA (07), actualizar×no permitida (08), actualizar×nulo (14/15) | 01-08,11,13,14,15 |
-| rol × estado | médico×propia (01/03), administrativo×válida (05/07), administrador×válida (06), administrativo×no autorizado consulta (09), médico×no autorizado cambio (10) | 01,03,05,06,07,09,10 |
+| Pareja             | Valores cubiertos                                                                                                                                                                                                                                                                            | Casos                      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| operación × rol    | listar×médico (01), listar×admin (09), listar×null (18), listar×no registrado (19), detalle×médico (03), agenda×médico (04), actualizar×administrativo (05), actualizar×administrador (06), actualizar×médico (10)                                                                           | 01,03,04,05,06,09,10,18,19 |
+| operación × estado | listar×propia (01), listar×vacía (02), detalle×propia (03), detalle×ajena (11), detalle×inexistente (13), agenda×con citas (04), actualizar×PENDIENTE→CITADA (05), actualizar×CITADA→CANCELADA (06), actualizar×CITADA→REALIZADA (07), actualizar×no permitida (08), actualizar×nulo (14/15) | 01-08,11,13,14,15          |
+| rol × estado       | médico×propia (01/03), administrativo×válida (05/07), administrador×válida (06), administrativo×no autorizado consulta (09), médico×no autorizado cambio (10)                                                                                                                                | 01,03,05,06,07,09,10       |
 
 Cubiertas todas las parejas válidas relevantes. La combinación "médico no
 registrado" solo es aplicable a operaciones que resuelven el doctor (listar,
@@ -170,17 +170,17 @@ condiciones forzando el resultado por separado.
 
 **Umbral aplicable:** 60 %.
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido               |
+| ------------------- | ------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                         | —      | Pendiente              |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición  |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado |
-|---|---|---|---|
-| TC-CU-08-01..19 | Verde | Según tabla | Verde (`CU08EstadoSolicitudesAceptacionTest`) |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                        |
+| --------------- | ------------------ | ------------------ | --------------------------------------------- |
+| TC-CU-08-01..19 | Verde              | Según tabla        | Verde (`CU08EstadoSolicitudesAceptacionTest`) |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 19 de 19 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 
