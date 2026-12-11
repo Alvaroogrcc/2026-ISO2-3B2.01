@@ -249,7 +249,7 @@ autoevaluación y autocrítica de cada miembro.
 ### Matriz de trazabilidad (RF → CU → módulo → prueba)
 
 La tabla recoge los casos de uso que ya tienen prueba automática en el
-repositorio. Las clases citadas se ejecutan con `mvn clean verify` (JUnit 5) y se
+repositorio. Las clases citadas se ejecutan con `mvn clean verify` (JUnit 6) y se
 ampliarán a medida que se cierren los issues de cada iteración.
 
 | RF | CU | Módulo | Prueba automática |
