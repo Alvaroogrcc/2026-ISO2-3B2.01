@@ -32,7 +32,8 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 - El cliente ya no simula las respuestas: las peticiones viajan al servidor por
   HTTP y el token del panel de identidad se envía en `Authorization`.
-- Versión del producto `0.3.1` y de los módulos `1.22.0`.
+- Versiones: `0.3.1` / `1.22.0` en la rama de release y
+  `0.3.1-SNAPSHOT` / `1.22.0-SNAPSHOT` en `develop`.
 
 ## [0.3.0] - 07/12/2026
 
