@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Raúl), aprovado por Raúl
 **Trazabilidad:** RF-10 · CU-10 · RNF-SEG-01 · RNF-SEG-02
 
 ---
@@ -49,33 +49,33 @@ registrar(usuario, realizacion):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
-| `RegistroRealizacionServiceImpl` | `registrar` | `Usuario`, `RegistroRealizacion` | `RegistroRealizacion` | Unitario+integración |
-| `RegistroRealizacionServiceImpl` | `obtenerPorCita` | `Usuario`, `Long` | `Optional<RegistroRealizacion>` | Unitario+integración |
-| `RegistroRealizacionServiceImpl` | `listarIncidenciasPorSolicitud` | `Usuario`, `Long` | `List<Incidencia>` | Unitario+integración |
-| `RegistroRealizacionServiceImpl` | `listarIncidenciasPorPaciente` | `Usuario`, `Long` | `List<Incidencia>` | Unitario+integración |
+| Unidad                           | Método                          | Parámetros                       | Resultado                       | Nivel                |
+| -------------------------------- | ------------------------------- | -------------------------------- | ------------------------------- | -------------------- |
+| `RegistroRealizacionServiceImpl` | `registrar`                     | `Usuario`, `RegistroRealizacion` | `RegistroRealizacion`           | Unitario+integración |
+| `RegistroRealizacionServiceImpl` | `obtenerPorCita`                | `Usuario`, `Long`                | `Optional<RegistroRealizacion>` | Unitario+integración |
+| `RegistroRealizacionServiceImpl` | `listarIncidenciasPorSolicitud` | `Usuario`, `Long`                | `List<Incidencia>`              | Unitario+integración |
+| `RegistroRealizacionServiceImpl` | `listarIncidenciasPorPaciente`  | `Usuario`, `Long`                | `List<Incidencia>`              | Unitario+integración |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Usuario | Rol | MEDICO; ADMINISTRATIVO; PACIENTE; `null` |
-| `citaId` | Cita | `CONFIRMADA`; `PENDIENTE`; `CANCELADA`; `null`; inexistente |
-| `solicitudId` | Solicitud | mismo paciente; otro paciente; `null`; inexistente |
-| `realizacion` | Datos | objeto válido; `null` |
-| Incidencias | Descripciones | vacía; válida con espacios; en blanco; `null` |
-| Cita/solicitud | Paciente | presente; ausente (`null`) |
+| Entrada        | Descripción   | Valores o estados posibles                                  |
+| -------------- | ------------- | ----------------------------------------------------------- |
+| Usuario        | Rol           | MEDICO; ADMINISTRATIVO; PACIENTE; `null`                    |
+| `citaId`       | Cita          | `CONFIRMADA`; `PENDIENTE`; `CANCELADA`; `null`; inexistente |
+| `solicitudId`  | Solicitud     | mismo paciente; otro paciente; `null`; inexistente          |
+| `realizacion`  | Datos         | objeto válido; `null`                                       |
+| Incidencias    | Descripciones | vacía; válida con espacios; en blanco; `null`               |
+| Cita/solicitud | Paciente      | presente; ausente (`null`)                                  |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Usuario | CE1 médico; CE2 otro rol; CE3 `null` | médico, administrativo | `null` | paciente intentando registrar |
-| `citaId` | CE1 confirmada; CE2 no confirmada; CE3 `null`; CE4 inexistente | id confirmada | `null`, `999L` | cita cancelada |
-| `solicitudId` | CE1 mismo paciente; CE2 otro paciente; CE3 `null`; CE4 inexistente | id propia | `null`, `999L` | solicitud de otro paciente |
-| Incidencias | CE1 vacía; CE2 válida; CE3 en blanco | `"Incidencia de demostración"` | `""`, `"   "` | descripción con espacios se recorta |
-| Entidad paciente | CE1 presente; CE2 ausente | paciente de la cita | `null` | cita sin paciente |
+| Entrada          | Clases de equivalencia                                             | Valores representativos        | Valores límite | Error Guessing                      |
+| ---------------- | ------------------------------------------------------------------ | ------------------------------ | -------------- | ----------------------------------- |
+| Usuario          | CE1 médico; CE2 otro rol; CE3 `null`                               | médico, administrativo         | `null`         | paciente intentando registrar       |
+| `citaId`         | CE1 confirmada; CE2 no confirmada; CE3 `null`; CE4 inexistente     | id confirmada                  | `null`, `999L` | cita cancelada                      |
+| `solicitudId`    | CE1 mismo paciente; CE2 otro paciente; CE3 `null`; CE4 inexistente | id propia                      | `null`, `999L` | solicitud de otro paciente          |
+| Incidencias      | CE1 vacía; CE2 válida; CE3 en blanco                               | `"Incidencia de demostración"` | `""`, `"   "`  | descripción con espacios se recorta |
+| Entidad paciente | CE1 presente; CE2 ausente                                          | paciente de la cita            | `null`         | cita sin paciente                   |
 
 ## 6. Estrategia de combinación
 
@@ -102,37 +102,37 @@ del estado de la cita.
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-10-01 | Registrar realización de una cita confirmada | Cita confirmada y solicitud del paciente | Médico, 1 incidencia | `registrar` | Registro con id, `REALIZADA`, paciente; cita `REALIZADA`; incidencia vinculada; auditoría `REALIZACION` y `ALTA` | Persistido |
-| TC-CU-10-02 | Registrar sin incidencias | Cita confirmada | Médico, sin incidencias | `registrar` | Registro válido y lista de incidencias vacía | Persistido |
-| TC-CU-10-03 | El administrativo no registra | — | Administrativo | `registrar` | `AccesoDenegado` | Sin registro |
-| TC-CU-10-04 | Usuario nulo no registra | — | `null` | `registrar` | `AccesoDenegado` | Sin registro |
-| TC-CU-10-05 | Datos de realización nulos | — | Médico, `null` | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-06 | Identificador de cita nulo | — | Médico, cita `null` | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-07 | Identificador de solicitud nulo | — | Médico, solicitud `null` | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-08 | Cita inexistente | — | Médico, cita `999L` | `registrar` | `EntidadNoEncontrada` | Sin registro |
-| TC-CU-10-09 | Solicitud inexistente | — | Médico, solicitud `999L` | `registrar` | `EntidadNoEncontrada` | Sin registro |
-| TC-CU-10-10 | La cita debe estar confirmada (pendiente) | Cita `PENDIENTE` | Médico | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-11 | La cita cancelada no se registra | Cita `CANCELADA` | Médico | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-12 | Solicitud de otro paciente rechazada | Cita de un paciente, solicitud de otro | Médico | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-13 | Incidencia con descripción en blanco | Cita confirmada | Médico, descripción `"   "` | `registrar` | `ValidacionIncorrecta` | Sin registro |
-| TC-CU-10-14 | Descripción de incidencia normalizada | Cita confirmada | Médico, `"  Incidencia  "` | `registrar` | Descripción `"Incidencia"` | Persistido |
-| TC-CU-10-15 | Consultar el registro por cita | Cita registrada | Médico, id cita | `obtenerPorCita` | Registro presente; auditoría `LECTURA` | Sin cambios |
-| TC-CU-10-16 | Cita no registrada devuelve vacío | — | Médico, id cita | `obtenerPorCita` | `Optional.empty()` | Sin cambios |
-| TC-CU-10-17 | Identificador de cita nulo en consulta | — | Médico, `null` | `obtenerPorCita` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-10-18 | Listar incidencias de una solicitud | 1 incidencia registrada | Médico, id solicitud | `listarIncidenciasPorSolicitud` | 1 incidencia | Auditoría `LECTURA` |
-| TC-CU-10-19 | Listar incidencias de un paciente | 1 incidencia registrada | Médico, id paciente | `listarIncidenciasPorPaciente` | 1 incidencia | Auditoría `LECTURA` |
-| TC-CU-10-20 | Identificador nulo al listar incidencias | — | Médico, `null` | `listarIncidenciasPorSolicitud` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-10-21 | El administrativo no consulta incidencias | — | Administrativo, id | `listarIncidenciasPorSolicitud` | `AccesoDenegado` | Sin lectura |
+| ID          | Objetivo                                     | Precondiciones                           | Entradas                    | Acciones                        | Resultado esperado                                                                                               | Postcondiciones     |
+| ----------- | -------------------------------------------- | ---------------------------------------- | --------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------- |
+| TC-CU-10-01 | Registrar realización de una cita confirmada | Cita confirmada y solicitud del paciente | Médico, 1 incidencia        | `registrar`                     | Registro con id, `REALIZADA`, paciente; cita `REALIZADA`; incidencia vinculada; auditoría `REALIZACION` y `ALTA` | Persistido          |
+| TC-CU-10-02 | Registrar sin incidencias                    | Cita confirmada                          | Médico, sin incidencias     | `registrar`                     | Registro válido y lista de incidencias vacía                                                                     | Persistido          |
+| TC-CU-10-03 | El administrativo no registra                | —                                        | Administrativo              | `registrar`                     | `AccesoDenegado`                                                                                                 | Sin registro        |
+| TC-CU-10-04 | Usuario nulo no registra                     | —                                        | `null`                      | `registrar`                     | `AccesoDenegado`                                                                                                 | Sin registro        |
+| TC-CU-10-05 | Datos de realización nulos                   | —                                        | Médico, `null`              | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-06 | Identificador de cita nulo                   | —                                        | Médico, cita `null`         | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-07 | Identificador de solicitud nulo              | —                                        | Médico, solicitud `null`    | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-08 | Cita inexistente                             | —                                        | Médico, cita `999L`         | `registrar`                     | `EntidadNoEncontrada`                                                                                            | Sin registro        |
+| TC-CU-10-09 | Solicitud inexistente                        | —                                        | Médico, solicitud `999L`    | `registrar`                     | `EntidadNoEncontrada`                                                                                            | Sin registro        |
+| TC-CU-10-10 | La cita debe estar confirmada (pendiente)    | Cita `PENDIENTE`                         | Médico                      | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-11 | La cita cancelada no se registra             | Cita `CANCELADA`                         | Médico                      | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-12 | Solicitud de otro paciente rechazada         | Cita de un paciente, solicitud de otro   | Médico                      | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-13 | Incidencia con descripción en blanco         | Cita confirmada                          | Médico, descripción `"   "` | `registrar`                     | `ValidacionIncorrecta`                                                                                           | Sin registro        |
+| TC-CU-10-14 | Descripción de incidencia normalizada        | Cita confirmada                          | Médico, `"  Incidencia  "`  | `registrar`                     | Descripción `"Incidencia"`                                                                                       | Persistido          |
+| TC-CU-10-15 | Consultar el registro por cita               | Cita registrada                          | Médico, id cita             | `obtenerPorCita`                | Registro presente; auditoría `LECTURA`                                                                           | Sin cambios         |
+| TC-CU-10-16 | Cita no registrada devuelve vacío            | —                                        | Médico, id cita             | `obtenerPorCita`                | `Optional.empty()`                                                                                               | Sin cambios         |
+| TC-CU-10-17 | Identificador de cita nulo en consulta       | —                                        | Médico, `null`              | `obtenerPorCita`                | `ValidacionIncorrecta`                                                                                           | Sin lectura         |
+| TC-CU-10-18 | Listar incidencias de una solicitud          | 1 incidencia registrada                  | Médico, id solicitud        | `listarIncidenciasPorSolicitud` | 1 incidencia                                                                                                     | Auditoría `LECTURA` |
+| TC-CU-10-19 | Listar incidencias de un paciente            | 1 incidencia registrada                  | Médico, id paciente         | `listarIncidenciasPorPaciente`  | 1 incidencia                                                                                                     | Auditoría `LECTURA` |
+| TC-CU-10-20 | Identificador nulo al listar incidencias     | —                                        | Médico, `null`              | `listarIncidenciasPorSolicitud` | `ValidacionIncorrecta`                                                                                           | Sin lectura         |
+| TC-CU-10-21 | El administrativo no consulta incidencias    | —                                        | Administrativo, id          | `listarIncidenciasPorSolicitud` | `AccesoDenegado`                                                                                                 | Sin lectura         |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Pareja | Valores cubiertos | Casos |
-|---|---|---|
-| operación × rol | registrar×médico (01), registrar×administrativo (03), registrar×null (04), obtener×médico (15), solicitud×médico (18), paciente×médico (19), solicitud×administrativo (21) | 01,03,04,15,18,19,21 |
-| operación × estado | registrar×válido (01), registrar×sin incidencias (02), registrar×nulo (05-07), registrar×inexistente (08/09), registrar×no confirmada (10/11), registrar×paciente distinto (12), registrar×incidencia inválida (13), obtener×registrada (15), obtener×no registrada (16), obtener×nulo (17), solicitud×existente (18), paciente×existente (19), solicitud×nulo (20) | 01-20 |
-| rol × estado | médico×válido (01), administrativo×no autorizado (03/21), médico×no confirmada (10) | 01,03,10,21 |
+| Pareja             | Valores cubiertos                                                                                                                                                                                                                                                                                                                                                   | Casos                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------- |
+| operación × rol    | registrar×médico (01), registrar×administrativo (03), registrar×null (04), obtener×médico (15), solicitud×médico (18), paciente×médico (19), solicitud×administrativo (21)                                                                                                                                                                                          | 01,03,04,15,18,19,21 |
+| operación × estado | registrar×válido (01), registrar×sin incidencias (02), registrar×nulo (05-07), registrar×inexistente (08/09), registrar×no confirmada (10/11), registrar×paciente distinto (12), registrar×incidencia inválida (13), obtener×registrada (15), obtener×no registrada (16), obtener×nulo (17), solicitud×existente (18), paciente×existente (19), solicitud×nulo (20) | 01-20                |
+| rol × estado       | médico×válido (01), administrativo×no autorizado (03/21), médico×no confirmada (10)                                                                                                                                                                                                                                                                                 | 01,03,10,21          |
 
 Cubiertas las parejas válidas relevantes; los rechazos por rol se prueban en
 operaciones representativas (registrar y consultar incidencias).
@@ -156,17 +156,17 @@ inválidas fuera del contrato y se justifica su exclusión.
 
 **Umbral aplicable:** 60 %.
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido               |
+| ------------------- | ------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                         | —      | Pendiente              |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición  |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado |
-|---|---|---|---|
-| TC-CU-10-01..21 | Verde | Según tabla | Verde (`CU10RegistroRealizacionAceptacionTest`) |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                          |
+| --------------- | ------------------ | ------------------ | ----------------------------------------------- |
+| TC-CU-10-01..21 | Verde              | Según tabla        | Verde (`CU10RegistroRealizacionAceptacionTest`) |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 21 de 21 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 

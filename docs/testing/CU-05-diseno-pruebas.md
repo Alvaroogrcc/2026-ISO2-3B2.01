@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Abraham), aprovado por Raúl
 **Trazabilidad:** RF-05 · CU-05 · RNF-SEG-01 · RNF-SEG-02 · RNF-EF-01
 
 ---
@@ -51,33 +51,33 @@ obtenerDetalle(usuario, id):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
-| `InformacionSeguimientoServiceImpl` | `listarMisSeguimientos` | `Usuario` | `List<InformacionSeguimiento>` | Unitario+integración |
-| `InformacionSeguimientoServiceImpl` | `listarRevisionesProgramadas` | `Usuario` | `List<InformacionSeguimiento>` | Unitario+integración |
-| `InformacionSeguimientoServiceImpl` | `obtenerDetalle` | `Usuario`, `Long` | `InformacionSeguimiento` | Unitario+integración |
-| `InformacionSeguimientoServiceImpl` | `listarPorPaciente` | `Usuario`, `Long` | `List<InformacionSeguimiento>` | Unitario+integración |
+| Unidad                              | Método                        | Parámetros        | Resultado                      | Nivel                |
+| ----------------------------------- | ----------------------------- | ----------------- | ------------------------------ | -------------------- |
+| `InformacionSeguimientoServiceImpl` | `listarMisSeguimientos`       | `Usuario`         | `List<InformacionSeguimiento>` | Unitario+integración |
+| `InformacionSeguimientoServiceImpl` | `listarRevisionesProgramadas` | `Usuario`         | `List<InformacionSeguimiento>` | Unitario+integración |
+| `InformacionSeguimientoServiceImpl` | `obtenerDetalle`              | `Usuario`, `Long` | `InformacionSeguimiento`       | Unitario+integración |
+| `InformacionSeguimientoServiceImpl` | `listarPorPaciente`           | `Usuario`, `Long` | `List<InformacionSeguimiento>` | Unitario+integración |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Usuario | Rol y sesión | PACIENTE propio; PACIENTE ajeno; MEDICO; ADMINISTRATIVO; ADMINISTRADOR_SISTEMA; `null` |
-| `seguimientoId` | Detalle | propio; ajeno; `null`; inexistente |
-| `pacienteId` | Listado por paciente | propio; ajeno; `null` |
-| Seguimientos | Estado | vacío; `PENDIENTE`; `REPROGRAMADO`; `CANCELADO`; `REALIZADO` |
-| Fechas previstas | Orden | dos fechas distintas |
-| Tipo de prueba | Recomendaciones | con preparación y requisitos; sin ambos |
+| Entrada          | Descripción          | Valores o estados posibles                                                             |
+| ---------------- | -------------------- | -------------------------------------------------------------------------------------- |
+| Usuario          | Rol y sesión         | PACIENTE propio; PACIENTE ajeno; MEDICO; ADMINISTRATIVO; ADMINISTRADOR_SISTEMA; `null` |
+| `seguimientoId`  | Detalle              | propio; ajeno; `null`; inexistente                                                     |
+| `pacienteId`     | Listado por paciente | propio; ajeno; `null`                                                                  |
+| Seguimientos     | Estado               | vacío; `PENDIENTE`; `REPROGRAMADO`; `CANCELADO`; `REALIZADO`                           |
+| Fechas previstas | Orden                | dos fechas distintas                                                                   |
+| Tipo de prueba   | Recomendaciones      | con preparación y requisitos; sin ambos                                                |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Usuario | CE1 paciente propio; CE2 paciente ajeno; CE3 personal; CE4 `null` | DNI propio, ajeno, `MEDICO` | `null` | paciente sin registro |
-| `seguimientoId` | CE1 propio; CE2 ajeno; CE3 `null`; CE4 inexistente | id propio | `null`, `999L` | seguimiento de otro paciente |
-| `pacienteId` | CE1 propio; CE2 ajeno; CE3 `null` | propio | `null` | paciente consultando a otro |
-| Estado | CE1 programado; CE2 cancelado | `PENDIENTE`, `CANCELADO` | colección vacía | revisión cancelada mostrada |
-| Fechas | CE1 ordenadas | inicio y semana siguiente | misma fecha | orden invertido |
+| Entrada         | Clases de equivalencia                                            | Valores representativos     | Valores límite  | Error Guessing               |
+| --------------- | ----------------------------------------------------------------- | --------------------------- | --------------- | ---------------------------- |
+| Usuario         | CE1 paciente propio; CE2 paciente ajeno; CE3 personal; CE4 `null` | DNI propio, ajeno, `MEDICO` | `null`          | paciente sin registro        |
+| `seguimientoId` | CE1 propio; CE2 ajeno; CE3 `null`; CE4 inexistente                | id propio                   | `null`, `999L`  | seguimiento de otro paciente |
+| `pacienteId`    | CE1 propio; CE2 ajeno; CE3 `null`                                 | propio                      | `null`          | paciente consultando a otro  |
+| Estado          | CE1 programado; CE2 cancelado                                     | `PENDIENTE`, `CANCELADO`    | colección vacía | revisión cancelada mostrada  |
+| Fechas          | CE1 ordenadas                                                     | inicio y semana siguiente   | misma fecha     | orden invertido              |
 
 ## 6. Estrategia de combinación
 
@@ -104,28 +104,28 @@ admiten paciente; `listarPorPaciente` admite paciente propio o personal;
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-05-01 | Listar seguimientos propios ordenados | 2 seguimientos semanales | Paciente propio | `listarMisSeguimientos` | 2 entradas, la primera en `INICIO`, estado `PENDIENTE`, tipo y recomendaciones | Auditoría `LECTURA` |
-| TC-CU-05-02 | Listar revisiones programadas | 2 seguimientos pendientes | Paciente propio | `listarRevisionesProgramadas` | 2 entradas | Auditoría `LECTURA_REVISIONES` |
-| TC-CU-05-03 | Detalle de un seguimiento propio | Seguimiento pendiente | Paciente, id | `obtenerDetalle` | Fecha y recomendaciones correctas | Auditoría `LECTURA_DETALLE` |
-| TC-CU-05-04 | El médico consulta seguimientos de un paciente | 1 seguimiento | `MEDICO`, id paciente | `listarPorPaciente` | 1 entrada | Auditoría `LECTURA` |
-| TC-CU-05-05 | El administrativo consulta seguimientos de un paciente | 1 seguimiento | `ADMINISTRATIVO`, id paciente | `listarPorPaciente` | 1 entrada | Auditoría `LECTURA` |
-| TC-CU-05-06 | El médico no usa la consulta «mis seguimientos» | — | `MEDICO` | `listarMisSeguimientos` | `AccesoDenegado` | Sin lectura |
-| TC-CU-05-07 | Un paciente no lista seguimientos ajenos | Paciente ajeno registrado | Paciente ajeno, id propio | `listarPorPaciente` | `AccesoDenegado` | Sin lectura |
-| TC-CU-05-08 | Un paciente no ve el detalle ajeno | Seguimiento propio | Paciente ajeno, id | `obtenerDetalle` | `AccesoDenegado` | Sin lectura |
-| TC-CU-05-09 | Identificador de seguimiento nulo | — | Paciente, `null` | `obtenerDetalle` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-05-10 | Identificador de paciente nulo | — | Paciente, `null` | `listarPorPaciente` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-05-11 | Seguimiento inexistente | — | Paciente, `999L` | `obtenerDetalle` | `EntidadNoEncontrada` | Sin lectura |
-| TC-CU-05-12 | Las revisiones excluyen seguimientos cancelados | 2 seguimientos, 1 cancelado por el médico | Paciente propio | `listarRevisionesProgramadas` | 1 entrada | Sin cambios |
+| ID          | Objetivo                                               | Precondiciones                            | Entradas                      | Acciones                      | Resultado esperado                                                             | Postcondiciones                |
+| ----------- | ------------------------------------------------------ | ----------------------------------------- | ----------------------------- | ----------------------------- | ------------------------------------------------------------------------------ | ------------------------------ |
+| TC-CU-05-01 | Listar seguimientos propios ordenados                  | 2 seguimientos semanales                  | Paciente propio               | `listarMisSeguimientos`       | 2 entradas, la primera en `INICIO`, estado `PENDIENTE`, tipo y recomendaciones | Auditoría `LECTURA`            |
+| TC-CU-05-02 | Listar revisiones programadas                          | 2 seguimientos pendientes                 | Paciente propio               | `listarRevisionesProgramadas` | 2 entradas                                                                     | Auditoría `LECTURA_REVISIONES` |
+| TC-CU-05-03 | Detalle de un seguimiento propio                       | Seguimiento pendiente                     | Paciente, id                  | `obtenerDetalle`              | Fecha y recomendaciones correctas                                              | Auditoría `LECTURA_DETALLE`    |
+| TC-CU-05-04 | El médico consulta seguimientos de un paciente         | 1 seguimiento                             | `MEDICO`, id paciente         | `listarPorPaciente`           | 1 entrada                                                                      | Auditoría `LECTURA`            |
+| TC-CU-05-05 | El administrativo consulta seguimientos de un paciente | 1 seguimiento                             | `ADMINISTRATIVO`, id paciente | `listarPorPaciente`           | 1 entrada                                                                      | Auditoría `LECTURA`            |
+| TC-CU-05-06 | El médico no usa la consulta «mis seguimientos»        | —                                         | `MEDICO`                      | `listarMisSeguimientos`       | `AccesoDenegado`                                                               | Sin lectura                    |
+| TC-CU-05-07 | Un paciente no lista seguimientos ajenos               | Paciente ajeno registrado                 | Paciente ajeno, id propio     | `listarPorPaciente`           | `AccesoDenegado`                                                               | Sin lectura                    |
+| TC-CU-05-08 | Un paciente no ve el detalle ajeno                     | Seguimiento propio                        | Paciente ajeno, id            | `obtenerDetalle`              | `AccesoDenegado`                                                               | Sin lectura                    |
+| TC-CU-05-09 | Identificador de seguimiento nulo                      | —                                         | Paciente, `null`              | `obtenerDetalle`              | `ValidacionIncorrecta`                                                         | Sin lectura                    |
+| TC-CU-05-10 | Identificador de paciente nulo                         | —                                         | Paciente, `null`              | `listarPorPaciente`           | `ValidacionIncorrecta`                                                         | Sin lectura                    |
+| TC-CU-05-11 | Seguimiento inexistente                                | —                                         | Paciente, `999L`              | `obtenerDetalle`              | `EntidadNoEncontrada`                                                          | Sin lectura                    |
+| TC-CU-05-12 | Las revisiones excluyen seguimientos cancelados        | 2 seguimientos, 1 cancelado por el médico | Paciente propio               | `listarRevisionesProgramadas` | 1 entrada                                                                      | Sin cambios                    |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Pareja | Valores cubiertos | Casos |
-|---|---|---|
-| operación × rol | propios×paciente (01), revisiones×paciente (02), detalle×paciente (03), porPaciente×médico (04), porPaciente×administrativo (05), propios×médico (06), porPaciente×paciente ajeno (07), detalle×paciente ajeno (08) | 01-08 |
-| operación × estado | propios×programado (01), revisiones×programado (02), revisiones×cancelado (12), detalle×propio (03), detalle×inexistente (11) | 01-03,11,12 |
-| rol × estado | paciente×programado (01/03), personal×programado (04/05), paciente ajeno×ajeno (07/08) | 01,03,04,05,07,08 |
+| Pareja             | Valores cubiertos                                                                                                                                                                                                   | Casos             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| operación × rol    | propios×paciente (01), revisiones×paciente (02), detalle×paciente (03), porPaciente×médico (04), porPaciente×administrativo (05), propios×médico (06), porPaciente×paciente ajeno (07), detalle×paciente ajeno (08) | 01-08             |
+| operación × estado | propios×programado (01), revisiones×programado (02), revisiones×cancelado (12), detalle×propio (03), detalle×inexistente (11)                                                                                       | 01-03,11,12       |
+| rol × estado       | paciente×programado (01/03), personal×programado (04/05), paciente ajeno×ajeno (07/08)                                                                                                                              | 01,03,04,05,07,08 |
 
 Cubiertas todas las parejas válidas relevantes; las combinaciones imposibles
 (p. ej. médico usando «mis seguimientos») se prueban como rechazo (TC-06).
@@ -147,17 +147,17 @@ MC/DC cubierto para D1 y D5. El resto son condiciones simples.
 
 **Umbral aplicable:** 60 %.
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido              |
+| ------------------- | ------------------------------------------------- | ------ | --------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 60 % | Pendiente (CI)        |
+| Decisiones          | Pendiente                                         | —      | Pendiente             |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado |
-|---|---|---|---|
-| TC-CU-05-01..12 | Verde | Según tabla | Verde (`CU05InformacionSeguimientoAceptacionTest`) |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                             |
+| --------------- | ------------------ | ------------------ | -------------------------------------------------- |
+| TC-CU-05-01..12 | Verde              | Según tabla        | Verde (`CU05InformacionSeguimientoAceptacionTest`) |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 12 de 12 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 

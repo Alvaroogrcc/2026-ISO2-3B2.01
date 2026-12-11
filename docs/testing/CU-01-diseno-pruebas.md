@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 09/12/2026
-**Autoría:** Agente IA (propuesta), pendiente de revisión humana
+**Autoría:** Revidado en Teams por el grupo (Abraham), aprovado por Raúl
 **Trazabilidad:** RF-01 · CU-01 · RNF-FUN-01 · RNF-SEG-01
 
 ---
@@ -33,22 +33,22 @@ listarPorPaciente(pacienteId):
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
+| Unidad            | Método              | Parámetros        | Resultado                             | Nivel                               |
+| ----------------- | ------------------- | ----------------- | ------------------------------------- | ----------------------------------- |
 | `CitaServiceImpl` | `listarPorPaciente` | `Long pacienteId` | `List<Cita>` / `ValidacionIncorrecta` | Unitario+integración (repo memoria) |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| `pacienteId` | Identificador del paciente | null; existente con citas; existente sin citas |
-| Estado repositorio | Citas guardadas | vacío; citas de varios pacientes |
+| Entrada            | Descripción                | Valores o estados posibles                     |
+| ------------------ | -------------------------- | ---------------------------------------------- |
+| `pacienteId`       | Identificador del paciente | null; existente con citas; existente sin citas |
+| Estado repositorio | Citas guardadas            | vacío; citas de varios pacientes               |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| `pacienteId` | CE1 válida: id existente con citas. CE2 válida: id existente sin citas. CE3 inválida: null | `10L`, `99L`, `null` | `null` (ausencia); `99L` sin resultados (límite colección vacía) | id de otro paciente no debe devolver sus citas |
+| Entrada      | Clases de equivalencia                                                                     | Valores representativos | Valores límite                                                   | Error Guessing                                 |
+| ------------ | ------------------------------------------------------------------------------------------ | ----------------------- | ---------------------------------------------------------------- | ---------------------------------------------- |
+| `pacienteId` | CE1 válida: id existente con citas. CE2 válida: id existente sin citas. CE3 inválida: null | `10L`, `99L`, `null`    | `null` (ausencia); `99L` sin resultados (límite colección vacía) | id de otro paciente no debe devolver sus citas |
 
 ## 6. Estrategia de combinación
 
@@ -66,19 +66,19 @@ listarPorPaciente(pacienteId):
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-01-01 | Listar citas de paciente con citas, filtrando otras | Repo con cita de paciente 10 y cita de paciente 99 | `pacienteId=10L` | `listarPorPaciente(10L)` | Lista tamaño 1; cita pertenece a paciente 10; estado `CONFIRMADA` tras asignación previa | Sin cambios en repositorio |
-| TC-CU-01-02 | Rechazar id nulo | Servicio inicializado | `pacienteId=null` | `listarPorPaciente(null)` | `ValidacionIncorrecta` | Sin efectos secundarios |
-| TC-CU-01-03 | Devolver lista vacía si no hay citas | Repo vacío | `pacienteId=99L` | `listarPorPaciente(99L)` | Lista vacía | Sin efectos secundarios |
+| ID          | Objetivo                                            | Precondiciones                                     | Entradas          | Acciones                  | Resultado esperado                                                                       | Postcondiciones            |
+| ----------- | --------------------------------------------------- | -------------------------------------------------- | ----------------- | ------------------------- | ---------------------------------------------------------------------------------------- | -------------------------- |
+| TC-CU-01-01 | Listar citas de paciente con citas, filtrando otras | Repo con cita de paciente 10 y cita de paciente 99 | `pacienteId=10L`  | `listarPorPaciente(10L)`  | Lista tamaño 1; cita pertenece a paciente 10; estado `CONFIRMADA` tras asignación previa | Sin cambios en repositorio |
+| TC-CU-01-02 | Rechazar id nulo                                    | Servicio inicializado                              | `pacienteId=null` | `listarPorPaciente(null)` | `ValidacionIncorrecta`                                                                   | Sin efectos secundarios    |
+| TC-CU-01-03 | Devolver lista vacía si no hay citas                | Repo vacío                                         | `pacienteId=99L`  | `listarPorPaciente(99L)`  | Lista vacía                                                                              | Sin efectos secundarios    |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Entrada | Valor seleccionado | Caso(s) donde aparece | Cubierto |
-|---|---|---|---|
-| `pacienteId` | 10L (con citas) | TC-CU-01-01 | Sí |
-| `pacienteId` | null | TC-CU-01-02 | Sí |
-| `pacienteId` | 99L (sin citas) | TC-CU-01-03 | Sí |
+| Entrada      | Valor seleccionado | Caso(s) donde aparece | Cubierto |
+| ------------ | ------------------ | --------------------- | -------- |
+| `pacienteId` | 10L (con citas)    | TC-CU-01-01           | Sí       |
+| `pacienteId` | null               | TC-CU-01-02           | Sí       |
+| `pacienteId` | 99L (sin citas)    | TC-CU-01-03           | Sí       |
 
 Pair-Wise: no aplica (un solo factor).
 
@@ -86,10 +86,10 @@ Pair-Wise: no aplica (un solo factor).
 
 La operación contiene una única decisión simple: `pacienteId == null`.
 
-| Condición | Valor | Resultado | Caso |
-|---|---|---|---|
-| `pacienteId == null` | Verdadero | `ValidacionIncorrecta` | TC-CU-01-02 |
-| `pacienteId == null` | Falso | continúa y consulta repo | TC-CU-01-01 / TC-CU-01-03 |
+| Condición            | Valor     | Resultado                | Caso                      |
+| -------------------- | --------- | ------------------------ | ------------------------- |
+| `pacienteId == null` | Verdadero | `ValidacionIncorrecta`   | TC-CU-01-02               |
+| `pacienteId == null` | Falso     | continúa y consulta repo | TC-CU-01-01 / TC-CU-01-03 |
 
 No hay decisiones compuestas. MC/DC no aplica.
 
@@ -97,19 +97,19 @@ No hay decisiones compuestas. MC/DC no aplica.
 
 **Umbral aplicable:** 60 % (CU no marcado como prioritario en este diseño; confirmar con planificación).
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo no ejecutado localmente por incompatibilidad JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | No aplica (decisión simple) | — | N/A |
+| Métrica             | Resultado                                                              | Umbral | Cumplido               |
+| ------------------- | ---------------------------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo no ejecutado localmente por incompatibilidad JDK 25) | ≥ 60 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                                              | —      | Pendiente              |
+| Condiciones / MC/DC | No aplica (decisión simple)                                            | —      | N/A                    |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado | Observaciones |
-|---|---|---|---|---|
-| TC-CU-01-01 | Verde | Lista filtrada por paciente | Verde | Adaptado en `CU01ConsultarCitasAceptacionTest` |
-| TC-CU-01-02 | Verde | `ValidacionIncorrecta` | Verde | Adaptado en `CU01ConsultarCitasAceptacionTest` |
-| TC-CU-01-03 | Verde | Lista vacía | Verde | Adaptado en `CU01ConsultarCitasAceptacionTest` |
+| ID          | Resultado obtenido | Resultado esperado          | Estado | Observaciones                                  |
+| ----------- | ------------------ | --------------------------- | ------ | ---------------------------------------------- |
+| TC-CU-01-01 | Verde              | Lista filtrada por paciente | Verde  | Adaptado en `CU01ConsultarCitasAceptacionTest` |
+| TC-CU-01-02 | Verde              | `ValidacionIncorrecta`      | Verde  | Adaptado en `CU01ConsultarCitasAceptacionTest` |
+| TC-CU-01-03 | Verde              | Lista vacía                 | Verde  | Adaptado en `CU01ConsultarCitasAceptacionTest` |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 3 de 3 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 

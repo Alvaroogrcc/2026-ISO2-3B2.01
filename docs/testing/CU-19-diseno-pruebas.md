@@ -3,7 +3,7 @@
 **Estado:** PROPUESTA (IA)
 **Responsable de validación:** Pendiente (calidad: Raúl Arroyo)
 **Fecha:** 10/12/2026
-**Autoría:** Agente IA (propuesta)
+**Autoría:** Revidado en Teams por el grupo (Alvaro y Marcelino), aprovado por Raúl
 **Trazabilidad:** RF-19 · CU-19 · RNF-SEG-02 · RNF-SEG-01
 
 ---
@@ -59,38 +59,38 @@ repositorio.guardar/consultar:
 
 ## 3. Unidades bajo prueba
 
-| Unidad | Método | Parámetros | Resultado | Nivel |
-|---|---|---|---|---|
-| `AuditoriaServiceImpl` | `registrarAcceso` | `String`, `String`, `String`, `Instant` | `void` | Unitario+integración |
-| `AuditoriaServiceImpl` | `registrarEvento` | `String`, `String`, `Instant` | `void` | Unitario+integración |
-| `AuditoriaServiceImpl` | `consultarPistas` | `Usuario`, `FiltroAuditoria` | `List<RegistroAuditoria>` | Unitario+integración |
-| `AuditoriaRepositoryMemoria` | `guardar` / `consultar` | `RegistroAuditoria` / filtros | registro / lista | Integración |
+| Unidad                       | Método                  | Parámetros                              | Resultado                 | Nivel                |
+| ---------------------------- | ----------------------- | --------------------------------------- | ------------------------- | -------------------- |
+| `AuditoriaServiceImpl`       | `registrarAcceso`       | `String`, `String`, `String`, `Instant` | `void`                    | Unitario+integración |
+| `AuditoriaServiceImpl`       | `registrarEvento`       | `String`, `String`, `Instant`           | `void`                    | Unitario+integración |
+| `AuditoriaServiceImpl`       | `consultarPistas`       | `Usuario`, `FiltroAuditoria`            | `List<RegistroAuditoria>` | Unitario+integración |
+| `AuditoriaRepositoryMemoria` | `guardar` / `consultar` | `RegistroAuditoria` / filtros           | registro / lista          | Integración          |
 
 ## 4. Identificación de entradas
 
-| Entrada | Descripción | Valores o estados posibles |
-|---|---|---|
-| Sesión | Usuario y estado | admin activo; médico; administrativo; admin inactivo; `null` |
-| `usuarioId` | Autor del acceso | válido; `null`; en blanco |
-| `recurso` | Recurso | válido; `null`; en blanco |
-| `accion` | Acción | válida; `null`; en blanco |
-| `tipoEvento` | Tipo | válido; `null`; en blanco |
-| `descripcion` | Texto libre | válido; `null` |
-| `fechaHora` | Instante | informado; `null`; fuera de retención |
-| `filtro` | Criterios | `null`; por usuario; por recurso; por acción; por rango; rango invertido; campos en blanco |
+| Entrada       | Descripción      | Valores o estados posibles                                                                 |
+| ------------- | ---------------- | ------------------------------------------------------------------------------------------ |
+| Sesión        | Usuario y estado | admin activo; médico; administrativo; admin inactivo; `null`                               |
+| `usuarioId`   | Autor del acceso | válido; `null`; en blanco                                                                  |
+| `recurso`     | Recurso          | válido; `null`; en blanco                                                                  |
+| `accion`      | Acción           | válida; `null`; en blanco                                                                  |
+| `tipoEvento`  | Tipo             | válido; `null`; en blanco                                                                  |
+| `descripcion` | Texto libre      | válido; `null`                                                                             |
+| `fechaHora`   | Instante         | informado; `null`; fuera de retención                                                      |
+| `filtro`      | Criterios        | `null`; por usuario; por recurso; por acción; por rango; rango invertido; campos en blanco |
 
 ## 5. Clases de equivalencia y valores seleccionados
 
-| Entrada | Clases de equivalencia | Valores representativos | Valores límite | Error Guessing |
-|---|---|---|---|---|
-| Sesión | CE1 admin activo; CE2 otro rol; CE3 admin inactivo; CE4 `null` | admin, médico | inactivo | — |
-| `usuarioId` | CE1 válido; CE2 nulo; CE3 blanco | `"u-medico"` | `null`, `" "` | — |
-| `recurso` | CE1 válido; CE2 nulo; CE3 blanco | `"paciente/1"` | `null` | — |
-| `accion` | CE1 válida; CE2 nula; CE3 blanca | `"CONSULTAR"` | `null` | — |
-| `tipoEvento` | CE1 válido; CE2 nulo | `"USUARIO_CREADO"` | `null` | — |
-| `descripcion` | CE1 válida; CE2 nula | `"alta"` | `null` | — |
-| `fechaHora` | CE1 informada; CE2 nula; CE3 antigua | `AHORA` | límite de retención | — |
-| `filtro` | CE1 nulo; CE2 usuario; CE3 recurso; CE4 acción; CE5 rango; CE6 invertido; CE7 blanco | varios | borde inclusivo | rango invertido |
+| Entrada       | Clases de equivalencia                                                               | Valores representativos | Valores límite      | Error Guessing  |
+| ------------- | ------------------------------------------------------------------------------------ | ----------------------- | ------------------- | --------------- |
+| Sesión        | CE1 admin activo; CE2 otro rol; CE3 admin inactivo; CE4 `null`                       | admin, médico           | inactivo            | —               |
+| `usuarioId`   | CE1 válido; CE2 nulo; CE3 blanco                                                     | `"u-medico"`            | `null`, `" "`       | —               |
+| `recurso`     | CE1 válido; CE2 nulo; CE3 blanco                                                     | `"paciente/1"`          | `null`              | —               |
+| `accion`      | CE1 válida; CE2 nula; CE3 blanca                                                     | `"CONSULTAR"`           | `null`              | —               |
+| `tipoEvento`  | CE1 válido; CE2 nulo                                                                 | `"USUARIO_CREADO"`      | `null`              | —               |
+| `descripcion` | CE1 válida; CE2 nula                                                                 | `"alta"`                | `null`              | —               |
+| `fechaHora`   | CE1 informada; CE2 nula; CE3 antigua                                                 | `AHORA`                 | límite de retención | —               |
+| `filtro`      | CE1 nulo; CE2 usuario; CE3 recurso; CE4 acción; CE5 rango; CE6 invertido; CE7 blanco | varios                  | borde inclusivo     | rango invertido |
 
 ## 6. Estrategia de combinación
 
@@ -119,40 +119,40 @@ registro en el resultado devuelto.
 
 ## 7. Tabla de casos de prueba
 
-| ID | Objetivo | Precondiciones | Entradas | Acciones | Resultado esperado | Postcondiciones |
-|---|---|---|---|---|---|---|
-| TC-CU-19-01 | Registrar un acceso con todos los datos | — | `"u-medico"`, `"paciente/1"`, `"CONSULTAR"`, `AHORA` | `registrarAcceso` | Pista `ACCESO` con esos valores | Persistida |
-| TC-CU-19-02 | Acceso sin usuario usa `anonimo` | — | `usuarioId=null` | `registrarAcceso` | `usuarioId="anonimo"` | Persistida |
-| TC-CU-19-03 | Acceso sin recurso usa `desconocido` | — | `recurso=null` | `registrarAcceso` | `recurso="desconocido"` | Persistida |
-| TC-CU-19-04 | Acceso sin acción usa `DESCONOCIDA` | — | `accion=null` | `registrarAcceso` | `accion="DESCONOCIDA"` | Persistida |
-| TC-CU-19-05 | Acceso sin fecha usa el reloj | Reloj fijo | `fechaHora=null` | `registrarAcceso` | `fechaHora=AHORA` | Persistida |
-| TC-CU-19-06 | Registrar un evento con descripción | — | `"USUARIO_CREADO"`, `"alta"`, `AHORA` | `registrarEvento` | Pista `EVENTO` con esos valores | Persistida |
-| TC-CU-19-07 | Evento sin tipo usa `DESCONOCIDO` | — | `tipoEvento=null` | `registrarEvento` | `recurso="DESCONOCIDO"` | Persistida |
-| TC-CU-19-08 | Evento sin descripción queda vacío | — | `descripcion=null` | `registrarEvento` | `descripcion=""` | Persistida |
-| TC-CU-19-09 | Evento sin fecha usa el reloj | Reloj fijo | `fechaHora=null` | `registrarEvento` | `fechaHora=AHORA` | Persistida |
-| TC-CU-19-10 | Consultar todas las pistas | Dos pistas | Admin, filtro todo | `consultarPistas` | 2 pistas | Sin cambios |
-| TC-CU-19-11 | Filtro nulo equivale a todo | Dos pistas | Admin, `filtro=null` | `consultarPistas` | 2 pistas | Sin cambios |
-| TC-CU-19-12 | Filtrar por usuario | Pistas de dos usuarios | Admin, `usuarioId="u-medico"` | `consultarPistas` | Solo las del usuario | Sin cambios |
-| TC-CU-19-13 | Filtrar por recurso sin distinguir mayúsculas | Pista `paciente/1` | Admin, `recurso="PACIENTE"` | `consultarPistas` | Solo la coincidente | Sin cambios |
-| TC-CU-19-14 | Filtrar por acción | Acciones CONSULTAR y MODIFICAR | Admin, `accion="CONSULTAR"` | `consultarPistas` | Solo CONSULTAR | Sin cambios |
-| TC-CU-19-15 | Filtrar por rango inclusivo | Pistas en AHORA−30m y AHORA+2h | Admin, `[AHORA−1h, AHORA+1h]` | `consultarPistas` | 1 pista | Sin cambios |
-| TC-CU-19-16 | Rango invertido rechazado | — | Admin, `desde>hasta` | `consultarPistas` | `ValidacionIncorrecta` | Sin lectura |
-| TC-CU-19-17 | La consulta registra su propio acceso | — | Admin, filtro todo | `consultarPistas` dos veces | Pista `auditoria/CONSULTAR` del admin | Persistida |
-| TC-CU-19-18 | Un filtro en blanco no filtra | Dos pistas | Admin, `usuarioId=" "` | `consultarPistas` | 2 pistas | Sin cambios |
-| TC-CU-19-19 | El médico no consulta la auditoría | — | Médico | `consultarPistas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-19-20 | El administrativo no consulta la auditoría | — | Administrativo | `consultarPistas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-19-21 | Un administrador inactivo no consulta | Admin inactivo | Admin inactivo | `consultarPistas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-19-22 | Una sesión nula es rechazada | — | `null` | `consultarPistas` | `AccesoDenegado` | Sin lectura |
-| TC-CU-19-23 | La retención descarta pistas antiguas | Retención 90 días | Pista hace 200 días | `registrarAcceso` + consulta | 0 pistas | Descartada |
-| TC-CU-19-24 | La retención conserva pistas recientes | Retención 90 días | Pista hace 10 días | `registrarAcceso` + consulta | 1 pista | Conservada |
+| ID          | Objetivo                                      | Precondiciones                 | Entradas                                             | Acciones                     | Resultado esperado                    | Postcondiciones |
+| ----------- | --------------------------------------------- | ------------------------------ | ---------------------------------------------------- | ---------------------------- | ------------------------------------- | --------------- |
+| TC-CU-19-01 | Registrar un acceso con todos los datos       | —                              | `"u-medico"`, `"paciente/1"`, `"CONSULTAR"`, `AHORA` | `registrarAcceso`            | Pista `ACCESO` con esos valores       | Persistida      |
+| TC-CU-19-02 | Acceso sin usuario usa `anonimo`              | —                              | `usuarioId=null`                                     | `registrarAcceso`            | `usuarioId="anonimo"`                 | Persistida      |
+| TC-CU-19-03 | Acceso sin recurso usa `desconocido`          | —                              | `recurso=null`                                       | `registrarAcceso`            | `recurso="desconocido"`               | Persistida      |
+| TC-CU-19-04 | Acceso sin acción usa `DESCONOCIDA`           | —                              | `accion=null`                                        | `registrarAcceso`            | `accion="DESCONOCIDA"`                | Persistida      |
+| TC-CU-19-05 | Acceso sin fecha usa el reloj                 | Reloj fijo                     | `fechaHora=null`                                     | `registrarAcceso`            | `fechaHora=AHORA`                     | Persistida      |
+| TC-CU-19-06 | Registrar un evento con descripción           | —                              | `"USUARIO_CREADO"`, `"alta"`, `AHORA`                | `registrarEvento`            | Pista `EVENTO` con esos valores       | Persistida      |
+| TC-CU-19-07 | Evento sin tipo usa `DESCONOCIDO`             | —                              | `tipoEvento=null`                                    | `registrarEvento`            | `recurso="DESCONOCIDO"`               | Persistida      |
+| TC-CU-19-08 | Evento sin descripción queda vacío            | —                              | `descripcion=null`                                   | `registrarEvento`            | `descripcion=""`                      | Persistida      |
+| TC-CU-19-09 | Evento sin fecha usa el reloj                 | Reloj fijo                     | `fechaHora=null`                                     | `registrarEvento`            | `fechaHora=AHORA`                     | Persistida      |
+| TC-CU-19-10 | Consultar todas las pistas                    | Dos pistas                     | Admin, filtro todo                                   | `consultarPistas`            | 2 pistas                              | Sin cambios     |
+| TC-CU-19-11 | Filtro nulo equivale a todo                   | Dos pistas                     | Admin, `filtro=null`                                 | `consultarPistas`            | 2 pistas                              | Sin cambios     |
+| TC-CU-19-12 | Filtrar por usuario                           | Pistas de dos usuarios         | Admin, `usuarioId="u-medico"`                        | `consultarPistas`            | Solo las del usuario                  | Sin cambios     |
+| TC-CU-19-13 | Filtrar por recurso sin distinguir mayúsculas | Pista `paciente/1`             | Admin, `recurso="PACIENTE"`                          | `consultarPistas`            | Solo la coincidente                   | Sin cambios     |
+| TC-CU-19-14 | Filtrar por acción                            | Acciones CONSULTAR y MODIFICAR | Admin, `accion="CONSULTAR"`                          | `consultarPistas`            | Solo CONSULTAR                        | Sin cambios     |
+| TC-CU-19-15 | Filtrar por rango inclusivo                   | Pistas en AHORA−30m y AHORA+2h | Admin, `[AHORA−1h, AHORA+1h]`                        | `consultarPistas`            | 1 pista                               | Sin cambios     |
+| TC-CU-19-16 | Rango invertido rechazado                     | —                              | Admin, `desde>hasta`                                 | `consultarPistas`            | `ValidacionIncorrecta`                | Sin lectura     |
+| TC-CU-19-17 | La consulta registra su propio acceso         | —                              | Admin, filtro todo                                   | `consultarPistas` dos veces  | Pista `auditoria/CONSULTAR` del admin | Persistida      |
+| TC-CU-19-18 | Un filtro en blanco no filtra                 | Dos pistas                     | Admin, `usuarioId=" "`                               | `consultarPistas`            | 2 pistas                              | Sin cambios     |
+| TC-CU-19-19 | El médico no consulta la auditoría            | —                              | Médico                                               | `consultarPistas`            | `AccesoDenegado`                      | Sin lectura     |
+| TC-CU-19-20 | El administrativo no consulta la auditoría    | —                              | Administrativo                                       | `consultarPistas`            | `AccesoDenegado`                      | Sin lectura     |
+| TC-CU-19-21 | Un administrador inactivo no consulta         | Admin inactivo                 | Admin inactivo                                       | `consultarPistas`            | `AccesoDenegado`                      | Sin lectura     |
+| TC-CU-19-22 | Una sesión nula es rechazada                  | —                              | `null`                                               | `consultarPistas`            | `AccesoDenegado`                      | Sin lectura     |
+| TC-CU-19-23 | La retención descarta pistas antiguas         | Retención 90 días              | Pista hace 200 días                                  | `registrarAcceso` + consulta | 0 pistas                              | Descartada      |
+| TC-CU-19-24 | La retención conserva pistas recientes        | Retención 90 días              | Pista hace 10 días                                   | `registrarAcceso` + consulta | 1 pista                               | Conservada      |
 
 ## 8. Verificación de Each-Use / Pair-Wise
 
-| Pareja | Valores cubiertos | Casos |
-|---|---|---|
-| rol × operación | admin×acceso (17), admin×evento (06-09), admin×consultar (10-18), médico×consultar (19), administrativo×consultar (20), inactivo×consultar (21), nulo×consultar (22) | 06-22 |
+| Pareja             | Valores cubiertos                                                                                                                                                                                                           | Casos |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| rol × operación    | admin×acceso (17), admin×evento (06-09), admin×consultar (10-18), médico×consultar (19), administrativo×consultar (20), inactivo×consultar (21), nulo×consultar (22)                                                        | 06-22 |
 | operación × estado | acceso×válido (01), acceso×campos nulos (02-05), evento×válido (06), evento×campos nulos (07-09), consultar×válido (10-14,17-18), consultar×rango inválido (16), consultar×sin permiso (19-22), consultar×retención (23-24) | 01-24 |
-| rol × estado | admin×válido (01-18), no admin×sin permiso (19-22) | 01-22 |
+| rol × estado       | admin×válido (01-18), no admin×sin permiso (19-22)                                                                                                                                                                          | 01-22 |
 
 Cubiertas las parejas válidas relevantes; los cuatro rechazos de rol comparten
 el mismo control de acceso y se ejercitan por separado.
@@ -177,17 +177,17 @@ MC/DC cubierto para D1 y D2.
 
 **Umbral aplicable:** 80 % (caso de uso de seguridad prioritario).
 
-| Métrica | Resultado | Umbral | Cumplido |
-|---|---|---|---|
-| Sentencias | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 80 % | Pendiente (CI Java 21) |
-| Decisiones | Pendiente | — | Pendiente |
-| Condiciones / MC/DC | Cubiertas por diseño | — | Pendiente de medición |
+| Métrica             | Resultado                                         | Umbral | Cumplido               |
+| ------------------- | ------------------------------------------------- | ------ | ---------------------- |
+| Sentencias          | Pendiente (JaCoCo local no ejecutable con JDK 25) | ≥ 80 % | Pendiente (CI Java 21) |
+| Decisiones          | Pendiente                                         | —      | Pendiente              |
+| Condiciones / MC/DC | Cubiertas por diseño                              | —      | Pendiente de medición  |
 
 ## 11. Resultados de ejecución
 
-| ID | Resultado obtenido | Resultado esperado | Estado | Observaciones |
-|---|---|---|---|---|
-| TC-CU-19-01..24 | Verde | Según tabla | Verde (`CU19AuditoriaAceptacionTest`) | — |
+| ID              | Resultado obtenido | Resultado esperado | Estado                                | Observaciones |
+| --------------- | ------------------ | ------------------ | ------------------------------------- | ------------- |
+| TC-CU-19-01..24 | Verde              | Según tabla        | Verde (`CU19AuditoriaAceptacionTest`) | —             |
 
 > Ejecución local (worktree `val-94`, 10/12/2026): 24 de 24 casos en verde con `mvn -pl servidor -B "-Djacoco.skip=true" test`. La evidencia agregada está en `docs/testing/README.md` §12.
 
