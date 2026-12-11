@@ -31,7 +31,7 @@ traduce en requisitos no funcionales que las pruebas deben verificar:
 
 ## 2. Reglas de las pruebas (AGENTS.md §5)
 
-- **Java 21** y **JUnit 5**. Una prueba unitaria por componente y una prueba de
+- **Java 21** y **JUnit 6**. Una prueba unitaria por componente y una prueba de
   aceptación por CU.
 - Se usan **dobles** (implementaciones falsas de las interfaces) y repositorios
   **en memoria**; nunca red ni datos reales.
