@@ -6,6 +6,27 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.0.0] - 13/12/2026
+
+### Added
+
+- Pruebas de aceptación de CU-01 a CU-21 en el servidor, con fichas de diseño de
+  pruebas, matriz de trazabilidad y documentación en `docs/testing/`.
+- Diagramas de casos de uso y de secuencia de CU-01 a CU-21 en `docs/diagramas/`.
+- Actas de las reuniones 1 a 7 en `docs/reuniones/actas/`.
+- Documentación de testing y actualización de `AGENTS.md` con el procedimiento de
+  diseño y documentación de pruebas.
+
+### Changed
+
+- Versiones publicadas: `1.0.0` en el POM padre y `1.22.0` en `servidor` y
+  `cliente`.
+- `GET /version` devuelve `1.0.0`.
+- Dependencia de pruebas: JUnit `6.1.3`.
+- Entrega final con las interfaces congeladas.
+
+## [0.3.1] - 08/12/2026
+
 ### Added
 
 - Servidor HTTP/JSON real sobre `com.sun.net.httpserver`, con autenticación por
@@ -32,7 +53,8 @@ proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 - El cliente ya no simula las respuestas: las peticiones viajan al servidor por
   HTTP y el token del panel de identidad se envía en `Authorization`.
-- Versión del producto `0.3.1` y de los módulos `1.22.0`.
+- Versiones: `0.3.1` / `1.22.0` en la rama de release y
+  `0.3.1-SNAPSHOT` / `1.22.0-SNAPSHOT` en `develop`.
 
 ## [0.3.0] - 07/12/2026
 

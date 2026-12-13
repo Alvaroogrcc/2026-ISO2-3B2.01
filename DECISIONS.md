@@ -216,9 +216,11 @@ prototipo en una aplicación cliente-servidor ejecutable.
 - **Cliente:** `ApiClienteProxy` implementa cada interfaz `*ApiClient` con un
   proxy dinámico sobre `java.net.http.HttpClient`. Los stubs de prueba se
   conservan como `*ApiClientDemo` solo cuando los tests los usan.
-- **Versionado:** el producto pasa a `0.3.1` y los módulos a `1.22.0`. Aunque la
-  rama es `hotfix/v0.3.1`, el cambio es aditivo (nuevos endpoints y contratos),
-  por lo que los módulos suben una MINOR; se documenta aquí la excepción.
+- **Versionado:** la rama `hotfix/v0.3.1` usa las versiones de release
+  `0.3.1` / `1.22.0` para `main`; en `develop` se mantienen con `-SNAPSHOT`
+  (`0.3.1-SNAPSHOT` / `1.22.0-SNAPSHOT`). Aunque la rama es un hotfix, el
+  cambio es aditivo (nuevos endpoints y contratos), por lo que los módulos suben
+  una MINOR; se documenta aquí la excepción.
 
 ### 3. Consecuencias
 
